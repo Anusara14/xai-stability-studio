@@ -36,3 +36,4 @@ backend/data/
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+study/run.log

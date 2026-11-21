@@ -109,15 +109,16 @@ def stability_curves(S: pd.DataFrame, cfg: StudyConfig, out: Path) -> Path:
 
 def performance_curves(P: pd.DataFrame, cfg: StudyConfig, out: Path) -> Path:
     items = [m for m in MODELS if m in set(P.model)]
-    base = P[P.scenario == "S0_baseline"].groupby("model").f1.mean().to_dict()
+    P = P.assign(f1_rel=100 - P.f1_drop_pct)  # % of the same repeat's clean F1: removes dataset level
+    base = dict.fromkeys(items, 100.0)
     fig, ax = plt.subplots(1, 2, figsize=(10, 4.2), sharey=True)
     for a, fam, xl in (
         (ax[0], "missing", "Missing cells in training data (%)"),
         (ax[1], "noise", "Gaussian noise (% of feature SD)"),
     ):
-        _curve(a, P, "model", items, _fam(cfg, fam), "f1", base, MODEL_CFG)
+        _curve(a, P, "model", items, _fam(cfg, fam), "f1_rel", base, MODEL_CFG)
         a.set_xlabel(xl)
-    ax[0].set(ylabel="Mean F1 on the clean test set", title="(a) Missingness (MCAR)")
+    ax[0].set(ylabel="F1 as % of clean-baseline F1", title="(a) Missingness (MCAR)")
     ax[1].set_title("(b) Noise")
     ax[1].legend(fontsize=8, frameon=False, loc="lower left")
     return _save(fig, out / "fig_performance_curves.png")
@@ -188,11 +189,13 @@ def mean_ranks(fr: dict, out: Path) -> Path:
     cd = fr["critical_difference"]
     fig, ax = plt.subplots(figsize=(7, 3.6))
     ax.barh(rk.index, rk.values, color=[COLOR.get(c, MUTED) for c in rk.index], edgecolor=INK, lw=0.5, height=0.6)
-    ax.errorbar(rk.min(), -0.6, xerr=[[0], [cd]], color=INK, capsize=3, lw=1.2)
-    ax.text(rk.min() + cd / 2, -0.95, f"CD = {cd:.2f}", ha="center", fontsize=8, color=INK)
+    y = len(rk) - 0.3  # critical-difference bar under the last bar, clear of the title
+    ax.errorbar(rk.min(), y, xerr=[[0], [cd]], color=INK, capsize=3, lw=1.2)
+    ax.text(rk.min() + cd + 0.08, y, f"Nemenyi CD = {cd:.2f}", va="center", fontsize=8, color=INK)
     ax.invert_yaxis()
     ax.set(xlabel="Mean rank of stability (1 = most stable)")
-    ax.set_title(f"Friedman χ² = {fr['chi2']:.1f}, p = {fr['p']:.1e}, {fr['n_blocks']} blocks", fontsize=10)
+    p_txt = "p < 0.001" if fr["p"] < 0.001 else f"p = {fr['p']:.3f}"
+    ax.set_title(f"Friedman χ² = {fr['chi2']:.1f}, {p_txt}, {fr['n_blocks']} blocks", fontsize=10)
     return _save(fig, out / "fig_mean_ranks.png")
 
 
@@ -200,17 +203,18 @@ def decoupling_floor(T9: pd.DataFrame, floors: pd.DataFrame, S: pd.DataFrame, ou
     fig, ax = plt.subplots(1, 2, figsize=(10, 3.9))
     d = T9.set_index("cfg")
     x = np.arange(len(d))
-    hatches = {"decoupling_any": "", "decoupling": "///", "decoupling_034": "..."}
+    hatches = {"decoupling_any": "", "decoupling": "///", "decoupling_top1": "..."}
     names = {
         "decoupling_any": "any top-3 change (pilot rule)",
         "decoupling": "top-1 changed or J3 < 0.5 (primary)",
-        "decoupling_034": "top-1 changed or J3 < 0.34",
+        "decoupling_top1": "top-1 feature changed (strictest)",
     }
     for k, (col, h) in enumerate(hatches.items()):
         ax[0].bar(x + (k - 1) * 0.27, d[col], 0.27, color="white", edgecolor=INK, hatch=h, lw=0.6, label=names[col])
     ax[0].set_xticks(x, d.index, rotation=30, ha="right")
     ax[0].set(ylabel="% of test instances", title="(a) Same prediction, changed explanation")
-    ax[0].legend(fontsize=7, frameon=False)
+    ax[0].set_ylim(0, d[list(hatches)].to_numpy().max() * 1.35)
+    ax[0].legend(fontsize=7, frameon=False, loc="upper left", ncol=1)
     lime = [c for c in ("RF-LIME", "XGB-LIME") if c in set(floors.cfg)]
     fl = floors[floors.kind == "lime_seed"].set_index("cfg").spearman
     dv = [S[S.cfg == c].spearman.mean() for c in lime]
@@ -228,8 +232,10 @@ def decoupling_floor(T9: pd.DataFrame, floors: pd.DataFrame, S: pd.DataFrame, ou
         xi + 0.18, dv, 0.36, color=MUTED, edgecolor=INK, lw=0.5, hatch="///", label="Degraded data (all scenarios)"
     )
     ax[1].set_xticks(xi, lime)
-    ax[1].set(ylabel="Spearman ρ", ylim=(0, 1.05), title="(b) LIME randomness vs data-induced change")
-    ax[1].legend(fontsize=8, frameon=False, loc="lower right")
+    ax[1].set(ylabel="Spearman ρ", title="(b) LIME randomness vs data-induced change")
+    ax[1].set_ylim(0, 1.3)
+    ax[1].set_yticks(np.arange(0, 1.01, 0.2))
+    ax[1].legend(fontsize=8, frameon=False, loc="upper center", ncol=2)
     return _save(fig, out / "fig_decoupling_floor.png")
 
 
@@ -254,6 +260,11 @@ def _save(fig: plt.Figure, path: Path) -> Path:
     return path
 
 
+def _main_rows(t: pd.DataFrame) -> pd.DataFrame:
+    """The 7 configurations only; the permutation cross-check (PI-*) is reported in table T11."""
+    return t.loc[[c for c in CONFIGS if c in t.index]]
+
+
 def all_figures(T: dict[str, pd.DataFrame], summary: dict, cfg: StudyConfig, out: str | Path) -> list[Path]:
     o = Path(out)
     S = T["stability_all_runs"]
@@ -262,8 +273,8 @@ def all_figures(T: dict[str, pd.DataFrame], summary: dict, cfg: StudyConfig, out
         stability_curves(main, cfg, o),
         performance_curves(T["performance_all_runs"], cfg, o),
         frontier(T["T12_frontier"], o),
-        heatmap(T["T2_spearman_by_scenario"], o),
-        kendall(T["T4_kendall_w"], o),
+        heatmap(_main_rows(T["T2_spearman_by_scenario"]), o),
+        kendall(_main_rows(T["T4_kendall_w"]), o),
     ]
     fr = summary.get("rq2", {}).get("friedman_stability")
     if fr:

@@ -1,0 +1,6 @@
+cfg,family,spearman,spearman_sd,spearman_ci_lo,spearman_ci_hi,jaccard5,cosine,local_jaccard3,decoupling,n_runs
+PI-DT,Permutation,0.620555,0.298061,0.554571,0.684997,0.657504,0.745997,,,330
+PI-EBM,Permutation,0.832978,0.139887,0.798192,0.866492,0.689093,0.922134,,,330
+PI-LR,Permutation,0.908353,0.090352,0.887577,0.92847,0.765584,0.9685,,,330
+PI-RF,Permutation,0.811154,0.158365,0.778249,0.844017,0.746296,0.936175,,,330
+PI-XGB,Permutation,0.773416,0.166699,0.735224,0.810526,0.669889,0.89254,,,330

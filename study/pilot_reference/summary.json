@@ -1,0 +1,42 @@
+{
+  "n_runs": 360,
+  "friedman_stability": {
+    "chi2": 142.7493232268544,
+    "p": 2.633930511693403e-28,
+    "blocks": 33
+  },
+  "mean_rank_stability": {
+    "LR-coef": 4.08,
+    "DT-imp": 7.0,
+    "EBM": 3.55,
+    "RF-SHAP": 1.29,
+    "XGB-SHAP": 4.7,
+    "RF-LIME": 2.48,
+    "XGB-LIME": 4.91
+  },
+  "friedman_f1": {
+    "chi2": 77.31111111111113,
+    "p": 6.462634070312217e-16
+  },
+  "mean_rank_f1": {
+    "LR": 2.19,
+    "DT": 4.97,
+    "EBM": 2.39,
+    "RF": 3.11,
+    "XGB": 2.33
+  },
+  "lime_floor": {
+    "spearman": {
+      "RF-LIME": 0.984,
+      "XGB-LIME": 0.956
+    },
+    "jaccard5": {
+      "RF-LIME": 0.961,
+      "XGB-LIME": 0.972
+    },
+    "local_jaccard3": {
+      "RF-LIME": 0.862,
+      "XGB-LIME": 0.802
+    }
+  }
+}

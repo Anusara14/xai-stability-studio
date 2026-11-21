@@ -199,7 +199,8 @@ def build_tables(R: A.Results, cfg: StudyConfig) -> dict[str, pd.DataFrame]:
 def _f(x: Any, nd: int = 4) -> Any:
     """JSON-safe rounding; NaN/inf become None."""
     if isinstance(x, (float, np.floating)):
-        return None if not math.isfinite(float(x)) else round(float(x), nd)
+        # significant figures, not decimals: tiny p-values must not round to 0
+        return None if not math.isfinite(float(x)) else float(f"{float(x):.{nd}g}")
     if isinstance(x, (np.integer,)):
         return int(x)
     if isinstance(x, (np.bool_,)):
@@ -421,7 +422,6 @@ def ui_payload(T: dict[str, pd.DataFrame], summary: dict[str, Any], cfg: StudyCo
     cfgs = [c for c in CONFIGS if c in set(main.cfg)]
     mdl = [m for m in MODELS if m in set(P.model)]
     fam = {f: [(s.name, s.level) for s in cfg.scenarios if s.family == f] for f in ("missing", "noise", "combined")}
-    f0 = P[P.scenario == A.BASE].groupby("model").f1.mean().to_dict()
     T2 = T["T2_spearman_by_scenario"]
     return _f(
         {
@@ -429,7 +429,11 @@ def ui_payload(T: dict[str, pd.DataFrame], summary: dict[str, Any], cfg: StudyCo
             "stability_curves": {
                 f: _series(main, "cfg", cfgs, sc, "spearman", dict.fromkeys(cfgs, 1.0)) for f, sc in fam.items()
             },
-            "performance_curves": {f: _series(P, "model", mdl, sc, "f1", f0) for f, sc in fam.items()},
+            # F1 as % of the same repeat's clean F1 (absolute F1 per dataset is in T3b)
+            "performance_curves": {
+                f: _series(P.assign(f1_rel=100 - P.f1_drop_pct), "model", mdl, sc, "f1_rel", dict.fromkeys(mdl, 100.0))
+                for f, sc in fam.items()
+            },
             "frontier": _records(T["T12_frontier"]),
             "heatmap": {"rows": list(T2.index), "cols": list(T2.columns), "values": T2.to_numpy(dtype=float).tolist()},
             "kendall_w": _records(T["T4_kendall_w"]),

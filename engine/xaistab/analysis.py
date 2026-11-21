@@ -24,7 +24,11 @@ PLANNED_PAIRS = [
     ("XGB-SHAP", "XGB-LIME"),
     ("DT-imp", "EBM"),
 ]
-DECOUPLING_VARIANTS = {"decoupling": 0.5, "decoupling_any": None, "decoupling_034": 0.34}
+DECOUPLING_VARIANTS = {
+    "decoupling": 0.5,
+    "decoupling_any": None,
+    "decoupling_top1": 0.0,
+}  # J3 < 0 never holds: top-1 only
 H2_LOW = ["S1_miss05", "S2_miss10", "S5_noise05", "S6_noise10"]
 H2_HIGH = ["S3_miss20", "S4_miss30", "S7_noise20", "S9_comb20"]
 H2_MARGIN = 0.05

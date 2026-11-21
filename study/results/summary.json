@@ -1,0 +1,1115 @@
+{
+  "meta": {
+    "n_jobs": 360,
+    "datasets": {
+      "breast_cancer": 569,
+      "heart_disease": 297,
+      "wine_quality": 1359
+    },
+    "repeats": 10,
+    "scenarios": [
+      "S0_baseline",
+      "S1_miss05",
+      "S2_miss10",
+      "S3_miss20",
+      "S4_miss30",
+      "S5_noise05",
+      "S6_noise10",
+      "S7_noise20",
+      "S8_comb10",
+      "S9_comb20",
+      "S10_MAR20",
+      "S11_miss20_KNN"
+    ],
+    "configs": [
+      "LR-coef",
+      "DT-imp",
+      "EBM",
+      "RF-SHAP",
+      "XGB-SHAP",
+      "RF-LIME",
+      "XGB-LIME"
+    ],
+    "n_local": 100,
+    "lime_samples": 800,
+    "lime_floor_runs": 3,
+    "decoupling_threshold": 0.5,
+    "tuned_params": {
+      "breast_cancer": {
+        "LR": {
+          "params": {
+            "C": 0.1
+          },
+          "cv_f1": 0.9725,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "DT": {
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 1
+          },
+          "cv_f1": 0.9355,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "EBM": {
+          "params": {
+            "learning_rate": 0.04,
+            "max_leaves": 2
+          },
+          "cv_f1": 0.9558,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "RF": {
+          "params": {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 3
+          },
+          "cv_f1": 0.946,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "XGB": {
+          "params": {
+            "learning_rate": 0.1,
+            "max_depth": 4,
+            "n_estimators": 100
+          },
+          "cv_f1": 0.949,
+          "folds": 5,
+          "test_size": 0.3
+        }
+      },
+      "heart_disease": {
+        "LR": {
+          "params": {
+            "C": 0.1
+          },
+          "cv_f1": 0.8243,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "DT": {
+          "params": {
+            "max_depth": 3,
+            "min_samples_leaf": 10
+          },
+          "cv_f1": 0.6699,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "EBM": {
+          "params": {
+            "learning_rate": 0.01,
+            "max_leaves": 2
+          },
+          "cv_f1": 0.8169,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "RF": {
+          "params": {
+            "max_depth": 6,
+            "max_features": "sqrt",
+            "min_samples_leaf": 3
+          },
+          "cv_f1": 0.7685,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "XGB": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "n_estimators": 100
+          },
+          "cv_f1": 0.7456,
+          "folds": 5,
+          "test_size": 0.3
+        }
+      },
+      "wine_quality": {
+        "LR": {
+          "params": {
+            "C": 0.1
+          },
+          "cv_f1": 0.5275,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "DT": {
+          "params": {
+            "max_depth": 2,
+            "min_samples_leaf": 1
+          },
+          "cv_f1": 0.4832,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "EBM": {
+          "params": {
+            "learning_rate": 0.01,
+            "max_leaves": 3
+          },
+          "cv_f1": 0.554,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "RF": {
+          "params": {
+            "max_depth": null,
+            "max_features": "sqrt",
+            "min_samples_leaf": 3
+          },
+          "cv_f1": 0.5921,
+          "folds": 5,
+          "test_size": 0.3
+        },
+        "XGB": {
+          "params": {
+            "learning_rate": 0.05,
+            "max_depth": 2,
+            "n_estimators": 300
+          },
+          "cv_f1": 0.5777,
+          "folds": 5,
+          "test_size": 0.3
+        }
+      }
+    },
+    "mar_drivers": {
+      "breast_cancer": [
+        "concave_points3"
+      ],
+      "heart_disease": [
+        "ca",
+        "oldpeak",
+        "thalach"
+      ],
+      "wine_quality": [
+        "alcohol"
+      ]
+    },
+    "missing_rate_by_scenario": {
+      "S0_baseline": 0.0,
+      "S10_MAR20": 0.2009,
+      "S11_miss20_KNN": 0.2004,
+      "S1_miss05": 0.05098,
+      "S2_miss10": 0.09975,
+      "S3_miss20": 0.2017,
+      "S4_miss30": 0.3008,
+      "S5_noise05": 0.0,
+      "S6_noise10": 0.0,
+      "S7_noise20": 0.0,
+      "S8_comb10": 0.09857,
+      "S9_comb20": 0.2007
+    }
+  },
+  "rq1": {
+    "answer": "The largest mean relative F1 drop was 3.1% (LR under S4_miss30); the mean drop across all models and degraded scenarios was 0.5%. Models differed significantly in F1 (Friedman χ² = 72.7, p = 6e-15, 33 blocks).",
+    "max_mean_f1_drop_pct": 3.132,
+    "worst": [
+      "LR",
+      "S4_miss30"
+    ],
+    "per_model": {
+      "DT": {
+        "f1_baseline": 0.6845,
+        "max_mean_f1_drop_pct": 2.338,
+        "worst_scenario": "S3_miss20"
+      },
+      "EBM": {
+        "f1_baseline": 0.7562,
+        "max_mean_f1_drop_pct": 1.696,
+        "worst_scenario": "S4_miss30"
+      },
+      "LR": {
+        "f1_baseline": 0.7586,
+        "max_mean_f1_drop_pct": 3.132,
+        "worst_scenario": "S4_miss30"
+      },
+      "RF": {
+        "f1_baseline": 0.7547,
+        "max_mean_f1_drop_pct": 1.766,
+        "worst_scenario": "S3_miss20"
+      },
+      "XGB": {
+        "f1_baseline": 0.7519,
+        "max_mean_f1_drop_pct": 1.488,
+        "worst_scenario": "S3_miss20"
+      }
+    },
+    "friedman_f1": {
+      "chi2": 72.73,
+      "p": 6.025e-15,
+      "n_blocks": 33,
+      "k": 5,
+      "mean_ranks": {
+        "DT": 5.0,
+        "EBM": 2.242,
+        "LR": 2.061,
+        "RF": 2.909,
+        "XGB": 2.788
+      },
+      "critical_difference": 1.062,
+      "nemenyi_p": {
+        "DT": {
+          "DT": 1.0,
+          "EBM": 0.0,
+          "LR": 0.0,
+          "RF": 1e-06,
+          "XGB": 0.0
+        },
+        "EBM": {
+          "DT": 0.0,
+          "EBM": 1.0,
+          "LR": 0.9903,
+          "RF": 0.426,
+          "XGB": 0.6268
+        },
+        "LR": {
+          "DT": 0.0,
+          "EBM": 0.9903,
+          "LR": 1.0,
+          "RF": 0.1873,
+          "XGB": 0.3345
+        },
+        "RF": {
+          "DT": 1e-06,
+          "EBM": 0.426,
+          "LR": 0.1873,
+          "RF": 1.0,
+          "XGB": 0.998
+        },
+        "XGB": {
+          "DT": 0.0,
+          "EBM": 0.6268,
+          "LR": 0.3345,
+          "RF": 0.998,
+          "XGB": 1.0
+        }
+      }
+    }
+  },
+  "rq2": {
+    "answer": "Mean global stability (Spearman ρ vs clean baseline) was highest for RF-SHAP (0.952) and lowest for DT-imp (0.611). Built-in configurations averaged 0.799; post-hoc averaged 0.891. Configurations differed significantly in stability (Friedman χ² = 147.2, p = 3e-29, 33 blocks).",
+    "ranking": [
+      {
+        "cfg": "RF-SHAP",
+        "family": "Post-hoc",
+        "spearman": 0.9517,
+        "spearman_ci_lo": 0.9418,
+        "spearman_ci_hi": 0.9611
+      },
+      {
+        "cfg": "RF-LIME",
+        "family": "Post-hoc",
+        "spearman": 0.937,
+        "spearman_ci_lo": 0.9268,
+        "spearman_ci_hi": 0.9473
+      },
+      {
+        "cfg": "LR-coef",
+        "family": "Built-in",
+        "spearman": 0.9057,
+        "spearman_ci_lo": 0.8808,
+        "spearman_ci_hi": 0.9289
+      },
+      {
+        "cfg": "EBM",
+        "family": "Built-in",
+        "spearman": 0.8799,
+        "spearman_ci_lo": 0.8549,
+        "spearman_ci_hi": 0.9038
+      },
+      {
+        "cfg": "XGB-LIME",
+        "family": "Post-hoc",
+        "spearman": 0.8387,
+        "spearman_ci_lo": 0.8139,
+        "spearman_ci_hi": 0.8633
+      },
+      {
+        "cfg": "XGB-SHAP",
+        "family": "Post-hoc",
+        "spearman": 0.8383,
+        "spearman_ci_lo": 0.8128,
+        "spearman_ci_hi": 0.8638
+      },
+      {
+        "cfg": "DT-imp",
+        "family": "Built-in",
+        "spearman": 0.611,
+        "spearman_ci_lo": 0.5454,
+        "spearman_ci_hi": 0.6742
+      }
+    ],
+    "family_means": {
+      "Built-in": 0.7989,
+      "Post-hoc": 0.8914
+    },
+    "friedman_stability": {
+      "chi2": 147.2,
+      "p": 3.05e-29,
+      "n_blocks": 33,
+      "k": 7,
+      "mean_ranks": {
+        "DT-imp": 6.939,
+        "EBM": 3.909,
+        "LR-coef": 3.0,
+        "RF-LIME": 2.455,
+        "RF-SHAP": 1.485,
+        "XGB-LIME": 5.061,
+        "XGB-SHAP": 5.152
+      },
+      "critical_difference": 1.568,
+      "nemenyi_p": {
+        "DT-imp": {
+          "DT-imp": 1.0,
+          "EBM": 0.0,
+          "LR-coef": 0.0,
+          "RF-LIME": 0.0,
+          "RF-SHAP": 0.0,
+          "XGB-LIME": 0.007515,
+          "XGB-SHAP": 0.01365
+        },
+        "EBM": {
+          "DT-imp": 0.0,
+          "EBM": 1.0,
+          "LR-coef": 0.6097,
+          "RF-LIME": 0.08969,
+          "RF-SHAP": 0.000105,
+          "XGB-LIME": 0.3146,
+          "XGB-SHAP": 0.2266
+        },
+        "LR-coef": {
+          "DT-imp": 0.0,
+          "EBM": 0.6097,
+          "LR-coef": 1.0,
+          "RF-LIME": 0.9483,
+          "RF-SHAP": 0.06613,
+          "XGB-LIME": 0.002057,
+          "XGB-SHAP": 0.001025
+        },
+        "RF-LIME": {
+          "DT-imp": 0.0,
+          "EBM": 0.08969,
+          "LR-coef": 0.9483,
+          "RF-LIME": 1.0,
+          "RF-SHAP": 0.5321,
+          "XGB-LIME": 2e-05,
+          "XGB-SHAP": 8e-06
+        },
+        "RF-SHAP": {
+          "DT-imp": 0.0,
+          "EBM": 0.000105,
+          "LR-coef": 0.06613,
+          "RF-LIME": 0.5321,
+          "RF-SHAP": 1.0,
+          "XGB-LIME": 0.0,
+          "XGB-SHAP": 0.0
+        },
+        "XGB-LIME": {
+          "DT-imp": 0.007515,
+          "EBM": 0.3146,
+          "LR-coef": 0.002057,
+          "RF-LIME": 2e-05,
+          "RF-SHAP": 0.0,
+          "XGB-LIME": 1.0,
+          "XGB-SHAP": 1.0
+        },
+        "XGB-SHAP": {
+          "DT-imp": 0.01365,
+          "EBM": 0.2266,
+          "LR-coef": 0.001025,
+          "RF-LIME": 8e-06,
+          "RF-SHAP": 0.0,
+          "XGB-LIME": 1.0,
+          "XGB-SHAP": 1.0
+        }
+      }
+    },
+    "planned_pairs": [
+      {
+        "A": "EBM",
+        "B": "XGB-SHAP",
+        "n": 33,
+        "W": 71.0,
+        "p": 6.847e-05,
+        "r_rb": 0.7469,
+        "mean_a": 0.8799,
+        "mean_b": 0.8383,
+        "mean_diff": 0.04163,
+        "p_holm": 0.0002704,
+        "significant": true
+      },
+      {
+        "A": "EBM",
+        "B": "RF-SHAP",
+        "n": 33,
+        "W": 24.0,
+        "p": 4.573e-06,
+        "r_rb": -0.9144,
+        "mean_a": 0.8799,
+        "mean_b": 0.9517,
+        "mean_diff": -0.07179,
+        "p_holm": 2.744e-05,
+        "significant": true
+      },
+      {
+        "A": "EBM",
+        "B": "XGB-LIME",
+        "n": 33,
+        "W": 51.0,
+        "p": 8.075e-06,
+        "r_rb": 0.8182,
+        "mean_a": 0.8799,
+        "mean_b": 0.8387,
+        "mean_diff": 0.04124,
+        "p_holm": 4.038e-05,
+        "significant": true
+      },
+      {
+        "A": "EBM",
+        "B": "RF-LIME",
+        "n": 33,
+        "W": 57.5,
+        "p": 6.759e-05,
+        "r_rb": -0.795,
+        "mean_a": 0.8799,
+        "mean_b": 0.937,
+        "mean_diff": -0.05704,
+        "p_holm": 0.0002704,
+        "significant": true
+      },
+      {
+        "A": "LR-coef",
+        "B": "RF-SHAP",
+        "n": 33,
+        "W": 72.0,
+        "p": 7.539e-05,
+        "r_rb": -0.7433,
+        "mean_a": 0.9057,
+        "mean_b": 0.9517,
+        "mean_diff": -0.04604,
+        "p_holm": 0.0002704,
+        "significant": true
+      },
+      {
+        "A": "LR-coef",
+        "B": "XGB-SHAP",
+        "n": 33,
+        "W": 40.0,
+        "p": 2.015e-06,
+        "r_rb": 0.8574,
+        "mean_a": 0.9057,
+        "mean_b": 0.8383,
+        "mean_diff": 0.06738,
+        "p_holm": 1.411e-05,
+        "significant": true
+      },
+      {
+        "A": "RF-SHAP",
+        "B": "RF-LIME",
+        "n": 33,
+        "W": 31.0,
+        "p": 5.53e-07,
+        "r_rb": 0.8895,
+        "mean_a": 0.9517,
+        "mean_b": 0.937,
+        "mean_diff": 0.01475,
+        "p_holm": 4.424e-06,
+        "significant": true
+      },
+      {
+        "A": "XGB-SHAP",
+        "B": "XGB-LIME",
+        "n": 33,
+        "W": 279.0,
+        "p": 0.9859,
+        "r_rb": -0.005348,
+        "mean_a": 0.8383,
+        "mean_b": 0.8387,
+        "mean_diff": -0.0003906,
+        "p_holm": 0.9859,
+        "significant": false
+      },
+      {
+        "A": "DT-imp",
+        "B": "EBM",
+        "n": 33,
+        "W": 0.0,
+        "p": 2.328e-10,
+        "r_rb": -1.0,
+        "mean_a": 0.611,
+        "mean_b": 0.8799,
+        "mean_diff": -0.2689,
+        "p_holm": 2.095e-09,
+        "significant": true
+      }
+    ]
+  },
+  "hypotheses": [
+    {
+      "id": "H1",
+      "verdict": "partly supported",
+      "rule": "For each of EBM and LR-coef against each of RF-LIME and XGB-LIME: two-sided Wilcoxon signed-rank over dataset×scenario blocks (Holm across the 4 pairs). A pair passes when the built-in side has the higher mean, Holm p < 0.05, and the higher mean at every one of the degraded scenarios. Supported = all 4 pass; partly = 1–3; not supported = 0.",
+      "tests": [
+        {
+          "built_in": "EBM",
+          "lime": "RF-LIME",
+          "p_holm": 0.0001352,
+          "higher_at_every_level": false,
+          "levels_higher": 0,
+          "n_levels": 11,
+          "passes": false,
+          "n": 33,
+          "W": 57.5,
+          "p": 6.759e-05,
+          "r_rb": -0.795,
+          "mean_a": 0.8799,
+          "mean_b": 0.937,
+          "mean_diff": -0.05704
+        },
+        {
+          "built_in": "EBM",
+          "lime": "XGB-LIME",
+          "p_holm": 2.423e-05,
+          "higher_at_every_level": true,
+          "levels_higher": 11,
+          "n_levels": 11,
+          "passes": true,
+          "n": 33,
+          "W": 51.0,
+          "p": 8.075e-06,
+          "r_rb": 0.8182,
+          "mean_a": 0.8799,
+          "mean_b": 0.8387,
+          "mean_diff": 0.04124
+        },
+        {
+          "built_in": "LR-coef",
+          "lime": "RF-LIME",
+          "p_holm": 0.00253,
+          "higher_at_every_level": false,
+          "levels_higher": 3,
+          "n_levels": 11,
+          "passes": false,
+          "n": 33,
+          "W": 111.5,
+          "p": 0.00253,
+          "r_rb": -0.6025,
+          "mean_a": 0.9057,
+          "mean_b": 0.937,
+          "mean_diff": -0.03129
+        },
+        {
+          "built_in": "LR-coef",
+          "lime": "XGB-LIME",
+          "p_holm": 2.575e-06,
+          "higher_at_every_level": true,
+          "levels_higher": 11,
+          "n_levels": 11,
+          "passes": true,
+          "n": 33,
+          "W": 32.0,
+          "p": 6.438e-07,
+          "r_rb": 0.8859,
+          "mean_a": 0.9057,
+          "mean_b": 0.8387,
+          "mean_diff": 0.06699
+        }
+      ]
+    },
+    {
+      "id": "H2",
+      "verdict": "partly supported",
+      "rule": "For RF-SHAP and XGB-SHAP against EBM. Low = S1,S2,S5,S6; high = S3,S4,S7,S9. Comparable at low = |mean Δρ| < 0.05 and Wilcoxon not significant on low blocks. Diverges at high = |mean Δρ| at high > at low and Wilcoxon significant on high blocks. Holm across the 4 tests. Supported = both configurations meet both conditions; partly = one configuration meets both conditions, or one condition holds for both configurations; not supported = otherwise.",
+      "tests": [
+        {
+          "cfg": "RF-SHAP",
+          "low": {
+            "abs_mean_diff": 0.05139,
+            "mean_diff": 0.05139,
+            "p": 0.001465,
+            "test": {
+              "n": 12,
+              "W": 2.0,
+              "p": 0.001465,
+              "r_rb": 0.9487,
+              "mean_a": 0.9754,
+              "mean_b": 0.924,
+              "mean_diff": 0.05139
+            },
+            "p_holm": 0.005859
+          },
+          "high": {
+            "abs_mean_diff": 0.08861,
+            "mean_diff": 0.08861,
+            "p": 0.004883,
+            "test": {
+              "n": 12,
+              "W": 5.0,
+              "p": 0.004883,
+              "r_rb": 0.8718,
+              "mean_a": 0.9418,
+              "mean_b": 0.8532,
+              "mean_diff": 0.08861
+            },
+            "p_holm": 0.01465
+          },
+          "comparable_low": false,
+          "diverges_high": true
+        },
+        {
+          "cfg": "XGB-SHAP",
+          "low": {
+            "abs_mean_diff": 0.02478,
+            "mean_diff": -0.02478,
+            "p": 0.05225,
+            "test": {
+              "n": 12,
+              "W": 14.0,
+              "p": 0.05225,
+              "r_rb": -0.641,
+              "mean_a": 0.8992,
+              "mean_b": 0.924,
+              "mean_diff": -0.02478
+            },
+            "p_holm": 0.05225
+          },
+          "high": {
+            "abs_mean_diff": 0.0534,
+            "mean_diff": -0.0534,
+            "p": 0.009277,
+            "test": {
+              "n": 12,
+              "W": 7.0,
+              "p": 0.009277,
+              "r_rb": -0.8205,
+              "mean_a": 0.7998,
+              "mean_b": 0.8532,
+              "mean_diff": -0.0534
+            },
+            "p_holm": 0.01855
+          },
+          "comparable_low": true,
+          "diverges_high": true
+        }
+      ]
+    },
+    {
+      "id": "H3",
+      "verdict": "supported",
+      "rule": "Per configuration, per block: stability loss = (1 − ρ)·100, performance loss = relative F1 drop %. One-sided Wilcoxon (stability loss > F1 loss), Holm across configurations. Supported = all configurations significant; partly = at least one; not supported = none.",
+      "tests": [
+        {
+          "cfg": "DT-imp",
+          "mean_stability_loss": 38.9,
+          "mean_f1_loss": -0.001062,
+          "p_holm": 8.149e-10,
+          "passes": true,
+          "n": 33,
+          "W": 561.0,
+          "p": 1.164e-10,
+          "r_rb": 1.0,
+          "mean_a": 38.9,
+          "mean_b": -0.001062,
+          "mean_diff": 38.9
+        },
+        {
+          "cfg": "EBM",
+          "mean_stability_loss": 12.01,
+          "mean_f1_loss": 0.3467,
+          "p_holm": 8.149e-10,
+          "passes": true,
+          "n": 33,
+          "W": 561.0,
+          "p": 1.164e-10,
+          "r_rb": 1.0,
+          "mean_a": 12.01,
+          "mean_b": 0.3467,
+          "mean_diff": 11.66
+        },
+        {
+          "cfg": "LR-coef",
+          "mean_stability_loss": 9.432,
+          "mean_f1_loss": 1.172,
+          "p_holm": 8.149e-10,
+          "passes": true,
+          "n": 33,
+          "W": 561.0,
+          "p": 1.164e-10,
+          "r_rb": 1.0,
+          "mean_a": 9.432,
+          "mean_b": 1.172,
+          "mean_diff": 8.26
+        },
+        {
+          "cfg": "RF-LIME",
+          "mean_stability_loss": 6.303,
+          "mean_f1_loss": 0.5383,
+          "p_holm": 8.149e-10,
+          "passes": true,
+          "n": 33,
+          "W": 561.0,
+          "p": 1.164e-10,
+          "r_rb": 1.0,
+          "mean_a": 6.303,
+          "mean_b": 0.5383,
+          "mean_diff": 5.765
+        },
+        {
+          "cfg": "RF-SHAP",
+          "mean_stability_loss": 4.828,
+          "mean_f1_loss": 0.5383,
+          "p_holm": 8.149e-10,
+          "passes": true,
+          "n": 33,
+          "W": 561.0,
+          "p": 1.164e-10,
+          "r_rb": 1.0,
+          "mean_a": 4.828,
+          "mean_b": 0.5383,
+          "mean_diff": 4.29
+        },
+        {
+          "cfg": "XGB-LIME",
+          "mean_stability_loss": 16.13,
+          "mean_f1_loss": 0.4922,
+          "p_holm": 8.149e-10,
+          "passes": true,
+          "n": 33,
+          "W": 561.0,
+          "p": 1.164e-10,
+          "r_rb": 1.0,
+          "mean_a": 16.13,
+          "mean_b": 0.4922,
+          "mean_diff": 15.64
+        },
+        {
+          "cfg": "XGB-SHAP",
+          "mean_stability_loss": 16.17,
+          "mean_f1_loss": 0.4922,
+          "p_holm": 8.149e-10,
+          "passes": true,
+          "n": 33,
+          "W": 561.0,
+          "p": 1.164e-10,
+          "r_rb": 1.0,
+          "mean_a": 16.17,
+          "mean_b": 0.4922,
+          "mean_diff": 15.68
+        }
+      ]
+    }
+  ],
+  "floors": [
+    {
+      "cfg": "DT-imp",
+      "kind": "refit",
+      "spearman": 0.9877,
+      "jaccard5": 0.9889,
+      "cosine": 0.9999,
+      "local_jaccard3": null
+    },
+    {
+      "cfg": "EBM",
+      "kind": "refit",
+      "spearman": 0.9561,
+      "jaccard5": 0.8365,
+      "cosine": 0.9918,
+      "local_jaccard3": 0.7979
+    },
+    {
+      "cfg": "LR-coef",
+      "kind": "refit",
+      "spearman": 1.0,
+      "jaccard5": 1.0,
+      "cosine": 1.0,
+      "local_jaccard3": 1.0
+    },
+    {
+      "cfg": "RF-LIME",
+      "kind": "lime_seed",
+      "spearman": 0.9935,
+      "jaccard5": 0.9852,
+      "cosine": 0.9999,
+      "local_jaccard3": 0.8496
+    },
+    {
+      "cfg": "RF-LIME",
+      "kind": "refit",
+      "spearman": 0.9781,
+      "jaccard5": 0.9333,
+      "cosine": 0.9966,
+      "local_jaccard3": 0.8989
+    },
+    {
+      "cfg": "RF-SHAP",
+      "kind": "refit",
+      "spearman": 0.9833,
+      "jaccard5": 0.9333,
+      "cosine": 0.9959,
+      "local_jaccard3": 0.845
+    },
+    {
+      "cfg": "XGB-LIME",
+      "kind": "lime_seed",
+      "spearman": 0.9811,
+      "jaccard5": 0.9778,
+      "cosine": 0.9999,
+      "local_jaccard3": 0.8438
+    },
+    {
+      "cfg": "XGB-LIME",
+      "kind": "refit",
+      "spearman": 0.9622,
+      "jaccard5": 0.8619,
+      "cosine": 0.9915,
+      "local_jaccard3": 0.8442
+    },
+    {
+      "cfg": "XGB-SHAP",
+      "kind": "refit",
+      "spearman": 0.9637,
+      "jaccard5": 0.8587,
+      "cosine": 0.9948,
+      "local_jaccard3": 0.8519
+    }
+  ],
+  "audc": [
+    {
+      "cfg": "LR-coef",
+      "audc_missing": 0.8999,
+      "audc_f1_missing": 0.9889,
+      "audc_noise": 0.983,
+      "audc_f1_noise": 0.9993
+    },
+    {
+      "cfg": "DT-imp",
+      "audc_missing": 0.595,
+      "audc_f1_missing": 0.995,
+      "audc_noise": 0.7797,
+      "audc_f1_noise": 1.017
+    },
+    {
+      "cfg": "EBM",
+      "audc_missing": 0.8866,
+      "audc_f1_missing": 0.9953,
+      "audc_noise": 0.9316,
+      "audc_f1_noise": 1.003
+    },
+    {
+      "cfg": "RF-SHAP",
+      "audc_missing": 0.9549,
+      "audc_f1_missing": 0.9898,
+      "audc_noise": 0.9809,
+      "audc_f1_noise": 1.001
+    },
+    {
+      "cfg": "XGB-SHAP",
+      "audc_missing": 0.8461,
+      "audc_f1_missing": 0.9918,
+      "audc_noise": 0.91,
+      "audc_f1_noise": 1.001
+    },
+    {
+      "cfg": "RF-LIME",
+      "audc_missing": 0.9379,
+      "audc_f1_missing": 0.9898,
+      "audc_noise": 0.9733,
+      "audc_f1_noise": 1.001
+    },
+    {
+      "cfg": "XGB-LIME",
+      "audc_missing": 0.843,
+      "audc_f1_missing": 0.9918,
+      "audc_noise": 0.9167,
+      "audc_f1_noise": 1.001
+    }
+  ],
+  "rq3": {
+    "answer": "Explanation stability fell faster than F1 for 7 of 7 configurations (one-sided Wilcoxon, Holm). Median ratio of stability loss to F1 loss: 22.2×. Mean decoupling (same prediction, changed explanation) ranged from 27.1% to 45.8% of test instances.",
+    "n_faster": 7,
+    "n_configs": 7,
+    "median_loss_ratio": 22.24,
+    "decoupling": [
+      {
+        "cfg": "LR-coef",
+        "decoupling": 27.06,
+        "decoupling_any": 44.44,
+        "decoupling_top1": 23.91
+      },
+      {
+        "cfg": "EBM",
+        "decoupling": 41.44,
+        "decoupling_any": 63.2,
+        "decoupling_top1": 35.86
+      },
+      {
+        "cfg": "RF-SHAP",
+        "decoupling": 32.44,
+        "decoupling_any": 53.32,
+        "decoupling_top1": 29.36
+      },
+      {
+        "cfg": "XGB-SHAP",
+        "decoupling": 45.77,
+        "decoupling_any": 64.61,
+        "decoupling_top1": 39.54
+      },
+      {
+        "cfg": "RF-LIME",
+        "decoupling": 28.58,
+        "decoupling_any": 46.04,
+        "decoupling_top1": 27.23
+      },
+      {
+        "cfg": "XGB-LIME",
+        "decoupling": 44.81,
+        "decoupling_any": 62.94,
+        "decoupling_top1": 40.59
+      }
+    ],
+    "h3_verdict": "supported"
+  },
+  "rq4": {
+    "answer": "RF-SHAP gave the best accuracy–stability trade-off in 7 of 11 degraded scenarios. 1 pair(s) of configurations swapped their stability order between low and high degradation.",
+    "rule": "Within a scenario, a configuration is Pareto-optimal if no other configuration has both higher mean F1 and higher mean Spearman ρ. The single best trade-off is the highest mean of min–max-normalised F1 and ρ.",
+    "best_per_scenario": [
+      {
+        "scenario": "S10_MAR20",
+        "cfg": "RF-SHAP",
+        "f1": 0.746,
+        "spearman": 0.9086
+      },
+      {
+        "scenario": "S11_miss20_KNN",
+        "cfg": "RF-SHAP",
+        "f1": 0.7503,
+        "spearman": 0.9322
+      },
+      {
+        "scenario": "S1_miss05",
+        "cfg": "RF-SHAP",
+        "f1": 0.7572,
+        "spearman": 0.9735
+      },
+      {
+        "scenario": "S2_miss10",
+        "cfg": "LR-coef",
+        "f1": 0.7555,
+        "spearman": 0.9327
+      },
+      {
+        "scenario": "S3_miss20",
+        "cfg": "RF-SHAP",
+        "f1": 0.7425,
+        "spearman": 0.9444
+      },
+      {
+        "scenario": "S4_miss30",
+        "cfg": "RF-SHAP",
+        "f1": 0.7429,
+        "spearman": 0.9264
+      },
+      {
+        "scenario": "S5_noise05",
+        "cfg": "LR-coef",
+        "f1": 0.7589,
+        "spearman": 0.9914
+      },
+      {
+        "scenario": "S6_noise10",
+        "cfg": "LR-coef",
+        "f1": 0.757,
+        "spearman": 0.9857
+      },
+      {
+        "scenario": "S7_noise20",
+        "cfg": "LR-coef",
+        "f1": 0.7586,
+        "spearman": 0.962
+      },
+      {
+        "scenario": "S8_comb10",
+        "cfg": "RF-SHAP",
+        "f1": 0.755,
+        "spearman": 0.9593
+      },
+      {
+        "scenario": "S9_comb20",
+        "cfg": "RF-SHAP",
+        "f1": 0.7498,
+        "spearman": 0.9321
+      }
+    ],
+    "pareto": {
+      "S10_MAR20": [
+        "RF-SHAP"
+      ],
+      "S11_miss20_KNN": [
+        "EBM",
+        "RF-SHAP"
+      ],
+      "S1_miss05": [
+        "RF-SHAP"
+      ],
+      "S2_miss10": [
+        "LR-coef",
+        "RF-SHAP"
+      ],
+      "S3_miss20": [
+        "EBM",
+        "LR-coef",
+        "RF-SHAP"
+      ],
+      "S4_miss30": [
+        "EBM",
+        "RF-SHAP",
+        "XGB-SHAP"
+      ],
+      "S5_noise05": [
+        "EBM",
+        "LR-coef"
+      ],
+      "S6_noise10": [
+        "EBM",
+        "LR-coef"
+      ],
+      "S7_noise20": [
+        "LR-coef",
+        "RF-SHAP"
+      ],
+      "S8_comb10": [
+        "EBM",
+        "RF-SHAP"
+      ],
+      "S9_comb20": [
+        "RF-SHAP"
+      ]
+    },
+    "stability_order_flips": [
+      [
+        "XGB-LIME",
+        "XGB-SHAP"
+      ]
+    ],
+    "low_scenarios": [
+      "S1_miss05",
+      "S2_miss10",
+      "S5_noise05",
+      "S6_noise10"
+    ],
+    "high_scenarios": [
+      "S3_miss20",
+      "S4_miss30",
+      "S7_noise20",
+      "S9_comb20"
+    ]
+  }
+}

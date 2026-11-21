@@ -1,0 +1,8 @@
+cfg,family,spearman,jaccard5,cosine,local_jaccard3,decoupling
+LR-coef,Built-in,0.823,0.661,0.955,0.667,56.145
+DT-imp,Built-in,0.502,0.455,0.772,,
+EBM,Built-in,0.857,0.679,0.953,0.61,61.37
+RF-SHAP,Post-hoc,0.939,0.799,0.979,0.661,58.424
+XGB-SHAP,Post-hoc,0.823,0.668,0.934,0.553,70.545
+RF-LIME,Post-hoc,0.909,0.772,0.973,0.728,49.648
+XGB-LIME,Post-hoc,0.821,0.654,0.927,0.565,67.139
