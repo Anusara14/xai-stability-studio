@@ -1,0 +1,37 @@
+[project]
+name = "xai-stability-studio"
+version = "0.1.0"
+requires-python = ">=3.11,<3.13"
+dependencies = ["xaistab"]
+
+[tool.uv]
+package = false
+
+[tool.uv.workspace]
+members = ["engine"]
+
+[tool.uv.sources]
+xaistab = { workspace = true }
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-cov>=5",
+    "mypy>=1.11",
+    "ruff>=0.6",
+    "types-PyYAML",
+]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+ignore = ["E731"]
+
+[tool.mypy]
+python_version = "3.12"
+ignore_missing_imports = true
+warn_unused_ignores = true
+check_untyped_defs = true

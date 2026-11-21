@@ -1,0 +1,4 @@
+- `breast_cancer.csv` — Breast Cancer Wisconsin (Diagnostic), UCI ML Repository id 17, doi:10.24432/C5DW2B, licence CC BY 4.0, downloaded 2026-11-21 via ucimlrepo, 569 rows.
+- `heart_disease.csv` — Heart Disease (Cleveland), UCI ML Repository id 45, doi:10.24432/C52P4X, licence CC BY 4.0, downloaded 2026-11-21 via ucimlrepo, 303 rows.
+- `wine_quality.csv` — Wine Quality (red), UCI ML Repository id 186, doi:10.24432/C56S3T, licence CC BY 4.0, downloaded 2026-11-21 via ucimlrepo, 6497 rows.
+- `iris.csv` — Iris (debug only), UCI ML Repository id 53, doi:n/a, licence CC BY 4.0, downloaded 2026-11-21 via ucimlrepo, 150 rows.

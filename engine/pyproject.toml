@@ -1,0 +1,20 @@
+[project]
+name = "xaistab"
+version = "0.1.0"
+description = "Explanation-stability experiment engine for XAI Stability Studio"
+requires-python = ">=3.11,<3.13"
+dependencies = [
+  "numpy", "pandas", "scipy", "scikit-learn", "xgboost", "interpret-core", "shap", "lime",
+  "statsmodels", "scikit-posthocs", "matplotlib", "joblib", "pyyaml", "ucimlrepo", "tqdm",
+]
+
+[project.scripts]
+xaistab = "xaistab.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: end-to-end runs"]

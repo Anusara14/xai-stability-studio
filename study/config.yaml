@@ -1,0 +1,15 @@
+# Full study (master prompt §2). Scenarios S0–S11 come from xaistab.config.DEFAULT_SCENARIOS.
+datasets: [breast_cancer, heart_disease, wine_quality]
+repeats: 10
+n_local: 100
+lime_samples: 800
+lime_floor_runs: 3
+refit_floor: true
+perm_repeats: 10
+decoupling_threshold: 0.5
+tune: true
+cv_folds: 5
+n_jobs: 18
+raw_dir: data/raw
+cache_dir: study/results/cache
+results_dir: study/results

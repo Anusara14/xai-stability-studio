@@ -1,0 +1,16 @@
+# Smoke study (master prompt §7): breast cancer, 2 repeats, 3 scenarios. Untuned for speed.
+datasets: [breast_cancer]
+repeats: 2
+scenarios:
+  - {name: S0_baseline}
+  - {name: S3_miss20, missing: 0.20, family: missing, level: 20}
+  - {name: S7_noise20, noise: 0.20, family: noise, level: 20}
+n_local: 20
+lime_samples: 300
+lime_floor_runs: 1
+perm_repeats: 3
+tune: false
+n_jobs: 6
+raw_dir: data/raw
+cache_dir: study/tiny_results/cache
+results_dir: study/tiny_results
