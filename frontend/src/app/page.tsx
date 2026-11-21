@@ -4,14 +4,7 @@ import { StabilityCurves } from "@/components/charts/stability-curves"
 import { Readout } from "@/components/kit/readout"
 import { Verdict } from "@/components/kit/verdict"
 import { buttonVariants } from "@/components/ui/button"
-import { findings, fmt, summary } from "@/lib/study"
-
-/** Hypothesis wording from the approved proposal (§7); the verdicts come from summary.json. */
-const HYPOTHESES: Record<string, string> = {
-  H1: "Built-in explanations of EBM and logistic regression are more stable than LIME at every level.",
-  H2: "TreeSHAP is about as stable as EBM at low degradation and diverges at high degradation.",
-  H3: "For every configuration, explanation stability falls faster than predictive performance.",
-}
+import { findings, fmt, HYPOTHESIS_TEXT, summary } from "@/lib/study"
 
 export default function OverviewPage() {
   const { rq1, rq2, rq3, rq4, meta, hypotheses } = summary
@@ -90,7 +83,7 @@ export default function OverviewPage() {
                   <span className="font-display font-semibold text-ink">{h.id}</span>
                   <Verdict value={h.verdict} />
                 </div>
-                <p className="text-sm text-ink-2">{HYPOTHESES[h.id]}</p>
+                <p className="text-sm text-ink-2">{HYPOTHESIS_TEXT[h.id]}</p>
               </li>
             ))}
           </ol>

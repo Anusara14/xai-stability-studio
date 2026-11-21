@@ -57,6 +57,16 @@ def list_benchmarks(s: Settings) -> list[dict[str, Any]]:
 
 
 # ---------------------------------------------------------------- upload
+MAX_LISTED_VALUES = 20  # the target picker lists the values of low-cardinality columns
+
+
+def _values(col: pd.Series) -> list[str] | None:
+    vals = col.dropna().unique()
+    if len(vals) > MAX_LISTED_VALUES:
+        return None
+    return sorted(str(v) for v in vals)
+
+
 def _column_info(df: pd.DataFrame) -> list[dict[str, Any]]:
     return [
         {
@@ -64,6 +74,7 @@ def _column_info(df: pd.DataFrame) -> list[dict[str, Any]]:
             "kind": "numeric" if pd.api.types.is_numeric_dtype(df[c]) else "categorical",
             "missing_pct": round(float(df[c].isna().mean() * 100), 2),
             "unique": int(df[c].nunique(dropna=True)),
+            "values": _values(df[c]),
         }
         for c in df.columns
     ]

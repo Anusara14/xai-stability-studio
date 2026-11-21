@@ -2,6 +2,7 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Suspense } from "react"
 
 import { GROUP_LABEL, NAV, type NavItem } from "./nav-items"
 
@@ -13,9 +14,26 @@ interface NavListProps {
   onNavigate?: () => void
 }
 
+interface NavItemsProps extends NavListProps {
+  pathname: string
+}
+
 /** The labelled side rail (Hallmark N3, adapted): groups by task, one cobalt tick on the active page. */
+function ActiveNav({ onNavigate }: NavListProps) {
+  return <NavItems pathname={usePathname()} onNavigate={onNavigate} />
+}
+
+/** Wrapped in Suspense so pages with runtime params can still prerender; the fallback is the same
+ * navigation without the active marker. */
 export function NavList({ onNavigate }: NavListProps) {
-  const pathname = usePathname()
+  return (
+    <Suspense fallback={<NavItems pathname="" onNavigate={onNavigate} />}>
+      <ActiveNav onNavigate={onNavigate} />
+    </Suspense>
+  )
+}
+
+function NavItems({ onNavigate, pathname }: NavItemsProps) {
   const groups = (["study", "studio", "help"] as const).map((g) => ({ g, items: NAV.filter((n) => n.group === g) }))
   return (
     <nav aria-label="Main" className="flex flex-col gap-6">

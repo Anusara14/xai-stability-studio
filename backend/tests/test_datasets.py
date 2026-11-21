@@ -20,7 +20,9 @@ def test_list_benchmarks(client: TestClient) -> None:
 def test_upload_and_profile(client: TestClient) -> None:
     up = upload(client)
     assert up["id"].startswith("u_") and up["rows"] == 200 and len(up["columns"]) == 5
-    assert {c["name"]: c["kind"] for c in up["columns"]}["group"] == "categorical"
+    cols = {c["name"]: c for c in up["columns"]}
+    assert cols["group"]["kind"] == "categorical" and cols["outcome"]["values"] == ["no", "yes"]
+    assert cols["age"]["values"] is None  # too many distinct values to list
     p = client.get(f"/api/datasets/{up['id']}/profile", params={"target": "outcome", "positive": "yes"}).json()
     assert p["features"] == 4 and sum(p["class_balance"].values()) == 200
     assert "class_balance" not in client.get(f"/api/datasets/{up['id']}/profile").json()

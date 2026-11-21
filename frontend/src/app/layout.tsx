@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next"
 import { IBM_Plex_Mono, IBM_Plex_Sans, Space_Grotesk } from "next/font/google"
 
 import { AppShell } from "@/components/shell/app-shell"
-import { TooltipProvider } from "@/components/ui/tooltip"
+import { Providers } from "@/components/providers"
 
 import "./globals.css"
 
@@ -33,9 +33,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>
       <body className="antialiased">
-        <TooltipProvider>
+        <Providers>
           <AppShell>{children}</AppShell>
-        </TooltipProvider>
+        </Providers>
       </body>
     </html>
   )
