@@ -7,7 +7,7 @@ Status: **approved 21 Nov 2026 ("use defaults")**. Decisions taken:
 | 1 | Repo `xai-stability-studio` on your personal GitHub account, **private** until you say otherwise. Creating it still needs your go-ahead in Phase 9 |
 | 2 | MIT; all four team members as authors in `CITATION.cff` |
 | 3 | Local + `docker compose` only; live deployment deferred (report: future work) |
-| 4 | Try `ex-fuzzy`, ≤ 1 day timebox; drop and record as a limitation if unreliable |
+| 4 | Try `ex-fuzzy`, ≤ 1 day timebox. **Outcome (21 Nov): technically feasible but AGPL-3.0 licensed → dropped, recorded as a limitation** |
 | 5 | SUS only if you supply responses; otherwise the report says it was not run |
 | 6 | No deadline given; format = proposal format (master prompt §8) |
 | 7a–d | 100 local instances; §3 verdict rules as written; refit floor added; coded wireframes replace Figma (deviation noted) |

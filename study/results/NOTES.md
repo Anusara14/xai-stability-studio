@@ -50,4 +50,4 @@ that changes a job's output plus the engine version, so a changed setting never 
 - **Tuning bias.** Repeat 0's training split overlaps with test rows of other repeats, so tuning has a mild
   optimistic bias for repeats 1–9. Hyperparameters are frozen across scenarios, so the stability comparisons are
   unaffected.
-- **Fuzzy classifier** not yet attempted (time-boxed for later in Phase 2b if time allows; otherwise a limitation).
+- **Fuzzy classifier dropped (limitation).** `ex-fuzzy` 3.5.0 was tested on 21 Nov 2026: it installs on Python 3.12, fits deterministically for a fixed seed and exposes per-rule antecedents, so a rule-weighted importance was feasible. It was dropped because the library is licensed AGPL-3.0-or-later, which is incompatible with releasing XAI Stability Studio under MIT when the engine is served over a network. The proposal made the fuzzy model conditional on feasibility (§16, §22), so the core comparison is unaffected; the report lists this under limitations and future work.
