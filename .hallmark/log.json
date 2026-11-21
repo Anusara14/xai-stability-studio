@@ -1,0 +1,12 @@
+[
+  {
+    "date": "2026-11-22",
+    "genre": "modern-minimal",
+    "macrostructure": "Stat-Led",
+    "theme": "Cobalt (adapted: IBM Plex Sans body instead of Inter; Plex Mono only for statistic readouts)",
+    "nav": "N3 side-rail (labelled, grouped)",
+    "footer": "Ft2 inline single line",
+    "enrichment": "none (charts are the imagery)",
+    "brief": "XAI Stability Studio · research findings + tool to test explanation stability on your own data"
+  }
+]

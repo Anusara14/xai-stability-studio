@@ -1,0 +1,182 @@
+/* Hallmark · genre: modern-minimal · macrostructure: Stat-Led (Overview) · theme: Cobalt (adapted) · enrichment: none (charts are the imagery) · nav: N3 side-rail (labelled) · footer: Ft2
+ * audience: examiners + ML practitioners · use: answer the research question fast, then test your own data · tone: technical instrument
+ * fonts: Space Grotesk (display) · IBM Plex Sans (body; Inter is banned) · IBM Plex Mono (outlier: hero figure + statistic readouts only)
+ * axes: paper cool-light · display grotesk-sans · accent cool (cobalt 256)
+ */
+
+@theme static {
+
+  /* Paper & ink — cool engineered, never #fff / #000 */
+  --color-paper: oklch(98.5% 0.004 250);
+  --color-paper-2: oklch(96.4% 0.006 252);
+  --color-paper-3: oklch(93.5% 0.008 254);
+  --color-rule: oklch(89% 0.008 255);
+  --color-rule-2: oklch(80% 0.012 256);
+  --color-control: oklch(58% 0.016 256); /* input/track edges: >= 3:1 on paper (WCAG 1.4.11) */
+  --color-faint: oklch(47% 0.016 257);
+  --color-ink-2: oklch(34% 0.018 257);
+  --color-ink: oklch(23% 0.02 258);
+
+  /* The one signal */
+  --color-signal: oklch(55% 0.2 256);
+  --color-signal-ink: oklch(98.5% 0.004 250);
+  --color-signal-soft: oklch(94.5% 0.03 256);
+  --color-focus: oklch(55% 0.2 256);
+
+  /* The page's one dark beat */
+  --color-graphite: oklch(22% 0.016 260);
+  --color-graphite-2: oklch(27% 0.018 260);
+  --color-graphite-ink: oklch(94% 0.008 250);
+  --color-graphite-muted: oklch(74% 0.014 255);
+
+  /* Status — reserved for verdicts and job states, always with icon + label */
+  --color-good: oklch(50% 0.13 155);
+  --color-good-soft: oklch(95% 0.03 155);
+  --color-warn: oklch(50% 0.12 68);
+  --color-warn-soft: oklch(95.5% 0.04 80);
+  --color-bad: oklch(53% 0.18 27);
+  --color-bad-soft: oklch(95.5% 0.03 27);
+
+  /* Data — categorical slots in fixed order (dataviz reference palette, validated light) */
+  --series-1: #2a78d6; /* LR-coef */
+  --series-2: #eb6834; /* DT-imp */
+  --series-3: #1baf7a; /* EBM */
+  --series-4: #eda100; /* RF-SHAP */
+  --series-5: #e87ba4; /* XGB-SHAP */
+  --series-6: #008300; /* RF-LIME */
+  --series-7: #6250d6; /* XGB-LIME */
+  --seq-0: oklch(97% 0.015 256);
+  --seq-1: oklch(45% 0.17 256);
+
+  /* Type */
+  --font-display: var(--ff-space-grotesk), ui-sans-serif, sans-serif;
+  --font-body: var(--ff-plex-sans), ui-sans-serif, sans-serif;
+  --font-readout: var(--ff-plex-mono), ui-monospace, monospace;
+
+  /* 1.25 scale from 16px */
+  --text-xs: 0.8rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.25rem;
+  --text-lg: 1.5625rem;
+  --text-xl: 1.9531rem;
+  --text-2xl: 2.4414rem;
+  --text-display: clamp(2.25rem, 3.2vw + 1rem, 3.75rem);
+  --text-figure: clamp(4.5rem, 9vw + 1rem, 8.5rem);
+
+}
+
+:root {
+  color-scheme: light;
+
+  /* 4pt spacing scale */
+  --space-3xs: 0.125rem;
+  --space-2xs: 0.25rem;
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 6rem;
+
+  /* Radii — drawn with a ruler */
+  --radius-control: 6px;
+  --radius-panel: 10px;
+  --radius-chip: 999px;
+
+  /* One whisper of depth, used on the floating elements only */
+  --shadow-whisper: 0 1px 2px oklch(24% 0.02 258 / 0.06);
+  --shadow-pop: 0 8px 24px oklch(24% 0.02 258 / 0.12);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+
+  /* Z scale */
+  --z-raised: 10;
+  --z-dropdown: 100;
+  --z-sticky: 200;
+  --z-modal: 400;
+  --z-toast: 500;
+  --z-tooltip: 600;
+
+  --rail-width: 15rem;
+  --content-max: 76rem;
+}
+
+/* Dark: selected, not flipped — same hues, own steps */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --color-paper: oklch(17% 0.012 258);
+    --color-paper-2: oklch(20.5% 0.014 258);
+    --color-paper-3: oklch(24% 0.016 258);
+    --color-rule: oklch(30% 0.016 258);
+    --color-rule-2: oklch(39% 0.018 257);
+    --color-control: oklch(60% 0.018 257);
+    --color-faint: oklch(72% 0.014 255);
+    --color-ink-2: oklch(85% 0.01 252);
+    --color-ink: oklch(95% 0.006 250);
+    --color-signal: oklch(70% 0.16 256);
+    --color-signal-ink: oklch(17% 0.012 258);
+    --color-signal-soft: oklch(29% 0.06 256);
+    --color-focus: oklch(72% 0.16 256);
+    --color-graphite: oklch(12.5% 0.012 260);
+    --color-graphite-2: oklch(19% 0.014 260);
+    --color-good: oklch(72% 0.14 155);
+    --color-good-soft: oklch(26% 0.05 155);
+    --color-warn: oklch(78% 0.13 80);
+    --color-warn-soft: oklch(28% 0.05 80);
+    --color-bad: oklch(72% 0.15 27);
+    --color-bad-soft: oklch(28% 0.06 27);
+    --series-1: #3987e5;
+    --series-2: #d95926;
+    --series-3: #199e70;
+    --series-4: #c98500;
+    --series-5: #d55181;
+    --series-6: #0ca30c;
+    --series-7: #9085e9;
+    --seq-0: oklch(24% 0.02 256);
+    --seq-1: oklch(75% 0.14 256);
+    --shadow-pop: 0 8px 24px oklch(5% 0.01 258 / 0.5);
+  }
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-paper: oklch(17% 0.012 258);
+  --color-paper-2: oklch(20.5% 0.014 258);
+  --color-paper-3: oklch(24% 0.016 258);
+  --color-rule: oklch(30% 0.016 258);
+  --color-rule-2: oklch(39% 0.018 257);
+  --color-control: oklch(60% 0.018 257);
+  --color-faint: oklch(72% 0.014 255);
+  --color-ink-2: oklch(85% 0.01 252);
+  --color-ink: oklch(95% 0.006 250);
+  --color-signal: oklch(70% 0.16 256);
+  --color-signal-ink: oklch(17% 0.012 258);
+  --color-signal-soft: oklch(29% 0.06 256);
+  --color-focus: oklch(72% 0.16 256);
+  --color-graphite: oklch(12.5% 0.012 260);
+  --color-graphite-2: oklch(19% 0.014 260);
+  --color-good: oklch(72% 0.14 155);
+  --color-good-soft: oklch(26% 0.05 155);
+  --color-warn: oklch(78% 0.13 80);
+  --color-warn-soft: oklch(28% 0.05 80);
+  --color-bad: oklch(72% 0.15 27);
+  --color-bad-soft: oklch(28% 0.06 27);
+  --series-1: #3987e5;
+  --series-2: #d95926;
+  --series-3: #199e70;
+  --series-4: #c98500;
+  --series-5: #d55181;
+  --series-6: #0ca30c;
+  --series-7: #9085e9;
+  --seq-0: oklch(24% 0.02 256);
+  --seq-1: oklch(75% 0.14 256);
+  --shadow-pop: 0 8px 24px oklch(5% 0.01 258 / 0.5);
+}
