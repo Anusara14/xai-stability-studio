@@ -140,6 +140,10 @@ results_dir: {(tmp_path / "out").as_posix()}
     for name in ("T1_overall_stability", "T2_spearman_by_scenario", "T6_wilcoxon_holm", "stability_all_runs"):
         assert (out / "tables" / f"{name}.csv").exists()
     assert len(list((out / "figures").glob("*.png"))) == 7
+    ex = json.loads((out / "ui" / "explanations.json").read_text())["breast_cancer"]
+    assert len(ex["features"]) == 30 and set(ex["global"]["EBM"]) == {"S0_baseline", "S3_miss20", "S7_noise20"}
+    assert abs(sum(ex["global"]["RF-SHAP"]["S0_baseline"]) - 1) < 0.01
+    assert len(ex["local"]["instances"]) == 8 and "DT-imp" not in ex["local"]["explanations"]["S0_baseline"]
     with pytest.raises(SystemExit, match="jobs missing"):  # analyze refuses incomplete caches
         _incomplete(tmp_path, raw_dir)
 
@@ -208,3 +212,15 @@ def test_global_only_and_baseline_only_runs(tmp_path: Path, raw_dir: Path) -> No
     base_only = small_cfg(tmp_path, models=("LR",), repeats=1, scenarios=cfg.scenarios[:1])
     with pytest.raises(ValueError, match="degraded scenario"):
         analyze(load_results(run_study(base_only)), base_only)
+
+
+def test_single_repeat_run_has_no_kendall_but_analyses(tmp_path: Path) -> None:
+    from xaistab.experiment import load_results, run_study
+    from xaistab.report_data import analyze
+
+    from .conftest import small_cfg
+
+    cfg = small_cfg(tmp_path, models=("LR", "RF"), repeats=1)
+    s = analyze(load_results(run_study(cfg)), cfg)
+    assert s["meta"]["repeats"] == 1
+    assert pd.read_csv(tmp_path / "results" / "tables" / "T4_kendall_w.csv").shape[0] == 0

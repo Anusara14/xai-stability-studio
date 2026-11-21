@@ -447,6 +447,34 @@ def ui_payload(T: dict[str, pd.DataFrame], summary: dict[str, Any], cfg: StudyCo
     )
 
 
+def explanations_payload(R: A.Results, max_local: int = 20) -> dict[str, Any]:
+    """Explanation Comparison data (proposal §17.2): per dataset, the mean global importance of
+    every configuration in every scenario, and repeat 0's local explanations and predictions for
+    the first `max_local` fixed test instances (same instances in every scenario)."""
+    out: dict[str, Any] = {}
+    for ds in sorted({k[0] for k in R}):
+        runs = {k: r for k, r in R.items() if k[0] == ds}
+        first = next(iter(runs.values()))
+        glob: dict[str, dict[str, list[float]]] = {}
+        for (_, sc, _), r in sorted(runs.items()):
+            for c, v in r["glob"].items():
+                if "#" not in c:
+                    glob.setdefault(c, {}).setdefault(sc, []).append(v)
+        rep0 = {sc: r for (_, sc, rep), r in runs.items() if rep == 0}
+        out[ds] = {
+            "features": first["features"],
+            "global": {c: {sc: np.mean(v, axis=0).tolist() for sc, v in d.items()} for c, d in glob.items()},
+            "local": {
+                "instances": first["local_idx"][:max_local],
+                "pred": {sc: {m: p[:max_local] for m, p in r["pred_local"].items()} for sc, r in rep0.items()},
+                "explanations": {
+                    sc: {c: v[:max_local] for c, v in r["loc"].items() if "#" not in c} for sc, r in rep0.items()
+                },
+            },
+        }
+    return _f(out, 3)
+
+
 def analyze(
     R: A.Results, cfg: StudyConfig, tuned: dict[str, Any] | None = None, figures: bool = True
 ) -> dict[str, Any]:
@@ -458,6 +486,7 @@ def analyze(
     (out / "ui" / "findings.json").write_text(
         json.dumps(ui_payload(T, summary, cfg), ensure_ascii=False), encoding="utf-8"
     )
+    (out / "ui" / "explanations.json").write_text(json.dumps(explanations_payload(R)), encoding="utf-8")
     if figures:
         from .figures import all_figures
 

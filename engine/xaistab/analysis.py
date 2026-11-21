@@ -161,7 +161,8 @@ def kendall_runs(R: Results) -> pd.DataFrame:
             {"dataset": ds, "scenario": sc, "cfg": c, "kendall_w": M.kendall_w(np.asarray(v))}
             for (ds, sc, c), v in groups.items()
             if len(v) >= 2
-        ]
+        ],
+        columns=["dataset", "scenario", "cfg", "kendall_w"],  # one repeat: no W, but a well-formed table
     )
 
 

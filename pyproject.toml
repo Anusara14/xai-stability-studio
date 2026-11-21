@@ -2,16 +2,17 @@
 name = "xai-stability-studio"
 version = "0.1.0"
 requires-python = ">=3.11,<3.13"
-dependencies = ["xaistab"]
+dependencies = ["xaistab", "xss-backend"]
 
 [tool.uv]
 package = false
 
 [tool.uv.workspace]
-members = ["engine"]
+members = ["engine", "backend"]
 
 [tool.uv.sources]
 xaistab = { workspace = true }
+xss-backend = { workspace = true }
 
 [dependency-groups]
 dev = [
@@ -21,6 +22,7 @@ dev = [
     "ruff>=0.6",
     "types-PyYAML",
     "tabulate>=0.10.0",
+    "httpx>=0.28.1",
 ]
 
 [tool.ruff]
