@@ -122,7 +122,9 @@ def abstract(r: Report, D: Data) -> None:
         f"Explanations moved much more. Configurations differed significantly in stability (Friedman χ² = {f1(fr['chi2'])}, "
         f"{pval(fr['p'])}); {rk[0]['cfg']} was the most stable (mean Spearman ρ = {f3(rk[0]['spearman'])}) and "
         f"{rk[-1]['cfg']} the least ({f3(rk[-1]['spearman'])}). Built-in configurations averaged {f3(fam['Built-in'])} "
-        f"against {f3(fam['Post-hoc'])} for post-hoc ones. Stability fell faster than F1 for "
+        f"against {f3(fam['Post-hoc'])} for post-hoc ones, but explained by a common method (permutation importance) "
+        "Logistic Regression was the most stable model: stability depends on the model–explainer pairing. Stability "
+        "fell faster than F1 for "
         f"{S['rq3']['n_faster']} of {S['rq3']['n_configs']} configurations, with a median loss ratio of "
         f"{f1(S['rq3']['median_loss_ratio'])}×, and {pct(min(d['decoupling'] for d in S['rq3']['decoupling']))}–"
         f"{pct(max(d['decoupling'] for d in S['rq3']['decoupling']))} of unchanged predictions came with a changed "
@@ -394,6 +396,11 @@ def chapter2(r: Report, D: Data) -> None:
             "One model (Logistic Regression), one dataset, noise only",
         ),
         (
+            r.c("stow2025", narrative=True),
+            "SHAP stability under data corruption for LR, Random Forest and XGBoost",
+            "One mild corruption level; SHAP only; no built-in explanations, LIME or local stability",
+        ),
+        (
             r.c("chen2023", narrative=True),
             "SHAP and LIME stability under progressive class imbalance",
             "Post-hoc only; imbalance rather than missingness or noise",
@@ -417,6 +424,15 @@ def chapter2(r: Report, D: Data) -> None:
         "and LIME explanations of black-box models when the training data are progressively degraded by missingness, "
         "noise and their combination, together with the resulting accuracy–stability trade-off. This is the gap the "
         "study addresses.",
+        align="justify",
+    )
+    r.p(
+        "The proposal's literature check was made on 1 November 2026. It was repeated on 22 November 2026 with an "
+        "OpenAlex keyword search and a citation-graph search seeded with the six closest studies. It found three "
+        f"relevant studies not covered before: {r.c('stow2025', narrative=True)}, added to Table {r.ref('tab:gap')}; "
+        f"{r.c('caraker2026', narrative=True)}, who explain SHAP instability in gradient boosting; and "
+        f"{r.c('masood2026', narrative=True)}, who audit explanations under distribution shift at inference time. "
+        "None of them compares built-in and post-hoc explanations under training-time degradation, so the gap stands.",
         align="justify",
     )
     r.h(2, "2.6 Statistical comparison of methods")

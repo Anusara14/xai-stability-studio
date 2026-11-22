@@ -8,11 +8,18 @@ from __future__ import annotations
 
 import pandas as pd
 from kit import ROOT, Data, Report, check, f1, f2, f3, join, pct, pnum, pval, sci, words
-from xaistab.config import CONFIGS, DEFAULT_SCENARIOS, LIME_CONFIGS
+from xaistab.config import CONFIG_MODEL, CONFIGS, DEFAULT_SCENARIOS, LIME_CONFIGS, MODELS
 
 FIGS = ROOT / "study" / "results" / "figures"
 SCEN = [s.name for s in DEFAULT_SCENARIOS]
 DEGRADED = SCEN[1:]
+MODEL_LABEL = {
+    "LR": "Logistic Regression",
+    "DT": "Decision Tree",
+    "EBM": "EBM",
+    "RF": "Random Forest",
+    "XGB": "XGBoost",
+}
 
 
 def sid(name: str) -> str:
@@ -265,6 +272,42 @@ def rq2(r: Report, D: Data) -> None:
     )
     check(bool((k4 < k0).all()), "W falls from S0 to S4 for every configuration")
     r.figure("fig:kw", FIGS / "fig_kendall_w.png", "Kendall's W across repeats by scenario", width=5.6)
+    by_dataset_ranking(r, D)
+
+
+def by_dataset_ranking(r: Report, D: Data) -> None:
+    """The 33 test blocks are not independent (levels of one damage type share a dataset), so check that the
+    configuration ranking holds within every dataset instead of relying on the pooled p-values alone."""
+    t2b = D.t("T2b")
+    t2b = t2b[t2b.cfg.isin(CONFIGS)].copy()
+    t2b["mean"] = t2b[DEGRADED].mean(axis=1)
+    by = t2b.pivot(index="cfg", columns="dataset", values="mean").loc[list(CONFIGS)]
+    rank = by.rank(ascending=False)
+    k, n = rank.shape[1], rank.shape[0]
+    tot = rank.sum(axis=1)
+    w = 12 * ((tot - tot.mean()) ** 2).sum() / (k**2 * (n**3 - n))
+    names = {"breast_cancer": "Breast Cancer", "heart_disease": "Heart Disease", "wine_quality": "Wine Quality"}
+    first = rank.idxmin()
+    last = rank.idxmax()
+    check(first.nunique() == 1 and last.nunique() == 1, "same first and last configuration in every dataset")
+    r.h(3, "Consistency across datasets")
+    r.p(
+        "The Friedman blocks are not fully independent, because the levels of one type of damage share a dataset, "
+        "so the pooled p-values above may be optimistic. A stricter check is whether the ranking holds within each "
+        f"dataset separately (Table {r.ref('tab:bydata')}). It does: {first.iloc[0]} ranked first and "
+        f"{last.iloc[0]} last in all three datasets, and the agreement between the three dataset rankings was "
+        f"Kendall's W = {f3(w)}.",
+        align="justify",
+    )
+    check(w > 0.8, "rankings agree across datasets")
+    rows = [(c, *[f"{f3(by.loc[c, d])} (#{int(rank.loc[c, d])})" for d in by.columns]) for c in CONFIGS]
+    r.table(
+        "tab:bydata",
+        "Mean Spearman ρ over degraded scenarios by dataset (rank in brackets)",
+        ["Configuration", *[names.get(d, d) for d in by.columns]],
+        rows,
+        widths=[1.6, 1.7, 1.7, 1.7],
+    )
 
 
 def rq3(r: Report, D: Data) -> None:
@@ -418,18 +461,52 @@ def sensitivity(r: Report, D: Data) -> None:
         align_right_from=2,
         size=9,
     )
-    pi = D.t("T11").set_index("cfg")
-    t1 = D.t("T1").set_index("cfg")
+    model_or_explainer(r, D)
+
+
+def model_or_explainer(r: Report, D: Data) -> None:
+    """Each built-in explanation belongs to a different model, so 'built-in vs post-hoc' is confounded with the
+    model. Permutation importance applies one explainer to every model and so separates the two."""
+    pi = D.t("T11").set_index("cfg")["spearman"]
+    t1 = D.t("T1").set_index("cfg")["spearman"]
+    own = {m: [c for c in CONFIGS if CONFIG_MODEL[c] == m] for m in MODELS}
+    best_own = {m: max(t1[c] for c in cs) for m, cs in own.items()}
+    pim = {m: pi[f"PI-{m}"] for m in MODELS}
+    r_own = pd.Series(best_own).rank(ascending=False)
+    r_pi = pd.Series(pim).rank(ascending=False)
+    r.h(3, "Is it the model or the explainer?")
     r.p(
-        "A third check compares each model's own explanation with permutation importance, computed the same way for "
-        f"every model (study table T11). Permutation importance of the Random Forest reached ρ = "
-        f"{f3(pi.loc['PI-RF', 'spearman'])}, well below RF-SHAP ({f3(t1.loc['RF-SHAP', 'spearman'])}); for Logistic "
-        f"Regression the two were close ({f3(pi.loc['PI-LR', 'spearman'])} against {f3(t1.loc['LR-coef', 'spearman'])}). "
-        "Part of RF-SHAP's stability therefore comes from how TreeSHAP aggregates attributions, not only from the "
-        "forest itself.",
+        "Each built-in explanation belongs to a different model, so the comparison between families is also a "
+        "comparison between models. Permutation importance separates the two, because it explains every model in the "
+        f"same way (Table {r.ref('tab:pi')}). Under this common yardstick, Logistic Regression was the most stable "
+        f"model (ρ = {f3(pim['LR'])}) and the Random Forest only #{int(r_pi['RF'])} (ρ = {f3(pim['RF'])}), well below "
+        f"RF-SHAP ({f3(t1['RF-SHAP'])}). For Logistic Regression the model's own coefficients and permutation importance "
+        f"were almost equally stable ({f3(t1['LR-coef'])} against {f3(pim['LR'])}). The Random Forest's lead in Table "
+        f"{r.ref('tab:stab')} therefore comes largely from how TreeSHAP and LIME aggregate attributions over many "
+        "trees and instances, not from the forest's predictions being more robust.",
         align="justify",
     )
-    check(pi.loc["PI-RF", "spearman"] < t1.loc["RF-SHAP", "spearman"] - 0.05, "PI-RF clearly below RF-SHAP")
+    check(r_pi.idxmin() == "LR", "LR most stable under permutation importance")
+    check(pim["RF"] < t1["RF-SHAP"] - 0.05, "PI-RF clearly below RF-SHAP")
+    check(abs(t1["LR-coef"] - pim["LR"]) < 0.01, "LR own vs PI close")
+    rows = [
+        (
+            MODEL_LABEL[m],
+            ", ".join(f"{c} {f3(t1[c])}" for c in own[m]),
+            f"#{int(r_own[m])}",
+            f3(pim[m]),
+            f"#{int(r_pi[m])}",
+        )
+        for m in MODELS
+    ]
+    r.table(
+        "tab:pi",
+        "Stability of each model's own explanations and of permutation importance (mean Spearman ρ)",
+        ["Model", "Own explanation(s)", "Rank", "Permutation importance", "Rank"],
+        rows,
+        widths=[1.6, 2.4, 0.6, 1.4, 0.7],
+        align_right_from=2,
+    )
 
 
 def hypotheses(r: Report, D: Data) -> None:
@@ -500,14 +577,17 @@ def chapter6(r: Report, D: Data) -> None:
     r.h(2, "6.1 Answering the research question")
     r.p(
         "The main question was how the stability of built-in explanations compares with that of post-hoc SHAP and "
-        "LIME explanations when training data degrade. The answer is that the family matters less than the model. "
+        "LIME explanations when training data degrade. Neither family is uniformly more stable: what matters is the "
+        "pairing of a model with its explainer. "
         f"Post-hoc configurations were more stable on average ({f3(fam['Post-hoc'])} against {f3(fam['Built-in'])}), "
         "but only because the Random Forest explanations were very stable and the Decision Tree very unstable. "
         "Logistic Regression coefficients and EBM term importance were as stable as, or more stable than, every "
         "XGBoost explanation, and less stable than both Random Forest explanations. Within one model, the choice "
         f"between SHAP and LIME mattered little: RF-SHAP and RF-LIME differed by "
         f"{f3(t1.loc['RF-SHAP', 'spearman'] - t1.loc['RF-LIME', 'spearman'])} in mean ρ, and XGB-SHAP and XGB-LIME by "
-        f"{_diff(t1.loc['XGB-SHAP', 'spearman'], t1.loc['XGB-LIME', 'spearman'])}.",
+        f"{_diff(t1.loc['XGB-SHAP', 'spearman'], t1.loc['XGB-LIME', 'spearman'])}. Held to a common yardstick, "
+        "permutation importance, Logistic Regression was the most stable model, so the Random Forest's lead is a "
+        "property of the forest explained by TreeSHAP or LIME rather than of the forest alone (Section 5.5).",
         align="justify",
     )
     r.p(
@@ -515,7 +595,9 @@ def chapter6(r: Report, D: Data) -> None:
         f"(at most {pct(S['rq1']['max_mean_f1_drop_pct'])} mean F1), so the trade-off is decided mainly by stability. "
         "Explanations changed one to two orders of magnitude more than predictions, and a large share of unchanged "
         "predictions came with a different local explanation. A model can therefore pass an accuracy check after its "
-        "data change while its explanations have shifted materially.",
+        f"data change while its explanations have shifted materially. {r.c('masood2026', narrative=True)} reached a "
+        "related conclusion for distribution shift: batch-level audits of attribution profiles tracked the realised "
+        "error and exposed changes in which features a model relied on, which confidence scores alone did not show.",
         align="justify",
     )
     r.h(2, "6.2 The hypotheses")
@@ -542,6 +624,14 @@ def chapter6(r: Report, D: Data) -> None:
         f"study agrees for the Random Forest, where RF-SHAP was significantly more stable than RF-LIME, although the "
         f"gap was small ({f3(st)} in ρ), and does not find it for XGBoost, where the two were indistinguishable. Which "
         "post-hoc method is more stable depends on the model being explained.",
+        align="justify",
+    )
+    r.p(
+        f"{r.c('stow2025', narrative=True)} measured SHAP stability for Logistic Regression, Random Forest and XGBoost "
+        "under a single mild corruption (5% of rows removed plus Gaussian noise) and also found the Random Forest the "
+        "most stable. This study confirms that ordering across eleven progressive scenarios and adds what that study "
+        "did not include: the built-in explanations of interpretable models, LIME, local explanations and the noise "
+        "floors.",
         align="justify",
     )
     lr = next(t for t in H["H3"]["tests"] if t["cfg"] == "LR-coef")
@@ -585,9 +675,15 @@ def chapter6(r: Report, D: Data) -> None:
         "Boosting builds trees in sequence, each correcting the last, and tends to pick one of "
         "several correlated features and ignore the others. Small data changes can switch which feature is picked, so "
         "both SHAP and LIME explanations of XGBoost inherit that instability. That the two explainers agree so closely "
-        "on XGBoost supports this reading: the instability is in the model, not the explainer.",
+        "on XGBoost supports this reading: the instability is in the model, not the explainer. "
+        f"{r.c('caraker2026', narrative=True)} describe this as first-mover bias: sequential residual fitting "
+        "concentrates SHAP importance on whichever correlated feature is chosen first. Consistent with that mechanism, "
+        "both XGBoost configurations were least stable on Breast Cancer, the dataset with the most correlated features "
+        f"(XGB-SHAP {f3(by.loc['XGB-SHAP', 'breast_cancer'])}, XGB-LIME {f3(by.loc['XGB-LIME', 'breast_cancer'])}).",
         align="justify",
     )
+    for c in ("XGB-SHAP", "XGB-LIME"):
+        check(by.loc[c].idxmin() == "breast_cancer", f"{c} least stable on breast cancer")
     r.p(
         ("b", "Decision Tree. "),
         "A shallow tree uses only a few features, so most features have zero importance and "
@@ -611,14 +707,16 @@ def chapter6(r: Report, D: Data) -> None:
             "Test explanation stability as part of model validation. Accuracy alone does not reveal when explanations "
             "change; here they changed many times more than F1.",
             "When a tree ensemble is acceptable, a Random Forest explained with TreeSHAP gave the most stable global "
-            "explanations and the best trade-off in most scenarios with missing values.",
+            "explanations and the best trade-off in most scenarios with missing values, partly because TreeSHAP averages "
+            "over many trees and instances.",
             "When an interpretable model is required, a regularised Logistic Regression was stable, accurate and the best "
             "choice under measurement noise. EBM was a reasonable second choice, but its importance should be averaged over "
             "several fits.",
             "Do not rely on the impurity importance of a single shallow decision tree.",
             "For XGBoost, expect explanations to move under data changes whichever explainer is used.",
             "Report local explanations with caution: even the most stable configuration changed the local explanation of a "
-            "substantial share of instances whose prediction did not change.",
+            "substantial share of instances whose prediction did not change. The decoupling rate is a cheap signal to "
+            "monitor after retraining.",
             "Missing values were more harmful to explanations than Gaussian noise, so data cleaning that reduces "
             "missingness also protects explanations.",
         ]
@@ -770,6 +868,29 @@ def chapter8(r: Report, D: Data) -> None:
                 "reality. Faithfulness was not measured.",
             ],
             [
+                ("b", "Correlated test blocks. "),
+                "The Friedman and Wilcoxon tests treat the 33 dataset × scenario blocks as independent, but the levels "
+                "of one type of damage share a dataset, so the p-values are optimistic. The ranking was therefore also "
+                "checked within each dataset (Section 5.2), where it held.",
+            ],
+            [
+                ("b", "Mild degradation range. "),
+                "Missingness went up to 30% and noise up to 20% of a feature's standard deviation. In this range F1 "
+                "barely moved, which makes the stability-to-F1 loss ratio large; heavier damage may change the "
+                "balance.",
+            ],
+            [
+                ("b", "Ties in sparse explanations. "),
+                "A shallow tree gives zero importance to most features, and Spearman's ρ is sensitive to how those ties "
+                "fall. The Decision Tree was also last on cosine similarity, so its position does not depend on this, "
+                "but the size of its gap does.",
+            ],
+            [
+                ("b", "Model and explanation are tied. "),
+                "Each built-in explanation comes with its own model, so a difference between families is also a "
+                "difference between models. Permutation importance was used to separate the two (Section 5.5).",
+            ],
+            [
                 ("b", "Common scale. "),
                 "Converting different explanation types to normalised importance shares involves "
                 "design choices that can influence comparisons. Permutation importance was used as a cross-check.",
@@ -820,11 +941,14 @@ def chapter9(r: Report, D: Data) -> None:
     r.p(
         "This study asked whether interpretable-by-design models give more stable explanations than black boxes "
         "explained by SHAP and LIME when the training data are incomplete or noisy. Across "
-        f"{S['meta']['n_jobs']} training runs, the answer depends more on the model than on the type of explanation. "
+        f"{S['meta']['n_jobs']} training runs, the answer depends on how a model is paired with its explainer rather "
+        "than on the family of explanation. "
         f"{rk[0]['cfg']} was the most stable configuration and gave the best accuracy–stability trade-off in most "
         "scenarios with missing values; regularised Logistic Regression was the best choice under noise; EBM was in "
         "the middle; XGBoost explanations were unstable whichever explainer was used; and the importance of a shallow "
-        "decision tree was the least reliable of all.",
+        "decision tree was the least reliable of all. Explained in the same way, by permutation importance, Logistic "
+        "Regression was the most stable model, so the Random Forest's lead belongs to the forest together with its "
+        "explainer.",
         align="justify",
     )
     r.p(
@@ -834,6 +958,46 @@ def chapter9(r: Report, D: Data) -> None:
         "stability should be tested alongside accuracy whenever a model's data can change. XAI Stability Studio makes "
         "that test available without code.",
         align="justify",
+    )
+    r.p(f"Table {r.ref('tab:obj')} checks each objective from Section 1.3 against what was delivered.", align="justify")
+    r.table(
+        "tab:obj",
+        "Objectives and how they were met",
+        ["Objective", "Status", "Evidence"],
+        [
+            (
+                "1. Implement interpretable and black-box models",
+                "Met, without the fuzzy classifier",
+                "Five models, seven configurations (Section 3.5); fuzzy model dropped for licensing (Chapter 8)",
+            ),
+            (
+                "2. Clean-data baselines",
+                "Met",
+                "Baseline F1, balanced accuracy and ROC-AUC (Table "
+                f"{r.ref('tab:f1')}); refit and LIME floors (Section 5.3)",
+            ),
+            (
+                "3. Progressive missingness, noise and both",
+                "Met",
+                f"Twelve scenarios including MAR and KNN checks (Table {r.ref('tab:scen')})",
+            ),
+            ("4. Measure change in performance and explanations", "Met", "Sections 5.1 to 5.3"),
+            (
+                "5. Compare stability with several measures",
+                "Met",
+                "Spearman, top-5 Jaccard, cosine, Kendall's W, local "
+                "Jaccard and decoupling, with noise floors (Sections 5.2, 5.3)",
+            ),
+            ("6. Best trade-off per condition", "Met", f"Frontier and Pareto sets (Table {r.ref('tab:best')})"),
+            (
+                "7. Build XAI Stability Studio",
+                "Met, without the usability study",
+                "Chapter 4; tested in Chapter 7; SUS not run (Section 7.8)",
+            ),
+        ],
+        widths=[2.2, 1.6, 2.9],
+        align_right_from=None,
+        size=9,
     )
     r.h(2, "9.2 Future work")
     r.bullets(

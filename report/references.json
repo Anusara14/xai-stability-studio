@@ -250,5 +250,26 @@
   "title": "Deterministic local interpretable model-agnostic explanations for stable explainability",
   "apa": "Zafar, M. R., & Khan, N. (2021). Deterministic local interpretable model-agnostic explanations for stable explainability. Machine Learning and Knowledge Extraction, 3(3), 525–541.",
   "doi": "10.3390/make3030027"
+ },
+ {
+  "key": "stow2025",
+  "cite": "Stow & Stewart, 2025",
+  "title": "Empirical Analysis of SHAP Stability Under Data Corruption Across Datasets and Model Architectures",
+  "apa": "Stow, M. T., & Stewart, A. A. (2025). Empirical analysis of SHAP stability under data corruption across datasets and model architectures. International Advanced Research Journal in Science, Engineering and Technology.",
+  "doi": "10.17148/iarjset.2025.12810"
+ },
+ {
+  "key": "caraker2026",
+  "cite": "Caraker et al., 2026",
+  "title": "First-Mover Bias in Gradient Boosting Explanations: Mechanism, Detection, and Resolution",
+  "apa": "Caraker, D., Arnold, B., & Rhoads, D. (2026). First-mover bias in gradient boosting explanations: Mechanism, detection, and resolution [Preprint]. arXiv.",
+  "doi": "10.48550/arXiv.2603.22346"
+ },
+ {
+  "key": "masood2026",
+  "cite": "Masood et al., 2026",
+  "title": "Explanation audits reveal silent failures of machine learning models under distribution shift",
+  "apa": "Masood, F., Masood, S., Faridi, A. R., Zoha, A., Khan, A., & Shamsan, A. H. (2026). Explanation audits reveal silent failures of machine learning models under distribution shift. Discover Artificial Intelligence.",
+  "doi": "10.1007/s44163-026-02012-6"
  }
 ]
