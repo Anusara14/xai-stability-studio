@@ -7,7 +7,11 @@ import { fileURLToPath } from "node:url"
 const here = dirname(fileURLToPath(import.meta.url))
 const src = join(here, "..", "..", "study", "results")
 const out = join(here, "..", "src", "data", "study")
-const files = [["summary.json", "summary.json"], ["ui/findings.json", "findings.json"], ["ui/explanations.json", "explanations.json"]]
+const files = [
+  ["summary.json", "summary.json"],
+  ["ui/findings.json", "findings.json"],
+  ["ui/explanations.json", "explanations.json"],
+]
 
 mkdirSync(out, { recursive: true })
 for (const [from, to] of files) {

@@ -50,16 +50,16 @@ export default function OverviewPage() {
             Do explanations hold up when the data get worse?
           </h1>
           <div className="flex flex-col gap-3">
-            <p className="font-display text-[length:var(--text-figure)] leading-none font-semibold tracking-[-0.045em] text-ink tnum">
+            <p className="tnum font-display text-[length:var(--text-figure)] leading-none font-semibold tracking-[-0.045em] text-ink">
               {fmt.ratio(rq3.median_loss_ratio)}
             </p>
             <p className="max-w-[30ch] font-display text-[length:var(--text-lg)] leading-snug font-semibold text-ink">
               Explanations moved {Math.round(rq3.median_loss_ratio)} times more than accuracy.
             </p>
             <p className="max-w-[58ch] text-sm text-ink-2">
-              Median ratio of explanation-stability loss to F1 loss, across {rq3.n_configs} model–explanation
-              configurations, {Object.keys(meta.datasets).length} datasets and {meta.scenarios.length - 1} kinds of
-              damaged training data. The models kept predicting well; what they said about <em>why</em> changed.
+              Median ratio of explanation-stability loss to F1 loss, across {rq3.n_configs} model–explanation configurations,{" "}
+              {Object.keys(meta.datasets).length} datasets and {meta.scenarios.length - 1} kinds of damaged training data. The models kept
+              predicting well; what they said about <em>why</em> changed.
             </p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -72,7 +72,10 @@ export default function OverviewPage() {
           </div>
         </div>
 
-        <aside aria-labelledby="verdicts" className="flex flex-col gap-4 self-start rounded-[var(--radius-panel)] border border-rule p-5 lg:mt-3">
+        <aside
+          aria-labelledby="verdicts"
+          className="flex flex-col gap-4 self-start rounded-[var(--radius-panel)] border border-rule p-5 lg:mt-3"
+        >
           <h2 id="verdicts" className="text-[length:var(--text-md)] font-semibold">
             Hypotheses
           </h2>
@@ -100,17 +103,14 @@ export default function OverviewPage() {
           {answers.map((a, i) => (
             <div
               key={a.q}
-              className={[
-                "flex flex-col gap-2 border-b border-rule py-6",
-                i % 2 === 0 ? "sm:border-r sm:pr-8" : "sm:pl-8",
-              ].join(" ")}
+              className={["flex flex-col gap-2 border-b border-rule py-6", i % 2 === 0 ? "sm:border-r sm:pr-8" : "sm:pl-8"].join(" ")}
             >
               <dt className="text-sm text-ink-2">
                 <span className="mr-2 font-display font-semibold text-ink">RQ{i + 1}</span>
                 {a.q}
               </dt>
               <dd className="flex flex-col gap-1">
-                <span className="font-display text-[length:var(--text-xl)] font-semibold text-ink tnum">{a.figure}</span>
+                <span className="tnum font-display text-[length:var(--text-xl)] font-semibold text-ink">{a.figure}</span>
                 <span className="text-sm text-ink-2">{a.caption}</span>
                 <Link href={`/findings?tab=${a.tab}`} className="mt-1 w-fit text-sm text-signal underline-offset-4 hover:underline">
                   See the evidence for RQ{i + 1}
@@ -129,10 +129,10 @@ export default function OverviewPage() {
           xLabel="Missing cells in training data (%)"
           howToRead={
             <>
-              Each line is one model–explanation pair. The value is the Spearman rank correlation between the feature
-              ranking from the damaged training data and the ranking from the clean data, for the same split and seed.
-              1.0 means the explanation ranked features exactly as before; lower means it changed. Points are means over
-              3 datasets × 10 repeats; the tooltip and table show 95% bootstrap intervals.
+              Each line is one model–explanation pair. The value is the Spearman rank correlation between the feature ranking from the
+              damaged training data and the ranking from the clean data, for the same split and seed. 1.0 means the explanation ranked
+              features exactly as before; lower means it changed. Points are means over 3 datasets × 10 repeats; the tooltip and table show
+              95% bootstrap intervals.
             </>
           }
         />
@@ -149,8 +149,8 @@ export default function OverviewPage() {
               Every number here comes from one reproducible run.
             </h2>
             <p className="max-w-[52ch] text-graphite-muted">
-              Models were tuned once on clean data and frozen. Each scenario damages only the training split; the
-              test set stays clean, so changes come from the data, not the evaluation.
+              Models were tuned once on clean data and frozen. Each scenario damages only the training split; the test set stays clean, so
+              changes come from the data, not the evaluation.
               {fr && ` Configurations differed in stability (Friedman χ² = ${fr.chi2.toFixed(1)}, ${fmt.p(fr.p)}).`}
             </p>
           </div>

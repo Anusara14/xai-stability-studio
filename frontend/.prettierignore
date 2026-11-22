@@ -1,0 +1,10 @@
+.next
+.next-e2e
+node_modules
+coverage
+test-results
+playwright-report
+tests/e2e/.data
+src/data
+package-lock.json
+next-env.d.ts

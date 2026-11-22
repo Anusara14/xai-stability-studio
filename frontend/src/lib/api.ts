@@ -9,7 +9,7 @@ export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:800
 export class ApiError extends Error {
   constructor(
     message: string,
-    readonly status: number
+    readonly status: number,
   ) {
     super(message)
     this.name = "ApiError"
@@ -161,8 +161,14 @@ export const api = {
     const qs = q.toString()
     return request(`/api/datasets/${encodeURIComponent(id)}/profile${qs ? `?${qs}` : ""}`, Profile)
   },
-  preview: (body: { dataset_id: string; target?: Target | null; missing: number; noise: number; mechanism: "MCAR" | "MAR"; n_rows?: number }) =>
-    request("/api/degrade/preview", Preview, json(body)),
+  preview: (body: {
+    dataset_id: string
+    target?: Target | null
+    missing: number
+    noise: number
+    mechanism: "MCAR" | "MAR"
+    n_rows?: number
+  }) => request("/api/degrade/preview", Preview, json(body)),
   estimate: (body: ExperimentIn) => request("/api/experiments/estimate", Estimate, json(body)),
   create: (body: ExperimentIn) => request("/api/experiments", Created, json(body)),
   history: () => request("/api/experiments", z.array(Experiment)),
@@ -172,7 +178,7 @@ export const api = {
   results: (id: string) =>
     request(
       `/api/experiments/${encodeURIComponent(id)}/results`,
-      z.object({ summary: z.unknown(), findings: z.unknown(), explanations: z.unknown(), instances: z.unknown() })
+      z.object({ summary: z.unknown(), findings: z.unknown(), explanations: z.unknown(), instances: z.unknown() }),
     ),
   eventsUrl: (id: string) => `${API_URL}/api/experiments/${encodeURIComponent(id)}/events`,
   pdfUrl: (id: string) => `${API_URL}/api/experiments/${encodeURIComponent(id)}/report.pdf`,

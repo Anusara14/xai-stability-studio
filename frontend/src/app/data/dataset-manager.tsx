@@ -88,13 +88,14 @@ function Dropzone({ onFile, busy }: { onFile: (f: File) => void; busy: boolean }
       <FileUp aria-hidden className="size-5 text-faint" />
       <p className="font-display font-semibold text-ink">Upload your own CSV</p>
       <p className="text-sm text-ink-2">
-        Drop a file here or choose one. UTF-8 CSV with a header row; up to 5 MB, 50,000 rows and 100 features. Rows with
-        missing values are left out so the baseline is clean.
+        Drop a file here or choose one. UTF-8 CSV with a header row; up to 5 MB, 50,000 rows and 100 features. Rows with missing values are
+        left out so the baseline is clean.
       </p>
       <input
         id={id}
         ref={input}
         type="file"
+        aria-label="CSV file to upload"
         accept=".csv,text/csv"
         className="sr-only"
         onChange={(e) => {
@@ -212,8 +213,8 @@ function ProfilePanel({ id, target }: { id: string; target: Target | null }) {
             <span className="bg-signal" style={{ width: `${(bal.positive / total) * 100}%` }} />
           </div>
           <p className="text-sm text-ink-2">
-            {bal.positive.toLocaleString()} positive ({((bal.positive / total) * 100).toFixed(1)}%) and{" "}
-            {bal.negative.toLocaleString()} negative. Models use class weights, not resampling.
+            {bal.positive.toLocaleString()} positive ({((bal.positive / total) * 100).toFixed(1)}%) and {bal.negative.toLocaleString()}{" "}
+            negative. Models use class weights, not resampling.
           </p>
         </div>
       )}
@@ -222,16 +223,26 @@ function ProfilePanel({ id, target }: { id: string; target: Target | null }) {
           <caption className="sr-only">Columns</caption>
           <thead className="sticky top-0 bg-paper-2">
             <tr className="text-left">
-              <th scope="col" className="px-3 py-2 font-medium text-ink">Column</th>
-              <th scope="col" className="px-3 py-2 font-medium text-ink">Type</th>
-              <th scope="col" className="px-3 py-2 text-right font-medium text-ink">Missing</th>
-              <th scope="col" className="px-3 py-2 text-right font-medium text-ink">Distinct</th>
+              <th scope="col" className="px-3 py-2 font-medium text-ink">
+                Column
+              </th>
+              <th scope="col" className="px-3 py-2 font-medium text-ink">
+                Type
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium text-ink">
+                Missing
+              </th>
+              <th scope="col" className="px-3 py-2 text-right font-medium text-ink">
+                Distinct
+              </th>
             </tr>
           </thead>
           <tbody>
             {p.columns.map((c) => (
               <tr key={c.name} className="border-t border-rule">
-                <th scope="row" className="px-3 py-2 text-left font-normal text-ink">{c.name}</th>
+                <th scope="row" className="px-3 py-2 text-left font-normal text-ink">
+                  {c.name}
+                </th>
                 <td className="px-3 py-2 text-ink-2">{c.kind}</td>
                 <td className="px-3 py-2 text-right font-mono text-ink">{c.missing_pct.toFixed(1)}%</td>
                 <td className="px-3 py-2 text-right font-mono text-ink">{c.unique}</td>
@@ -252,13 +263,21 @@ export function DatasetManager() {
     onSuccess: (u) => setDraft({ dataset: { id: u.id, name: u.name, kind: "upload", rows: u.rows, columns: u.columns }, target: null }),
   })
   const ds = draft.dataset
-  const ready = !!ds && (ds.kind === "benchmark" || (!!draft.target?.column && (draft.target.positive != null || draft.target.threshold != null)))
+  const ready =
+    !!ds && (ds.kind === "benchmark" || (!!draft.target?.column && (draft.target.positive != null || draft.target.threshold != null)))
 
   return (
     <div className="flex flex-col gap-12">
       {benchmarks.isPending && <Skeleton className="h-48 w-full rounded-[var(--radius-panel)]" />}
       {benchmarks.isError && (
-        <ErrorState title="The benchmark list could not be loaded" action={<Button variant="outline" onClick={() => benchmarks.refetch()}>Try again</Button>}>
+        <ErrorState
+          title="The benchmark list could not be loaded"
+          action={
+            <Button variant="outline" onClick={() => benchmarks.refetch()}>
+              Try again
+            </Button>
+          }
+        >
           {errorText(benchmarks.error)}
         </ErrorState>
       )}

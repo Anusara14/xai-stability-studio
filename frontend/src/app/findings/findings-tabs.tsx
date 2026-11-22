@@ -76,7 +76,7 @@ function Table({ head, rows, caption }: { head: string[]; rows: (string | number
                   <td key={i} className="py-2 pr-4 text-right font-mono text-ink">
                     {c}
                   </td>
-                )
+                ),
               )}
             </tr>
           ))}
@@ -116,7 +116,12 @@ function Performance() {
       <Table
         caption="F1 per model"
         head={["Model", "Clean-data F1", "Largest mean drop", "Where"]}
-        rows={Object.entries(rq1.per_model).map(([m, v]) => [m, v.f1_baseline.toFixed(3), fmt.pct(v.max_mean_f1_drop_pct), scenarioName(v.worst_scenario)])}
+        rows={Object.entries(rq1.per_model).map(([m, v]) => [
+          m,
+          v.f1_baseline.toFixed(3),
+          fmt.pct(v.max_mean_f1_drop_pct),
+          scenarioName(v.worst_scenario),
+        ])}
       />
     </div>
   )
@@ -174,7 +179,15 @@ function Stability() {
             summary={`Configurations whose mean ranks differ by more than ${fr.critical_difference.toFixed(2)} differ significantly (Nemenyi, α = 0.05).`}
             howToRead="In each of the 33 dataset × scenario blocks the configurations are ranked by stability; this is the average rank. Shorter bars are better."
             height={260}
-            chart={<BarList label="Mean rank" items={ranks.map(([id, v]) => ({ id, value: v }))} min={0} max={CONFIG_ORDER.length} format={(v) => v.toFixed(2)} />}
+            chart={
+              <BarList
+                label="Mean rank"
+                items={ranks.map(([id, v]) => ({ id, value: v }))}
+                min={0}
+                max={CONFIG_ORDER.length}
+                format={(v) => v.toFixed(2)}
+              />
+            }
             table={<Table caption="Mean ranks" head={["Configuration", "Mean rank"]} rows={ranks.map(([id, v]) => [id, v.toFixed(2)])} />}
           />
         )}
@@ -206,8 +219,8 @@ function Stability() {
       <section className="flex flex-col gap-4">
         <h3 className="text-[length:var(--text-md)] font-semibold">Planned comparisons</h3>
         <p className="max-w-[68ch] text-sm text-ink-2">
-          Wilcoxon signed-rank tests over the 33 blocks, Holm-corrected. r is the matched-pairs rank-biserial effect size
-          (positive when the first configuration is more stable).
+          Wilcoxon signed-rank tests over the 33 blocks, Holm-corrected. r is the matched-pairs rank-biserial effect size (positive when the
+          first configuration is more stable).
         </p>
         <Table
           caption="Planned Wilcoxon comparisons"
@@ -241,14 +254,7 @@ function Decoupling() {
         summary="Share of fixed test instances whose prediction stayed the same while the local explanation changed (top feature changed, or top-3 overlap below 0.5)."
         howToRead="Lower is better. The decision tree is not shown because it has no local explanation. The table shows the same rate under a looser rule (any top-3 change) and a stricter one (top feature changed)."
         height={220}
-        chart={
-          <BarList
-            label="Decoupling rate"
-            items={dec.map((d) => ({ id: d.cfg, value: d.decoupling }))}
-            max={100}
-            format={fmt.pct}
-          />
-        }
+        chart={<BarList label="Decoupling rate" items={dec.map((d) => ({ id: d.cfg, value: d.decoupling }))} max={100} format={fmt.pct} />}
         table={
           <Table
             caption="Decoupling under three rules"
@@ -276,8 +282,8 @@ function Decoupling() {
       <section className="flex flex-col gap-4">
         <h3 className="text-[length:var(--text-md)] font-semibold">Is LIME&apos;s change just its own randomness?</h3>
         <p className="max-w-[68ch] text-sm text-ink-2">
-          LIME samples randomly, so it was re-run on the same clean model with new seeds. If the damaged-data change were
-          only that randomness, the two numbers below would be close.
+          LIME samples randomly, so it was re-run on the same clean model with new seeds. If the damaged-data change were only that
+          randomness, the two numbers below would be close.
         </p>
         <Table
           caption="LIME noise floor"
@@ -342,8 +348,7 @@ function TradeOff() {
       />
       {rq4.stability_order_flips.length > 0 && (
         <p className="max-w-[68ch] text-sm text-ink-2">
-          Order swaps between low and high damage:{" "}
-          {rq4.stability_order_flips.map((f) => f.join(" and ")).join("; ")}.
+          Order swaps between low and high damage: {rq4.stability_order_flips.map((f) => f.join(" and ")).join("; ")}.
         </p>
       )}
     </div>
@@ -381,16 +386,30 @@ export function FindingsTabs() {
     <Tabs value={tab} onValueChange={(v) => router.replace(`/findings?tab=${String(v)}`, { scroll: false })} className="gap-10">
       <TabsList variant="line" className="h-auto w-full flex-wrap justify-start gap-x-1 border-b border-rule pb-0">
         {TABS.map((t) => (
-          <TabsTrigger key={t.id} value={t.id} className="h-10 flex-none px-3 data-active:text-signal group-data-[variant=line]/tabs-list:after:bg-signal">
+          <TabsTrigger
+            key={t.id}
+            value={t.id}
+            className="h-10 flex-none px-3 group-data-[variant=line]/tabs-list:after:bg-signal data-active:text-signal"
+          >
             {t.label}
           </TabsTrigger>
         ))}
       </TabsList>
-      <TabsContent value="performance"><Performance /></TabsContent>
-      <TabsContent value="stability"><Stability /></TabsContent>
-      <TabsContent value="decoupling"><Decoupling /></TabsContent>
-      <TabsContent value="trade-off"><TradeOff /></TabsContent>
-      <TabsContent value="hypotheses"><Hypotheses /></TabsContent>
+      <TabsContent value="performance">
+        <Performance />
+      </TabsContent>
+      <TabsContent value="stability">
+        <Stability />
+      </TabsContent>
+      <TabsContent value="decoupling">
+        <Decoupling />
+      </TabsContent>
+      <TabsContent value="trade-off">
+        <TradeOff />
+      </TabsContent>
+      <TabsContent value="hypotheses">
+        <Hypotheses />
+      </TabsContent>
     </Tabs>
   )
 }

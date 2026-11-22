@@ -55,7 +55,9 @@ export function Frontier({ points, height = 360 }: FrontierProps) {
               return (
                 <div className="rounded-[var(--radius-control)] border border-rule bg-paper px-3 py-2 text-xs shadow-[var(--shadow-pop)]">
                   <p className="font-medium text-ink">{p.cfg}</p>
-                  <p className="font-mono text-ink-2">F1 {p.f1.toFixed(3)}, ρ {fmt.rho(p.spearman)}</p>
+                  <p className="font-mono text-ink-2">
+                    F1 {p.f1.toFixed(3)}, ρ {fmt.rho(p.spearman)}
+                  </p>
                   {p.pareto && <p className="text-good">On the trade-off frontier</p>}
                 </div>
               )

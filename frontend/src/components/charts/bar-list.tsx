@@ -31,13 +31,10 @@ export function BarList({ items, max, min = 0, format, colour = seriesVar, label
           <span className="relative h-5 rounded-[3px] bg-paper-2" aria-hidden>
             <span className="absolute inset-y-0 left-0 rounded-[3px]" style={{ width: pct(it.value), background: colour(it.id) }} />
             {it.lo != null && it.hi != null && (
-              <span
-                className="absolute top-1/2 h-px bg-ink"
-                style={{ left: pct(it.lo), width: `calc(${pct(it.hi)} - ${pct(it.lo)})` }}
-              />
+              <span className="absolute top-1/2 h-px bg-ink" style={{ left: pct(it.lo), width: `calc(${pct(it.hi)} - ${pct(it.lo)})` }} />
             )}
           </span>
-          <span className="text-right font-mono text-ink tnum">{format(it.value)}</span>
+          <span className="tnum text-right font-mono text-ink">{format(it.value)}</span>
         </li>
       ))}
     </ul>

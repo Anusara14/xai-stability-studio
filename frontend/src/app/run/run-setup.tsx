@@ -23,9 +23,11 @@ function Row({ label, href, children }: { label: string; href: string; children:
     <div className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-6">
       <dt className="text-sm text-faint">{label}</dt>
       <dd className="text-ink">{children}</dd>
-      <Link href={href} className="text-sm text-signal underline-offset-4 hover:underline">
-        Change<span className="sr-only"> {label.toLowerCase()}</span>
-      </Link>
+      <dd>
+        <Link href={href} className="text-sm text-signal underline-offset-4 hover:underline">
+          Change<span className="sr-only"> {label.toLowerCase()}</span>
+        </Link>
+      </dd>
     </div>
   )
 }
@@ -79,7 +81,9 @@ export function RunSetup() {
             <ul className="flex flex-col gap-2 text-sm text-ink-2">
               {missing.map((m) => (
                 <li key={m} className="flex gap-2">
-                  <span aria-hidden className="text-warn">•</span>
+                  <span aria-hidden className="text-warn">
+                    •
+                  </span>
                   {m}
                 </li>
               ))}
@@ -106,7 +110,9 @@ export function RunSetup() {
             <Play aria-hidden />
             Start run
           </Button>
-          {start.isError && <ErrorState title="The run did not start">{start.error instanceof ApiError ? start.error.message : "Try again."}</ErrorState>}
+          {start.isError && (
+            <ErrorState title="The run did not start">{start.error instanceof ApiError ? start.error.message : "Try again."}</ErrorState>
+          )}
         </aside>
       </div>
 

@@ -26,7 +26,6 @@ interface Row {
   [cfg: string]: number | null
 }
 
-
 /** Mean value per degradation level, one line per configuration (colour + dash + name). */
 export function StabilityCurves({
   series,
@@ -53,7 +52,7 @@ export function StabilityCurves({
         for (const s of series) row[s.id] = s.points.find((p) => p.level === level)?.mean ?? null
         return row
       }),
-    [levels, series]
+    [levels, series],
   )
   const ci = (id: string, level: number) => series.find((s) => s.id === id)?.points.find((p) => p.level === level)
 
@@ -98,7 +97,9 @@ export function StabilityCurves({
               const items = [...payload].sort((a, b) => Number(b.value) - Number(a.value))
               return (
                 <div className="rounded-[var(--radius-control)] border border-rule bg-paper px-3 py-2 text-xs shadow-[var(--shadow-pop)]">
-                  <p className="mb-1 font-medium text-ink">{xLabel.replace(/\s*\(.*\)/, "")}: {lv}%</p>
+                  <p className="mb-1 font-medium text-ink">
+                    {xLabel.replace(/\s*\(.*\)/, "")}: {lv}%
+                  </p>
                   <table className="tnum">
                     <tbody>
                       {items.map((it) => {
@@ -106,7 +107,11 @@ export function StabilityCurves({
                         return (
                           <tr key={String(it.dataKey)}>
                             <td className="pr-3 text-ink-2">
-                              <span aria-hidden className="mr-1.5 inline-block h-0.5 w-3 align-middle" style={{ background: seriesVar(String(it.dataKey)) }} />
+                              <span
+                                aria-hidden
+                                className="mr-1.5 inline-block h-0.5 w-3 align-middle"
+                                style={{ background: seriesVar(String(it.dataKey)) }}
+                              />
                               {String(it.dataKey)}
                             </td>
                             <td className="pr-2 font-mono text-ink">{format(Number(it.value))}</td>

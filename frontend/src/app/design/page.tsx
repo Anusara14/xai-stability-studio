@@ -136,15 +136,24 @@ export default function DesignPage() {
           {CONFIG_ORDER.map((c) => (
             <li key={c} className="flex items-center gap-3 text-sm text-ink">
               <svg aria-hidden width="40" height="10" viewBox="0 0 40 10">
-                <line x1="2" y1="5" x2="38" y2="5" style={{ stroke: seriesVar(c) }} strokeWidth="3" strokeDasharray={DASH[c]} strokeLinecap="round" />
+                <line
+                  x1="2"
+                  y1="5"
+                  x2="38"
+                  y2="5"
+                  style={{ stroke: seriesVar(c) }}
+                  strokeWidth="3"
+                  strokeDasharray={DASH[c]}
+                  strokeLinecap="round"
+                />
               </svg>
               {c}
             </li>
           ))}
         </ul>
         <p className="max-w-[64ch] text-sm text-ink-2">
-          Validated for colour-vision deficiency in both themes. Built-in explanations use solid lines, SHAP dashed and
-          LIME dotted, so every chart still reads in greyscale; every chart also has a table view.
+          Validated for colour-vision deficiency in both themes. Built-in explanations use solid lines, SHAP dashed and LIME dotted, so
+          every chart still reads in greyscale; every chart also has a table view.
         </p>
       </Section>
 

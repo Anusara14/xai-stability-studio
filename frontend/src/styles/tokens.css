@@ -5,7 +5,6 @@
  */
 
 @theme static {
-
   /* Paper & ink — cool engineered, never #fff / #000 */
   --color-paper: oklch(98.5% 0.004 250);
   --color-paper-2: oklch(96.4% 0.006 252);
@@ -18,7 +17,7 @@
   --color-ink: oklch(23% 0.02 258);
 
   /* The one signal */
-  --color-signal: oklch(55% 0.2 256);
+  --color-signal: oklch(51% 0.2 256);
   --color-signal-ink: oklch(98.5% 0.004 250);
   --color-signal-soft: oklch(94.5% 0.03 256);
   --color-focus: oklch(55% 0.2 256);
@@ -63,7 +62,6 @@
   --text-2xl: 2.4414rem;
   --text-display: clamp(2.25rem, 3.2vw + 1rem, 3.75rem);
   --text-figure: clamp(4.5rem, 9vw + 1rem, 8.5rem);
-
 }
 
 :root {

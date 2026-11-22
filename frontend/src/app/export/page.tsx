@@ -4,7 +4,10 @@ import { PageHeader } from "@/components/kit/page-header"
 
 import { ExportList } from "./export-list"
 
-export const metadata: Metadata = { title: "Report export", description: "Download a finished run as a PDF report or as CSV tables, figures and JSON." }
+export const metadata: Metadata = {
+  title: "Report export",
+  description: "Download a finished run as a PDF report or as CSV tables, figures and JSON.",
+}
 
 export default function ExportPage() {
   return (

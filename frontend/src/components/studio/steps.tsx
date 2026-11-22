@@ -40,7 +40,11 @@ export function StudioSteps({ current }: StudioStepsProps) {
                 <span
                   aria-hidden
                   className={`inline-flex size-6 items-center justify-center rounded-full border text-xs ${
-                    done[s.href] ? "border-good bg-good-soft text-good" : isCurrent ? "border-signal text-signal" : "border-rule-2 text-faint"
+                    done[s.href]
+                      ? "border-good bg-good-soft text-good"
+                      : isCurrent
+                        ? "border-signal text-signal"
+                        : "border-rule-2 text-faint"
                   }`}
                 >
                   {done[s.href] ? <Check className="size-3.5" /> : i + 1}

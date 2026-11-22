@@ -37,14 +37,22 @@ const Explanations = z.record(
       pred: z.record(z.string(), z.record(z.string(), z.array(z.number()))),
       explanations: z.record(z.string(), z.record(z.string(), z.array(z.array(z.number())))),
     }),
-  })
+  }),
 )
 const Instances = z.object({
   features: z.array(z.string()),
   rows: z.array(z.object({ index: z.number(), label: z.number(), values: z.array(z.union([z.number(), z.string(), z.null()])) })),
 })
 
-const MODEL_OF: Record<string, string> = { "LR-coef": "LR", "DT-imp": "DT", EBM: "EBM", "RF-SHAP": "RF", "XGB-SHAP": "XGB", "RF-LIME": "RF", "XGB-LIME": "XGB" }
+const MODEL_OF: Record<string, string> = {
+  "LR-coef": "LR",
+  "DT-imp": "DT",
+  EBM: "EBM",
+  "RF-SHAP": "RF",
+  "XGB-SHAP": "XGB",
+  "RF-LIME": "RF",
+  "XGB-LIME": "XGB",
+}
 
 function Progress({ id }: { id: string }) {
   const status = useQuery({ queryKey: ["status", id], queryFn: () => api.status(id) })
@@ -52,18 +60,36 @@ function Progress({ id }: { id: string }) {
   const cancel = useMutation({ mutationFn: () => api.cancel(id) })
   if (status.isPending) return <Skeleton className="h-32 w-full rounded-[var(--radius-panel)]" />
   if (status.isError)
-    return <ErrorState title="This run could not be found">{status.error instanceof ApiError ? status.error.message : "Check the link."}</ErrorState>
+    return (
+      <ErrorState title="This run could not be found">
+        {status.error instanceof ApiError ? status.error.message : "Check the link."}
+      </ErrorState>
+    )
   const p = live ?? status.data
   if (p.status === "done") return <Dashboard id={id} />
   if (p.status === "failed")
     return (
-      <ErrorState title="The run failed" action={<Link href="/run" className={buttonVariants({ variant: "outline" })}>Review the setup</Link>}>
+      <ErrorState
+        title="The run failed"
+        action={
+          <Link href="/run" className={buttonVariants({ variant: "outline" })}>
+            Review the setup
+          </Link>
+        }
+      >
         {p.error ?? "No reason was recorded."}
       </ErrorState>
     )
   if (p.status === "cancelled")
     return (
-      <EmptyState title="This run was cancelled" action={<Link href="/run" className={buttonVariants({ variant: "outline" })}>Start another run</Link>}>
+      <EmptyState
+        title="This run was cancelled"
+        action={
+          <Link href="/run" className={buttonVariants({ variant: "outline" })}>
+            Start another run
+          </Link>
+        }
+      >
         It stopped after {p.done} of {p.total} training runs. Partial results are not kept.
       </EmptyState>
     )
@@ -85,13 +111,23 @@ function Progress({ id }: { id: string }) {
         aria-valuetext={`${p.done} of ${p.total} training runs`}
         className="h-2 overflow-hidden rounded-full bg-paper-3"
       >
-        <div className="h-full origin-left bg-signal transition-transform duration-[var(--dur-long)] ease-[var(--ease-out)]" style={{ transform: `scaleX(${pct / 100})` }} />
+        <div
+          className="h-full origin-left bg-signal transition-transform duration-[var(--dur-long)] ease-[var(--ease-out)]"
+          style={{ transform: `scaleX(${pct / 100})` }}
+        />
       </div>
       <p className="text-sm text-ink-2" aria-live="polite">
-        {p.done} of {p.total} training runs finished{p.estimate_s ? `; the estimate for the whole run was about ${Math.max(1, Math.round(p.estimate_s / 60))} min` : ""}.
-        The analysis and figures follow the last run.
+        {p.done} of {p.total} training runs finished
+        {p.estimate_s ? `; the estimate for the whole run was about ${Math.max(1, Math.round(p.estimate_s / 60))} min` : ""}. The analysis
+        and figures follow the last run.
       </p>
-      <Button variant="destructive" className="w-fit" onClick={() => cancel.mutate()} loading={cancel.isPending} disabled={p.status === "cancelling"}>
+      <Button
+        variant="destructive"
+        className="w-fit"
+        onClick={() => cancel.mutate()}
+        loading={cancel.isPending}
+        disabled={p.status === "cancelling"}
+      >
         {p.status === "cancelling" ? "Stopping after the current step" : "Cancel run"}
       </Button>
     </section>
@@ -107,8 +143,8 @@ function Comparison({ ex, instances }: { ex: z.infer<typeof Explanations>[string
   const locals = ex.local.explanations
   const hasLocal = !!locals.S0_baseline?.[cfg]
   const pos = row == null ? -1 : ex.local.instances.indexOf(row)
-  const baseline = pos >= 0 && hasLocal ? locals.S0_baseline[cfg][pos] : ex.global[cfg]?.S0_baseline ?? []
-  const degraded = pos >= 0 && hasLocal ? locals[sc]?.[cfg]?.[pos] ?? [] : ex.global[cfg]?.[sc] ?? []
+  const baseline = pos >= 0 && hasLocal ? locals.S0_baseline[cfg][pos] : (ex.global[cfg]?.S0_baseline ?? [])
+  const degraded = pos >= 0 && hasLocal ? (locals[sc]?.[cfg]?.[pos] ?? []) : (ex.global[cfg]?.[sc] ?? [])
   const m = MODEL_OF[cfg]
   const pred0 = pos >= 0 ? ex.local.pred.S0_baseline?.[m]?.[pos] : undefined
   const pred1 = pos >= 0 ? ex.local.pred[sc]?.[m]?.[pos] : undefined
@@ -121,14 +157,29 @@ function Comparison({ ex, instances }: { ex: z.infer<typeof Explanations>[string
       <div className="flex flex-wrap gap-4">
         <label className="flex flex-col gap-2 text-sm text-ink">
           Configuration
-          <select className={sel} value={cfg} onChange={(e) => { setCfg(e.target.value); if (!locals.S0_baseline?.[e.target.value]) setRow(null) }}>
-            {cfgs.map((c) => <option key={c} value={c}>{c}</option>)}
+          <select
+            className={sel}
+            value={cfg}
+            onChange={(e) => {
+              setCfg(e.target.value)
+              if (!locals.S0_baseline?.[e.target.value]) setRow(null)
+            }}
+          >
+            {cfgs.map((c) => (
+              <option key={c} value={c}>
+                {c}
+              </option>
+            ))}
           </select>
         </label>
         <label className="flex flex-col gap-2 text-sm text-ink">
           Compare the clean baseline with
           <select className={sel} value={sc} onChange={(e) => setSc(e.target.value)}>
-            {scen.map((s) => <option key={s} value={s}>{scenarioName(s)}</option>)}
+            {scen.map((s) => (
+              <option key={s} value={s}>
+                {scenarioName(s)}
+              </option>
+            ))}
           </select>
         </label>
       </div>
@@ -142,8 +193,17 @@ function Comparison({ ex, instances }: { ex: z.infer<typeof Explanations>[string
           {hasLocal && instances && (
             <div className="max-h-72 overflow-y-auto rounded-[var(--radius-control)] border border-rule">
               {instances.rows.map((r) => (
-                <label key={r.index} className="flex items-center gap-2 border-b border-rule px-3 py-2 text-sm text-ink-2 last:border-0 has-[:checked]:bg-signal-soft has-[:checked]:text-ink">
-                  <input type="radio" name="row" checked={row === r.index} onChange={() => setRow(r.index)} className="accent-[var(--color-signal)]" />
+                <label
+                  key={r.index}
+                  className="flex items-center gap-2 border-b border-rule px-3 py-2 text-sm text-ink-2 last:border-0 has-[:checked]:bg-signal-soft has-[:checked]:text-ink"
+                >
+                  <input
+                    type="radio"
+                    name="row"
+                    checked={row === r.index}
+                    onChange={() => setRow(r.index)}
+                    className="accent-[var(--color-signal)]"
+                  />
                   Test row {r.index}
                   <span className="ml-auto text-xs text-faint">label {r.label}</span>
                 </label>
@@ -191,8 +251,14 @@ function Dashboard({ id }: { id: string }) {
     return f.success && s.success && e.success ? { f: f.data, s: s.data, e: e.data, i: i.success ? i.data : null } : null
   }, [q.data])
   if (q.isPending) return <Skeleton className="h-96 w-full rounded-[var(--radius-panel)]" />
-  if (q.isError) return <ErrorState title="Results could not be loaded">{q.error instanceof ApiError ? q.error.message : "Try again."}</ErrorState>
-  if (!parsed) return <ErrorState title="These results are in an unexpected format">Re-run the experiment with the current version of the Studio.</ErrorState>
+  if (q.isError)
+    return <ErrorState title="Results could not be loaded">{q.error instanceof ApiError ? q.error.message : "Try again."}</ErrorState>
+  if (!parsed)
+    return (
+      <ErrorState title="These results are in an unexpected format">
+        Re-run the experiment with the current version of the Studio.
+      </ErrorState>
+    )
   const { f, s, e, i } = parsed
   const ex = Object.values(e)[0]
   const families = Object.entries(f.stability_curves).filter(([, series]) => series.some((x) => x.points.length > 1))
@@ -217,13 +283,18 @@ function Dashboard({ id }: { id: string }) {
         </a>
       </div>
       <dl className="grid gap-6 border-y border-rule py-6 md:grid-cols-2">
-        {[["Performance", s.rq1.answer], ["Stability", s.rq2.answer], ["Stability vs performance", s.rq3?.answer], ["Trade-off", s.rq4.answer]].map(([k, v]) =>
+        {[
+          ["Performance", s.rq1.answer],
+          ["Stability", s.rq2.answer],
+          ["Stability vs performance", s.rq3?.answer],
+          ["Trade-off", s.rq4.answer],
+        ].map(([k, v]) =>
           v ? (
             <div key={k} className="flex flex-col gap-1">
               <dt className="text-sm font-medium text-ink">{k}</dt>
               <dd className="text-sm text-ink-2">{v}</dd>
             </div>
-          ) : null
+          ) : null,
         )}
       </dl>
       {families.map(([fam, series]) => (
@@ -256,15 +327,44 @@ function Dashboard({ id }: { id: string }) {
           howToRead="Each point is one configuration: its mean F1 against its mean explanation stability."
           chart={<Frontier points={front} height={320} />}
           height={320}
-          table={<table className="w-full text-sm"><tbody>{front.map((p) => <tr key={p.cfg} className="border-b border-rule"><th scope="row" className="py-2 text-left font-normal text-ink-2">{p.cfg}</th><td className="text-right font-mono">{p.f1.toFixed(3)}</td><td className="text-right font-mono">{fmt.rho(p.spearman)}</td></tr>)}</tbody></table>}
+          table={
+            <table className="w-full text-sm">
+              <tbody>
+                {front.map((p) => (
+                  <tr key={p.cfg} className="border-b border-rule">
+                    <th scope="row" className="py-2 text-left font-normal text-ink-2">
+                      {p.cfg}
+                    </th>
+                    <td className="text-right font-mono">{p.f1.toFixed(3)}</td>
+                    <td className="text-right font-mono">{fmt.rho(p.spearman)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          }
         />
         <ChartFrame
           title="Same prediction, different explanation"
           summary="Share of fixed test rows whose prediction held while the explanation changed."
           howToRead="Top feature changed, or top-3 overlap below 0.5. Lower is better."
           height={240}
-          chart={<BarList label="Decoupling" items={f.decoupling.map((d) => ({ id: d.cfg, value: d.decoupling }))} max={100} format={fmt.pct} />}
-          table={<table className="w-full text-sm"><tbody>{f.decoupling.map((d) => <tr key={d.cfg} className="border-b border-rule"><th scope="row" className="py-2 text-left font-normal text-ink-2">{d.cfg}</th><td className="text-right font-mono">{fmt.pct(d.decoupling)}</td></tr>)}</tbody></table>}
+          chart={
+            <BarList label="Decoupling" items={f.decoupling.map((d) => ({ id: d.cfg, value: d.decoupling }))} max={100} format={fmt.pct} />
+          }
+          table={
+            <table className="w-full text-sm">
+              <tbody>
+                {f.decoupling.map((d) => (
+                  <tr key={d.cfg} className="border-b border-rule">
+                    <th scope="row" className="py-2 text-left font-normal text-ink-2">
+                      {d.cfg}
+                    </th>
+                    <td className="text-right font-mono">{fmt.pct(d.decoupling)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          }
         />
       </div>
       <ChartFrame
@@ -272,8 +372,29 @@ function Dashboard({ id }: { id: string }) {
         summary="Darker is more stable; every cell shows its value."
         howToRead="Read across a row to see where one explanation breaks."
         height={260}
-        chart={<div className="overflow-x-auto"><Heatmap caption="Stability heatmap" rows={hmRows} cols={f.heatmap.cols} values={hmRows.map((r) => f.heatmap.values[f.heatmap.rows.indexOf(r)])} colLabel={scenarioName} /></div>}
-        table={<div className="overflow-x-auto"><Heatmap caption="Stability values" rows={hmRows} cols={f.heatmap.cols} values={hmRows.map((r) => f.heatmap.values[f.heatmap.rows.indexOf(r)])} colLabel={scenarioName} format={(v) => v.toFixed(3)} /></div>}
+        chart={
+          <div className="overflow-x-auto">
+            <Heatmap
+              caption="Stability heatmap"
+              rows={hmRows}
+              cols={f.heatmap.cols}
+              values={hmRows.map((r) => f.heatmap.values[f.heatmap.rows.indexOf(r)])}
+              colLabel={scenarioName}
+            />
+          </div>
+        }
+        table={
+          <div className="overflow-x-auto">
+            <Heatmap
+              caption="Stability values"
+              rows={hmRows}
+              cols={f.heatmap.cols}
+              values={hmRows.map((r) => f.heatmap.values[f.heatmap.rows.indexOf(r)])}
+              colLabel={scenarioName}
+              format={(v) => v.toFixed(3)}
+            />
+          </div>
+        }
       />
       {s.meta.repeats > 1 && kw.length > 0 && (
         <ChartFrame
@@ -281,8 +402,29 @@ function Dashboard({ id }: { id: string }) {
           summary="1 means every repeat ranked the features identically."
           howToRead="Kendall's W measures how consistently the repeats rank features within one scenario. Low values mean the explanation depends on which split you happened to draw."
           height={240}
-          chart={<div className="overflow-x-auto"><Heatmap caption="Kendall's W" rows={kw.map((r) => String(r.cfg))} cols={kwCols} values={kw.map((r) => kwCols.map((c) => (typeof r[c] === "number" ? (r[c] as number) : null)))} colLabel={scenarioName} /></div>}
-          table={<div className="overflow-x-auto"><Heatmap caption="Kendall's W values" rows={kw.map((r) => String(r.cfg))} cols={kwCols} values={kw.map((r) => kwCols.map((c) => (typeof r[c] === "number" ? (r[c] as number) : null)))} colLabel={scenarioName} format={(v) => v.toFixed(3)} /></div>}
+          chart={
+            <div className="overflow-x-auto">
+              <Heatmap
+                caption="Kendall's W"
+                rows={kw.map((r) => String(r.cfg))}
+                cols={kwCols}
+                values={kw.map((r) => kwCols.map((c) => (typeof r[c] === "number" ? (r[c] as number) : null)))}
+                colLabel={scenarioName}
+              />
+            </div>
+          }
+          table={
+            <div className="overflow-x-auto">
+              <Heatmap
+                caption="Kendall's W values"
+                rows={kw.map((r) => String(r.cfg))}
+                cols={kwCols}
+                values={kw.map((r) => kwCols.map((c) => (typeof r[c] === "number" ? (r[c] as number) : null)))}
+                colLabel={scenarioName}
+                format={(v) => v.toFixed(3)}
+              />
+            </div>
+          }
         />
       )}
       {ex && <Comparison ex={ex} instances={i} />}
@@ -296,4 +438,3 @@ function Dashboard({ id }: { id: string }) {
 export function RunView({ id }: { id: string }) {
   return <Progress id={id} />
 }
-

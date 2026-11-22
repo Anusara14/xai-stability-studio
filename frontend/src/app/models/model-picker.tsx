@@ -85,7 +85,17 @@ function ModelCard({ m, on }: { m: ModelInfo; on: boolean }) {
   )
 }
 
-function Setting({ id, label, hint, value, min, max, step, onChange, unit = "" }: {
+function Setting({
+  id,
+  label,
+  hint,
+  value,
+  min,
+  max,
+  step,
+  onChange,
+  unit = "",
+}: {
   id: string
   label: string
   hint: string
@@ -105,7 +115,14 @@ function Setting({ id, label, hint, value, min, max, step, onChange, unit = "" }
           {unit}
         </span>
       </div>
-      <Slider aria-labelledby={id} value={[value]} onValueChange={(v) => onChange(Number(Array.isArray(v) ? v[0] : v))} min={min} max={max} step={step} />
+      <Slider
+        aria-labelledby={id}
+        value={[value]}
+        onValueChange={(v) => onChange(Number(Array.isArray(v) ? v[0] : v))}
+        min={min}
+        max={max}
+        step={step}
+      />
       <p className="text-xs text-faint">{hint}</p>
     </div>
   )
@@ -138,9 +155,36 @@ export function ModelPicker() {
           Run settings
         </h2>
         <div className="grid max-w-4xl gap-8 md:grid-cols-3">
-          <Setting id="rep" label="Repeats" hint="Each repeat uses a different train/test split. More repeats, steadier results." value={d.repeats} min={1} max={5} step={1} onChange={(v) => setDraft({ repeats: v })} />
-          <Setting id="loc" label="Test rows explained" hint="Fixed rows used for local stability and decoupling." value={d.n_local} min={5} max={30} step={5} onChange={(v) => setDraft({ n_local: v })} />
-          <Setting id="lime" label="LIME samples per row" hint="More samples make LIME steadier but slower." value={d.lime_samples} min={100} max={500} step={100} onChange={(v) => setDraft({ lime_samples: v })} />
+          <Setting
+            id="rep"
+            label="Repeats"
+            hint="Each repeat uses a different train/test split. More repeats, steadier results."
+            value={d.repeats}
+            min={1}
+            max={5}
+            step={1}
+            onChange={(v) => setDraft({ repeats: v })}
+          />
+          <Setting
+            id="loc"
+            label="Test rows explained"
+            hint="Fixed rows used for local stability and decoupling."
+            value={d.n_local}
+            min={5}
+            max={30}
+            step={5}
+            onChange={(v) => setDraft({ n_local: v })}
+          />
+          <Setting
+            id="lime"
+            label="LIME samples per row"
+            hint="More samples make LIME steadier but slower."
+            value={d.lime_samples}
+            min={100}
+            max={500}
+            step={100}
+            onChange={(v) => setDraft({ lime_samples: v })}
+          />
         </div>
         <label className="flex max-w-xl items-center justify-between gap-4 text-sm text-ink">
           Tune hyperparameters on the clean data first (slower)

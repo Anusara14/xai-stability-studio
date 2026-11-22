@@ -45,7 +45,9 @@ describe("draft", () => {
     expect(r).toMatchObject({ dataset_id: "heart_disease", target: null, repeats: 3, models: ["LR", "DT", "EBM", "RF", "XGB"] })
   })
   it("labels scenarios", () => {
-    expect(scenarioLabel({ missing: 0.2, noise: 0.1, mechanism: "MAR", imputer: "knn" })).toBe("20% missing (MAR) + 10% noise + KNN imputation")
+    expect(scenarioLabel({ missing: 0.2, noise: 0.1, mechanism: "MAR", imputer: "knn" })).toBe(
+      "20% missing (MAR) + 10% noise + KNN imputation",
+    )
   })
   it("persists to localStorage and survives storage errors", () => {
     setDraft({ repeats: 5 })
@@ -61,7 +63,10 @@ describe("draft", () => {
 describe("api client", () => {
   afterEach(() => vi.unstubAllGlobals())
   const reply = (status: number, body: unknown) =>
-    vi.stubGlobal("fetch", vi.fn(async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })))
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } })),
+    )
 
   it("returns validated data", async () => {
     reply(200, { jobs: 6, seconds: 50, warnings: [] })
@@ -76,7 +81,10 @@ describe("api client", () => {
     await expect(api.benchmarks()).rejects.toThrow("repeats: Input should be less than or equal to 5")
   })
   it("explains an unreachable API", async () => {
-    vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new TypeError("fetch failed"))))
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => Promise.reject(new TypeError("fetch failed"))),
+    )
     const err = await api.benchmarks().catch((e: unknown) => e)
     expect(err).toBeInstanceOf(ApiError)
     expect((err as ApiError).status).toBe(0)

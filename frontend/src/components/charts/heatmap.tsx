@@ -47,9 +47,11 @@ export function Heatmap({ rows, cols, values, colLabel = (c) => c, format = (v) 
                 <td
                   key={c}
                   className="h-9 rounded-[3px] text-center font-mono text-xs"
+                  // The ramp stops at 56% of seq-1: past that no single text colour keeps 4.5:1 in
+                  // both themes, and flipping text colour mid-ramp leaves a band where neither does.
                   style={{
-                    background: `color-mix(in oklch, var(--seq-1) ${Math.round(k * 100)}%, var(--seq-0))`,
-                    color: k > 0.55 ? "var(--color-paper)" : "var(--color-ink)",
+                    background: `color-mix(in oklch, var(--seq-1) ${Math.round(k * 56)}%, var(--seq-0))`,
+                    color: "var(--color-ink)",
                   }}
                 >
                   {format(v)}

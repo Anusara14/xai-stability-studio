@@ -59,9 +59,13 @@ function PreviewTable({ p, showBefore }: { p: Preview; showBefore: boolean }) {
                     key={j}
                     className={`px-3 py-1.5 font-mono text-xs whitespace-nowrap ${
                       changed ? "relative bg-signal-soft text-ink outline outline-1 -outline-offset-1 outline-signal" : "text-ink-2"
-                    } ${v === null ? "italic text-faint" : ""}`}
+                    } ${v === null ? "text-faint italic" : ""}`}
                   >
-                    {changed && <span aria-hidden className="mr-1 text-signal">•</span>}
+                    {changed && (
+                      <span aria-hidden className="mr-1 text-signal">
+                        •
+                      </span>
+                    )}
                     {v === null ? "empty" : show(v)}
                     {changed && <span className="sr-only"> (changed, was {show(p.before[i][j])})</span>}
                   </td>
@@ -95,15 +99,28 @@ export function DegradationLab() {
 
   if (!ds) {
     return (
-      <EmptyState title="Choose a dataset first" action={<Link href="/data" className={buttonVariants({ variant: "outline" })}>Go to datasets</Link>}>
+      <EmptyState
+        title="Choose a dataset first"
+        action={
+          <Link href="/data" className={buttonVariants({ variant: "outline" })}>
+            Go to datasets
+          </Link>
+        }
+      >
         The lab damages a copy of the training data of the dataset you pick.
       </EmptyState>
     )
   }
 
-  const current: ScenarioIn = { missing: missing / 100, noise: noise / 100, mechanism: missing ? mechanism : "MCAR", imputer: knn ? "knn" : "median" }
+  const current: ScenarioIn = {
+    missing: missing / 100,
+    noise: noise / 100,
+    mechanism: missing ? mechanism : "MCAR",
+    imputer: knn ? "knn" : "median",
+  }
   const canAdd = (missing > 0 || noise > 0) && !draft.scenarios.some((s) => same(s, current)) && draft.scenarios.length < 8
-  const add = (s: ScenarioIn) => setDraft((d) => ({ scenarios: d.scenarios.some((x) => same(x, s)) ? d.scenarios : [...d.scenarios, s].slice(0, 8) }))
+  const add = (s: ScenarioIn) =>
+    setDraft((d) => ({ scenarios: d.scenarios.some((x) => same(x, s)) ? d.scenarios : [...d.scenarios, s].slice(0, 8) }))
 
   return (
     <div className="flex flex-col gap-10">
@@ -117,7 +134,14 @@ export function DegradationLab() {
               <span id="miss-l">Missing values</span>
               <span className="font-mono">{missing}%</span>
             </div>
-            <Slider aria-labelledby="miss-l" value={[missing]} onValueChange={(v) => setMissing(Number(Array.isArray(v) ? v[0] : v))} min={0} max={50} step={5} />
+            <Slider
+              aria-labelledby="miss-l"
+              value={[missing]}
+              onValueChange={(v) => setMissing(Number(Array.isArray(v) ? v[0] : v))}
+              min={0}
+              max={50}
+              step={5}
+            />
             <p className="text-xs text-faint">Share of training cells removed, then filled in again by the imputer.</p>
           </div>
           <div className="flex flex-col gap-3">
@@ -125,19 +149,32 @@ export function DegradationLab() {
               <span id="noise-l">Noise</span>
               <span className="font-mono">{noise}% of SD</span>
             </div>
-            <Slider aria-labelledby="noise-l" value={[noise]} onValueChange={(v) => setNoise(Number(Array.isArray(v) ? v[0] : v))} min={0} max={50} step={5} />
+            <Slider
+              aria-labelledby="noise-l"
+              value={[noise]}
+              onValueChange={(v) => setNoise(Number(Array.isArray(v) ? v[0] : v))}
+              min={0}
+              max={50}
+              step={5}
+            />
             <p className="text-xs text-faint">Gaussian noise on numeric columns only; categories and 0/1 columns are left alone.</p>
           </div>
           <div className="flex flex-col gap-2">
-            <span id="mech-l" className="text-sm text-ink">How values go missing</span>
+            <span id="mech-l" className="text-sm text-ink">
+              How values go missing
+            </span>
             <ToggleGroup
               aria-labelledby="mech-l"
               value={[mechanism]}
               onValueChange={(v: string[]) => v.length && setMechanism(v[0] as "MCAR" | "MAR")}
               className="w-fit rounded-[var(--radius-control)] border border-rule p-0.5"
             >
-              <ToggleGroupItem value="MCAR" className="h-8 px-3 text-sm">At random (MCAR)</ToggleGroupItem>
-              <ToggleGroupItem value="MAR" className="h-8 px-3 text-sm">Depends on a feature (MAR)</ToggleGroupItem>
+              <ToggleGroupItem value="MCAR" className="h-8 px-3 text-sm">
+                At random (MCAR)
+              </ToggleGroupItem>
+              <ToggleGroupItem value="MAR" className="h-8 px-3 text-sm">
+                Depends on a feature (MAR)
+              </ToggleGroupItem>
             </ToggleGroup>
           </div>
           <label className="flex items-center justify-between gap-4 text-sm text-ink">
@@ -163,7 +200,9 @@ export function DegradationLab() {
             </label>
           </div>
           {q.isPending && <Skeleton className="h-96 w-full rounded-[var(--radius-panel)]" />}
-          {q.isError && <ErrorState title="The preview could not be built">{q.error instanceof ApiError ? q.error.message : "Try again."}</ErrorState>}
+          {q.isError && (
+            <ErrorState title="The preview could not be built">{q.error instanceof ApiError ? q.error.message : "Try again."}</ErrorState>
+          )}
           {q.data && <PreviewTable p={q.data} showBefore={showBefore} />}
           <p className="text-xs text-faint">Only the training split is damaged. The test set used to score the models stays clean.</p>
         </div>

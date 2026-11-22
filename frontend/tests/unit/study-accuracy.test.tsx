@@ -11,7 +11,11 @@ import { describe, expect, it, vi } from "vitest"
 import OverviewPage from "@/app/page"
 import { findings, fmt, summary } from "@/lib/study"
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/", useRouter: () => ({ replace: vi.fn() }), useSearchParams: () => new URLSearchParams() }))
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/",
+  useRouter: () => ({ replace: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}))
 
 const engine = (p: string): unknown => JSON.parse(readFileSync(join(__dirname, "..", "..", "..", "study", "results", p), "utf8"))
 

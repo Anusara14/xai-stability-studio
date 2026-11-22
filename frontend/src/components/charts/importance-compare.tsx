@@ -23,7 +23,10 @@ export function ImportanceCompare({ features, baseline, degraded, degradedLabel,
           <span aria-hidden className="h-3 w-5 rounded-[2px] bg-signal" /> Clean baseline
         </span>
         <span className="flex items-center gap-2">
-          <span aria-hidden className="h-3 w-5 rounded-[2px] border border-ink-2 bg-[repeating-linear-gradient(45deg,var(--color-ink-2)_0_2px,transparent_2px_5px)]" />
+          <span
+            aria-hidden
+            className="h-3 w-5 rounded-[2px] border border-ink-2 bg-[repeating-linear-gradient(45deg,var(--color-ink-2)_0_2px,transparent_2px_5px)]"
+          />
           {degradedLabel}
         </span>
       </div>
@@ -54,10 +57,10 @@ export function ImportanceCompare({ features, baseline, degraded, degradedLabel,
                     />
                   </div>
                 </td>
-                <td className="w-[6.5rem] py-2 pl-3 text-right font-mono text-xs text-ink tnum">
+                <td className="tnum w-[6.5rem] py-2 pl-3 text-right font-mono text-xs text-ink">
                   {(o.b * 100).toFixed(1)}%, #{rankB.get(o.f)}
                 </td>
-                <td className={`w-[6.5rem] py-2 pl-2 text-right font-mono text-xs tnum ${moved ? "font-medium text-ink" : "text-faint"}`}>
+                <td className={`tnum w-[6.5rem] py-2 pl-2 text-right font-mono text-xs ${moved ? "font-medium text-ink" : "text-faint"}`}>
                   {(o.d * 100).toFixed(1)}%, #{rankD.get(o.f)}
                 </td>
               </tr>

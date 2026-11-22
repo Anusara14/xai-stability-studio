@@ -256,10 +256,13 @@ def rq2(S: pd.DataFrame, T1: pd.DataFrame, W: pd.DataFrame) -> dict[str, Any]:
     fam = T1.groupby("family").spearman.mean()
     text = (
         f"Mean global stability (Spearman ρ vs clean baseline) was highest for {best.cfg} "
-        f"({best.spearman:.3f}) and lowest for {worst.cfg} ({worst.spearman:.3f}). "
-        f"Built-in configurations averaged {fam.get('Built-in', float('nan')):.3f}; post-hoc averaged "
-        f"{fam.get('Post-hoc', float('nan')):.3f}."
+        f"({best.spearman:.3f}) and lowest for {worst.cfg} ({worst.spearman:.3f})."
     )
+    # a custom run may hold only one family: name only the averages that exist
+    if "Built-in" in fam and "Post-hoc" in fam:
+        text += f" Built-in configurations averaged {fam['Built-in']:.3f}; post-hoc averaged {fam['Post-hoc']:.3f}."
+    elif len(fam):
+        text += f" {fam.index[0]} configurations averaged {fam.iloc[0]:.3f}."
     if fr:
         text += f" {_differ('Configurations', 'stability', fr)}"
     return {
@@ -280,9 +283,10 @@ def rq3(h3: dict[str, Any], T9: pd.DataFrame) -> dict[str, Any]:
     faster = int(t.passes.sum()) if not t.empty else 0
     ratio = (t.mean_stability_loss / t.mean_f1_loss.where(t.mean_f1_loss > 0)).median() if not t.empty else float("nan")
     text = (
-        f"Explanation stability fell faster than F1 for {faster} of {len(t)} configurations "
-        f"(one-sided Wilcoxon, Holm). Median ratio of stability loss to F1 loss: {ratio:.1f}×."
+        f"Explanation stability fell faster than F1 for {faster} of {len(t)} configurations (one-sided Wilcoxon, Holm)."
     )
+    if np.isfinite(ratio):  # undefined when F1 never fell (e.g. a tiny custom run)
+        text += f" Median ratio of stability loss to F1 loss: {ratio:.1f}×."
     if not T9.empty:  # only configurations with local explanations have a decoupling rate
         text += (
             f" Mean decoupling (same prediction, changed explanation) ranged from "

@@ -37,7 +37,16 @@ export function SeriesLegend({ ids, hidden, onToggle }: SeriesLegendProps) {
               ].join(" ")}
             >
               <svg aria-hidden width="22" height="8" viewBox="0 0 22 8">
-                <line x1="1" y1="4" x2="21" y2="4" style={{ stroke: seriesVar(id) }} strokeWidth="2.5" strokeDasharray={DASH[id]} strokeLinecap="round" />
+                <line
+                  x1="1"
+                  y1="4"
+                  x2="21"
+                  y2="4"
+                  style={{ stroke: seriesVar(id) }}
+                  strokeWidth="2.5"
+                  strokeDasharray={DASH[id]}
+                  strokeLinecap="round"
+                />
               </svg>
               {id}
             </button>

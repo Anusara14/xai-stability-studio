@@ -42,14 +42,18 @@ export function AppShell({ children }: AppShellProps) {
       </aside>
 
       <div className="flex min-w-0 flex-col">
-        <main id="main" tabIndex={-1} className="mx-auto w-full max-w-[var(--content-max)] flex-1 px-4 py-8 outline-none sm:px-8 lg:px-12 lg:py-12">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="mx-auto w-full max-w-[var(--content-max)] flex-1 px-4 py-8 outline-none sm:px-8 lg:px-12 lg:py-12"
+        >
           {children}
         </main>
         <footer className="mx-auto w-full max-w-[var(--content-max)] px-4 pb-8 sm:px-8 lg:px-12">
           <p className="max-w-[75ch] border-t border-rule pt-4 text-xs leading-relaxed text-faint">
-            Built for the AID0404 capstone at Distance Learning Centre, Colombo, 2026. Data from the UCI Machine Learning
-            Repository under CC BY 4.0. A research prototype, not for clinical decisions. Code under the MIT licence,
-            written with AI assistance and checked by the team.
+            Built for the AID0404 capstone at Distance Learning Centre, Colombo, 2026. Data from the UCI Machine Learning Repository under
+            CC BY 4.0. A research prototype, not for clinical decisions. Code under the MIT licence, written with AI assistance and checked
+            by the team.
           </p>
         </footer>
       </div>

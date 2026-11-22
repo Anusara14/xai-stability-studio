@@ -9,7 +9,7 @@ export function Readout({ label, value, hint }: ReadoutProps) {
   return (
     <div className="flex min-w-0 flex-col gap-0.5">
       <dt className="text-xs text-faint">{label}</dt>
-      <dd className="font-mono text-sm text-ink tnum" title={hint}>
+      <dd className="tnum font-mono text-sm text-ink" title={hint}>
         {value}
       </dd>
     </div>

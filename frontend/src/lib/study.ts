@@ -81,7 +81,15 @@ export const FindingsSchema = z.object({
   frontier: z.array(z.object({ scenario: z.string(), cfg: z.string(), f1: z.number(), spearman: z.number(), pareto: z.boolean() })),
   decoupling: z.array(z.object({ cfg: z.string(), decoupling: z.number(), decoupling_any: z.number(), decoupling_top1: z.number() })),
   overall: z.array(
-    z.object({ cfg: z.string(), family: z.string(), spearman: z.number(), spearman_ci_lo: num, spearman_ci_hi: num, jaccard5: z.number(), cosine: z.number() })
+    z.object({
+      cfg: z.string(),
+      family: z.string(),
+      spearman: z.number(),
+      spearman_ci_lo: num,
+      spearman_ci_hi: num,
+      jaccard5: z.number(),
+      cosine: z.number(),
+    }),
   ),
   kendall_w: z.array(Row),
 })

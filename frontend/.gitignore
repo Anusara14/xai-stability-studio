@@ -42,3 +42,9 @@ next-env.d.ts
 
 # generated from ../study/results by scripts/sync-study.mjs
 /src/data/study/
+
+# e2e
+/.next-e2e/
+/test-results/
+/playwright-report/
+/tests/e2e/.data/
