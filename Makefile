@@ -1,5 +1,5 @@
 # Requires uv (https://docs.astral.sh/uv/). Windows: run from Git Bash or WSL.
-.PHONY: install test test-engine test-backend test-frontend e2e lighthouse lint typecheck study tiny analyze api
+.PHONY: install test test-engine test-backend test-frontend e2e lighthouse report lint typecheck study tiny analyze api
 
 install:
 	uv sync
@@ -25,7 +25,7 @@ lighthouse:
 	cd frontend && node scripts/lighthouse.mjs
 
 lint:
-	uv run ruff check engine backend study && uv run ruff format --check engine backend study
+	uv run ruff check engine backend study report && uv run ruff format --check engine backend study report
 	cd frontend && npx eslint && npx prettier --check .
 
 typecheck:
@@ -43,3 +43,10 @@ analyze:
 
 api:
 	uv run uvicorn app.main:app --app-dir backend --reload --port 8000
+
+# Final report: verify references, draw diagrams, build the .docx, then let Word fill the TOC and export a PDF
+report:
+	uv run --group report python report/verify_refs.py
+	uv run --group report python report/diagrams.py
+	uv run --group report python report/build_report.py
+	powershell -ExecutionPolicy Bypass -File report/refresh.ps1

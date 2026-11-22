@@ -4,6 +4,9 @@
  */
 import { z } from "zod"
 
+// No eval-compiled parsers: zod probes `new Function`, which the CSP (rightly) blocks.
+z.config({ jitless: true })
+
 import findingsJson from "@/data/study/findings.json"
 import summaryJson from "@/data/study/summary.json"
 

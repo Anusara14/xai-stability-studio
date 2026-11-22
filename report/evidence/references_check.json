@@ -1,0 +1,286 @@
+[
+ {
+  "key": "alvarez2018",
+  "doi": "10.48550/arXiv.1806.08049",
+  "resolves": true,
+  "registered_title": "On the Robustness of Interpretability Methods",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "breiman2001",
+  "doi": "10.1023/A:1010933404324",
+  "resolves": true,
+  "registered_title": "Random Forests",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "chen2016",
+  "doi": "10.1145/2939672.2939785",
+  "resolves": true,
+  "registered_title": "XGBoost: A Scalable Tree Boosting System",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "chen2023",
+  "doi": "10.1016/j.ejor.2023.06.036",
+  "resolves": true,
+  "registered_title": "Interpretable machine learning for imbalanced credit scoring datasets",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "cortez2009",
+  "doi": "10.1016/j.dss.2009.05.016",
+  "resolves": true,
+  "registered_title": "Modeling wine preferences by data mining from physicochemical properties",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "demsar2006",
+  "url": "https://jmlr.org/papers/v7/demsar06a.html",
+  "status": 200,
+  "ok": true
+ },
+ {
+  "key": "djauhari2026",
+  "doi": "10.21203/rs.3.rs-11158626/v1",
+  "resolves": true,
+  "registered_title": "Perturbation-Specific Reliability of Intrinsic and Post-Hoc Explainable Machine Learning in Volatility Forecasting",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "friedman1937",
+  "doi": "10.1080/01621459.1937.10503522",
+  "resolves": true,
+  "registered_title": "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "holm1979",
+  "url": "https://www.jstor.org/stable/4615733",
+  "status": 200,
+  "ok": true
+ },
+ {
+  "key": "hwang2026",
+  "doi": "10.48550/arXiv.2601.12654",
+  "resolves": true,
+  "registered_title": "Explanation Multiplicity in SHAP: Characterization and Assessment",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "janosi1988",
+  "doi": "10.24432/C52P4X",
+  "resolves": true,
+  "registered_title": "Heart Disease",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "kendall1939",
+  "doi": "10.1214/aoms/1177732186",
+  "resolves": true,
+  "registered_title": "The Problem of $m$ Rankings",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "kerby2014",
+  "doi": "10.2466/11.IT.3.1",
+  "resolves": true,
+  "registered_title": "The Simple Difference Formula: An Approach to Teaching Nonparametric Correlation",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "krishna2022",
+  "doi": "10.48550/arXiv.2202.01602",
+  "resolves": true,
+  "registered_title": "The Disagreement Problem in Explainable Machine Learning: A Practitioner's Perspective",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "lou2013",
+  "doi": "10.1145/2487575.2487579",
+  "resolves": true,
+  "registered_title": "Accurate intelligible models with pairwise interactions",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "lu2024",
+  "doi": "10.1109/TFUZZ.2024.3387429",
+  "resolves": true,
+  "registered_title": "Fuzzy Machine Learning: A Comprehensive Framework and Systematic Review",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "lundberg2017",
+  "doi": "10.48550/arXiv.1705.07874",
+  "resolves": true,
+  "registered_title": "A Unified Approach to Interpreting Model Predictions",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "lundberg2020",
+  "doi": "10.1038/s42256-019-0138-9",
+  "resolves": true,
+  "registered_title": "From local explanations to global understanding with explainable AI for trees",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "nori2019",
+  "doi": "10.48550/arXiv.1909.09223",
+  "resolves": true,
+  "registered_title": "InterpretML: A Unified Framework for Machine Learning Interpretability",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "pickering2025",
+  "doi": "10.1007/s40815-025-02022-z",
+  "resolves": true,
+  "registered_title": "A Narrative Review on the Interpretability of Fuzzy Rule-Based Models from a Modern Interpretable Machine Learning Perspective",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "qureshi2026",
+  "doi": "10.1371/journal.pone.0351473",
+  "resolves": true,
+  "registered_title": "Explainability in action: A metric-driven assessment of local explanations for healthcare tabular models",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "ribeiro2016",
+  "doi": "10.1145/2939672.2939778",
+  "resolves": true,
+  "registered_title": "\"Why Should I Trust You?\": Explaining the Predictions of Any Classifier",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "rubin1976",
+  "doi": "10.1093/biomet/63.3.581",
+  "resolves": true,
+  "registered_title": "Inference and missing data",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "rudin2019",
+  "doi": "10.1038/s42256-019-0048-x",
+  "resolves": true,
+  "registered_title": "Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "salih2024",
+  "doi": "10.1002/aisy.202400304",
+  "resolves": true,
+  "registered_title": "A Perspective on Explainable Artificial Intelligence Methods: SHAP and LIME",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "slack2020",
+  "doi": "10.1145/3375627.3375830",
+  "resolves": true,
+  "registered_title": "Fooling LIME and SHAP: Adversarial Attacks on Post hoc Explanation Methods",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "stow2026",
+  "doi": "10.26483/ijarcs.v17i1.7394",
+  "resolves": true,
+  "registered_title": "ROBUSTNESS ANALYSIS OF EXPLAINABLE ARTIFICIAL INTELLIGENCE METHODS FOR MALARIA PREDICTION UNDER DATA PERTURBATION",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "strobl2007",
+  "doi": "10.1186/1471-2105-8-25",
+  "resolves": true,
+  "registered_title": "Bias in random forest variable importance measures: Illustrations, sources and a solution",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "troyanskaya2001",
+  "doi": "10.1093/bioinformatics/17.6.520",
+  "resolves": true,
+  "registered_title": "Missing value estimation methods for DNA microarrays",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "visani2022",
+  "doi": "10.1080/01605682.2020.1865846",
+  "resolves": true,
+  "registered_title": "Statistical stability indices for LIME: Obtaining reliable explanations for machine learning models",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "wilcoxon1945",
+  "doi": "10.2307/3001968",
+  "resolves": true,
+  "registered_title": "Individual Comparisons by Ranking Methods",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "wolberg1995",
+  "doi": "10.24432/C5DW2B",
+  "resolves": true,
+  "registered_title": "Breast Cancer Wisconsin (Diagnostic)",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "cortez2009data",
+  "doi": "10.24432/C56S3T",
+  "resolves": true,
+  "registered_title": "Wine Quality",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "yadav2026",
+  "doi": "10.1109/ICADCS70036.2026.11583120",
+  "resolves": true,
+  "registered_title": "Interpretability vs Accuracy: Stability Using SHAP Explanations Under Noisy Training Data",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "yeh2019",
+  "doi": "10.48550/arXiv.1901.09392",
+  "resolves": true,
+  "registered_title": "On the (In)fidelity and Sensitivity for Explanations",
+  "similarity": 0.97,
+  "ok": true
+ },
+ {
+  "key": "zafar2021",
+  "doi": "10.3390/make3030027",
+  "resolves": true,
+  "registered_title": "Deterministic Local Interpretable Model-Agnostic Explanations for Stable Explainability",
+  "similarity": 1.0,
+  "ok": true
+ }
+]

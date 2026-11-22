@@ -4,6 +4,9 @@
  */
 import { z } from "zod"
 
+// No eval-compiled parsers: zod probes `new Function`, which the CSP (rightly) blocks.
+z.config({ jitless: true })
+
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "")
 
 export class ApiError extends Error {

@@ -53,6 +53,7 @@ test("upload → configure → run a tiny job → dashboard → PDF", async ({ p
 
   await expect(page.getByRole("table")).toBeVisible()
   await axe(page)
+  await shot(page, "lab-preview")
   await page.getByRole("button", { name: "20% missing" }).click()
   await page.getByRole("link", { name: "Next: choose models" }).click()
 

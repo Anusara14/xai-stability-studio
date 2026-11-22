@@ -1,0 +1,123 @@
+{
+ "lighthouse": "13.6.0",
+ "formFactor": "mobile",
+ "results": [
+  {
+   "page": "/",
+   "scores": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 912.0579,
+   "tbt_ms": 233.97105000000045,
+   "cls": 0
+  },
+  {
+   "page": "/findings",
+   "scores": {
+    "performance": 96,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 911.1379999999999,
+   "tbt_ms": 219.99999999999955,
+   "cls": 0
+  },
+  {
+   "page": "/data",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 909.4626000000001,
+   "tbt_ms": 76.00000000000023,
+   "cls": 0
+  },
+  {
+   "page": "/lab",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 910.2316000000001,
+   "tbt_ms": 72.5,
+   "cls": 0
+  },
+  {
+   "page": "/models",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 909.0731000000001,
+   "tbt_ms": 71,
+   "cls": 0
+  },
+  {
+   "page": "/run",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 911.4611,
+   "tbt_ms": 73,
+   "cls": 0
+  },
+  {
+   "page": "/runs",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 910.0235,
+   "tbt_ms": 60.99999999999977,
+   "cls": 0
+  },
+  {
+   "page": "/export",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 911.5865000000001,
+   "tbt_ms": 65,
+   "cls": 0.02294306016721564
+  },
+  {
+   "page": "/methods",
+   "scores": {
+    "performance": 100,
+    "accessibility": 100,
+    "best-practices": 100,
+    "seo": 100,
+    "agentic-browsing": 100
+   },
+   "lcp_ms": 909.8671999999999,
+   "tbt_ms": 75,
+   "cls": 0
+  }
+ ]
+}

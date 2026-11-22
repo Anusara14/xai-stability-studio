@@ -37,3 +37,6 @@ backend/data/
 Thumbs.db
 .claude/settings.local.json
 study/run.log
+
+# report: logs from evidence runs
+report/evidence/*.log

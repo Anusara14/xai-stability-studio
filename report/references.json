@@ -1,0 +1,254 @@
+[
+ {
+  "key": "alvarez2018",
+  "cite": "Alvarez-Melis & Jaakkola, 2018",
+  "title": "On the robustness of interpretability methods",
+  "apa": "Alvarez-Melis, D., & Jaakkola, T. S. (2018). On the robustness of interpretability methods [Preprint]. arXiv.",
+  "doi": "10.48550/arXiv.1806.08049"
+ },
+ {
+  "key": "breiman2001",
+  "cite": "Breiman, 2001",
+  "title": "Random forests",
+  "apa": "Breiman, L. (2001). Random forests. Machine Learning, 45(1), 5–32.",
+  "doi": "10.1023/A:1010933404324"
+ },
+ {
+  "key": "chen2016",
+  "cite": "Chen & Guestrin, 2016",
+  "title": "XGBoost: A scalable tree boosting system",
+  "apa": "Chen, T., & Guestrin, C. (2016). XGBoost: A scalable tree boosting system. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 785–794).",
+  "doi": "10.1145/2939672.2939785"
+ },
+ {
+  "key": "chen2023",
+  "cite": "Chen et al., 2023",
+  "title": "Interpretable machine learning for imbalanced credit scoring datasets",
+  "apa": "Chen, Y., Calabrese, R., & Martin-Barragan, B. (2023). Interpretable machine learning for imbalanced credit scoring datasets. European Journal of Operational Research.",
+  "doi": "10.1016/j.ejor.2023.06.036"
+ },
+ {
+  "key": "cortez2009",
+  "cite": "Cortez et al., 2009a",
+  "title": "Modeling wine preferences by data mining from physicochemical properties",
+  "apa": "Cortez, P., Cerdeira, A., Almeida, F., Matos, T., & Reis, J. (2009a). Modeling wine preferences by data mining from physicochemical properties. Decision Support Systems, 47(4), 547–553.",
+  "doi": "10.1016/j.dss.2009.05.016"
+ },
+ {
+  "key": "demsar2006",
+  "cite": "Demšar, 2006",
+  "title": "Statistical comparisons of classifiers over multiple data sets",
+  "apa": "Demšar, J. (2006). Statistical comparisons of classifiers over multiple data sets. Journal of Machine Learning Research, 7, 1–30.",
+  "url": "https://jmlr.org/papers/v7/demsar06a.html"
+ },
+ {
+  "key": "djauhari2026",
+  "cite": "Djauhari et al., 2026",
+  "title": "Perturbation-specific reliability of intrinsic and post-hoc explainable machine learning in volatility forecasting",
+  "apa": "Djauhari, H., Yudhana, A., & Sunardi. (2026). Perturbation-specific reliability of intrinsic and post-hoc explainable machine learning in volatility forecasting [Preprint]. Research Square.",
+  "doi": "10.21203/rs.3.rs-11158626/v1"
+ },
+ {
+  "key": "friedman1937",
+  "cite": "Friedman, 1937",
+  "title": "The use of ranks to avoid the assumption of normality implicit in the analysis of variance",
+  "apa": "Friedman, M. (1937). The use of ranks to avoid the assumption of normality implicit in the analysis of variance. Journal of the American Statistical Association, 32(200), 675–701.",
+  "doi": "10.1080/01621459.1937.10503522"
+ },
+ {
+  "key": "holm1979",
+  "cite": "Holm, 1979",
+  "title": "A simple sequentially rejective multiple test procedure",
+  "apa": "Holm, S. (1979). A simple sequentially rejective multiple test procedure. Scandinavian Journal of Statistics, 6(2), 65–70.",
+  "url": "https://www.jstor.org/stable/4615733"
+ },
+ {
+  "key": "hwang2026",
+  "cite": "Hwang et al., 2026",
+  "title": "Explanation multiplicity in SHAP: Characterization and assessment",
+  "apa": "Hwang, H., Lee, S., Rosenblatt, L., Whang, S. E., & Stoyanovich, J. (2026). Explanation multiplicity in SHAP: Characterization and assessment [Preprint]. arXiv.",
+  "doi": "10.48550/arXiv.2601.12654"
+ },
+ {
+  "key": "janosi1988",
+  "cite": "Janosi et al., 1988",
+  "title": "Heart Disease",
+  "apa": "Janosi, A., Steinbrunn, W., Pfisterer, M., & Detrano, R. (1988). Heart Disease [Dataset]. UCI Machine Learning Repository.",
+  "doi": "10.24432/C52P4X"
+ },
+ {
+  "key": "kendall1939",
+  "cite": "Kendall & Babington Smith, 1939",
+  "title": "The problem of m rankings",
+  "apa": "Kendall, M. G., & Babington Smith, B. (1939). The problem of m rankings. The Annals of Mathematical Statistics, 10(3), 275–287.",
+  "doi": "10.1214/aoms/1177732186"
+ },
+ {
+  "key": "kerby2014",
+  "cite": "Kerby, 2014",
+  "title": "The simple difference formula: An approach to teaching nonparametric correlation",
+  "apa": "Kerby, D. S. (2014). The simple difference formula: An approach to teaching nonparametric correlation. Comprehensive Psychology, 3.",
+  "doi": "10.2466/11.IT.3.1"
+ },
+ {
+  "key": "krishna2022",
+  "cite": "Krishna et al., 2022",
+  "title": "The disagreement problem in explainable machine learning: A practitioner's perspective",
+  "apa": "Krishna, S., Han, T., Gu, A., Wu, S., Jabbari, S., & Lakkaraju, H. (2022). The disagreement problem in explainable machine learning: A practitioner's perspective [Preprint]. arXiv.",
+  "doi": "10.48550/arXiv.2202.01602"
+ },
+ {
+  "key": "lou2013",
+  "cite": "Lou et al., 2013",
+  "title": "Accurate intelligible models with pairwise interactions",
+  "apa": "Lou, Y., Caruana, R., Gehrke, J., & Hooker, G. (2013). Accurate intelligible models with pairwise interactions. In Proceedings of the 19th ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 623–631).",
+  "doi": "10.1145/2487575.2487579"
+ },
+ {
+  "key": "lu2024",
+  "cite": "Lu et al., 2024",
+  "title": "Fuzzy machine learning: A comprehensive framework and systematic review",
+  "apa": "Lu, J., Ma, G., & Zhang, G. (2024). Fuzzy machine learning: A comprehensive framework and systematic review. IEEE Transactions on Fuzzy Systems, 32(7), 3861–3878.",
+  "doi": "10.1109/TFUZZ.2024.3387429"
+ },
+ {
+  "key": "lundberg2017",
+  "cite": "Lundberg & Lee, 2017",
+  "title": "A unified approach to interpreting model predictions",
+  "apa": "Lundberg, S. M., & Lee, S.-I. (2017). A unified approach to interpreting model predictions. In Advances in Neural Information Processing Systems 30 (pp. 4765–4774).",
+  "doi": "10.48550/arXiv.1705.07874"
+ },
+ {
+  "key": "lundberg2020",
+  "cite": "Lundberg et al., 2020",
+  "title": "From local explanations to global understanding with explainable AI for trees",
+  "apa": "Lundberg, S. M., Erion, G., Chen, H., DeGrave, A., Prutkin, J. M., Nair, B., Katz, R., Himmelfarb, J., Bansal, N., & Lee, S.-I. (2020). From local explanations to global understanding with explainable AI for trees. Nature Machine Intelligence, 2(1), 56–67.",
+  "doi": "10.1038/s42256-019-0138-9"
+ },
+ {
+  "key": "nori2019",
+  "cite": "Nori et al., 2019",
+  "title": "InterpretML: A unified framework for machine learning interpretability",
+  "apa": "Nori, H., Jenkins, S., Koch, P., & Caruana, R. (2019). InterpretML: A unified framework for machine learning interpretability [Preprint]. arXiv.",
+  "doi": "10.48550/arXiv.1909.09223"
+ },
+ {
+  "key": "pickering2025",
+  "cite": "Pickering et al., 2025",
+  "title": "A narrative review on the interpretability of fuzzy rule-based models from a modern interpretable machine learning perspective",
+  "apa": "Pickering, L., Cohen, K., & De Baets, B. (2025). A narrative review on the interpretability of fuzzy rule-based models from a modern interpretable machine learning perspective. International Journal of Fuzzy Systems.",
+  "doi": "10.1007/s40815-025-02022-z"
+ },
+ {
+  "key": "qureshi2026",
+  "cite": "Qureshi et al., 2026",
+  "title": "Explainability in action: A metric-driven assessment of local explanations for healthcare tabular models",
+  "apa": "Qureshi, M. A., Noor, A. A., Manzoor, A., Qureshi, M. D. M., Younus, A., & Rashwan, W. (2026). Explainability in action: A metric-driven assessment of local explanations for healthcare tabular models. PLOS ONE.",
+  "doi": "10.1371/journal.pone.0351473"
+ },
+ {
+  "key": "ribeiro2016",
+  "cite": "Ribeiro et al., 2016",
+  "title": "\"Why should I trust you?\": Explaining the predictions of any classifier",
+  "apa": "Ribeiro, M. T., Singh, S., & Guestrin, C. (2016). \"Why should I trust you?\": Explaining the predictions of any classifier. In Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (pp. 1135–1144).",
+  "doi": "10.1145/2939672.2939778"
+ },
+ {
+  "key": "rubin1976",
+  "cite": "Rubin, 1976",
+  "title": "Inference and missing data",
+  "apa": "Rubin, D. B. (1976). Inference and missing data. Biometrika, 63(3), 581–592.",
+  "doi": "10.1093/biomet/63.3.581"
+ },
+ {
+  "key": "rudin2019",
+  "cite": "Rudin, 2019",
+  "title": "Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead",
+  "apa": "Rudin, C. (2019). Stop explaining black box machine learning models for high stakes decisions and use interpretable models instead. Nature Machine Intelligence, 1(5), 206–215.",
+  "doi": "10.1038/s42256-019-0048-x"
+ },
+ {
+  "key": "salih2024",
+  "cite": "Salih et al., 2024",
+  "title": "A perspective on explainable artificial intelligence methods: SHAP and LIME",
+  "apa": "Salih, A. M., Raisi-Estabragh, Z., Galazzo, I. B., Radeva, P., Petersen, S. E., Lekadir, K., & Menegaz, G. (2024). A perspective on explainable artificial intelligence methods: SHAP and LIME. Advanced Intelligent Systems.",
+  "doi": "10.1002/aisy.202400304"
+ },
+ {
+  "key": "slack2020",
+  "cite": "Slack et al., 2020",
+  "title": "Fooling LIME and SHAP: Adversarial attacks on post hoc explanation methods",
+  "apa": "Slack, D., Hilgard, S., Jia, E., Singh, S., & Lakkaraju, H. (2020). Fooling LIME and SHAP: Adversarial attacks on post hoc explanation methods. In Proceedings of the AAAI/ACM Conference on AI, Ethics, and Society (pp. 180–186).",
+  "doi": "10.1145/3375627.3375830"
+ },
+ {
+  "key": "stow2026",
+  "cite": "Stow, 2026",
+  "title": "Robustness analysis of explainable artificial intelligence methods for malaria prediction under data perturbation",
+  "apa": "Stow, M. (2026). Robustness analysis of explainable artificial intelligence methods for malaria prediction under data perturbation. International Journal of Advanced Research in Computer Science, 17(1).",
+  "doi": "10.26483/ijarcs.v17i1.7394"
+ },
+ {
+  "key": "strobl2007",
+  "cite": "Strobl et al., 2007",
+  "title": "Bias in random forest variable importance measures: Illustrations, sources and a solution",
+  "apa": "Strobl, C., Boulesteix, A.-L., Zeileis, A., & Hothorn, T. (2007). Bias in random forest variable importance measures: Illustrations, sources and a solution. BMC Bioinformatics, 8, 25.",
+  "doi": "10.1186/1471-2105-8-25"
+ },
+ {
+  "key": "troyanskaya2001",
+  "cite": "Troyanskaya et al., 2001",
+  "title": "Missing value estimation methods for DNA microarrays",
+  "apa": "Troyanskaya, O., Cantor, M., Sherlock, G., Brown, P., Hastie, T., Tibshirani, R., Botstein, D., & Altman, R. B. (2001). Missing value estimation methods for DNA microarrays. Bioinformatics, 17(6), 520–525.",
+  "doi": "10.1093/bioinformatics/17.6.520"
+ },
+ {
+  "key": "visani2022",
+  "cite": "Visani et al., 2022",
+  "title": "Statistical stability indices for LIME: Obtaining reliable explanations for machine learning models",
+  "apa": "Visani, G., Bagli, E., Chesani, F., Poluzzi, A., & Capuzzo, D. (2022). Statistical stability indices for LIME: Obtaining reliable explanations for machine learning models. Journal of the Operational Research Society, 73(1), 91–101.",
+  "doi": "10.1080/01605682.2020.1865846"
+ },
+ {
+  "key": "wilcoxon1945",
+  "cite": "Wilcoxon, 1945",
+  "title": "Individual comparisons by ranking methods",
+  "apa": "Wilcoxon, F. (1945). Individual comparisons by ranking methods. Biometrics Bulletin, 1(6), 80–83.",
+  "doi": "10.2307/3001968"
+ },
+ {
+  "key": "wolberg1995",
+  "cite": "Wolberg et al., 1995",
+  "title": "Breast Cancer Wisconsin (Diagnostic)",
+  "apa": "Wolberg, W., Mangasarian, O., Street, N., & Street, W. (1995). Breast Cancer Wisconsin (Diagnostic) [Dataset]. UCI Machine Learning Repository.",
+  "doi": "10.24432/C5DW2B"
+ },
+ {
+  "key": "cortez2009data",
+  "cite": "Cortez et al., 2009b",
+  "title": "Wine Quality",
+  "apa": "Cortez, P., Cerdeira, A., Almeida, F., Matos, T., & Reis, J. (2009b). Wine Quality [Dataset]. UCI Machine Learning Repository.",
+  "doi": "10.24432/C56S3T"
+ },
+ {
+  "key": "yadav2026",
+  "cite": "Yadav et al., 2026",
+  "title": "Interpretability vs accuracy: Stability using SHAP explanations under noisy training data",
+  "apa": "Yadav, A., Bathla, G., & Wasoon, V. (2026). Interpretability vs accuracy: Stability using SHAP explanations under noisy training data. In 2026 1st International Conference on AI, Data Science, Cyber Security and Smart Manufacturing for Sustainable Development (ICADCS). IEEE.",
+  "doi": "10.1109/ICADCS70036.2026.11583120"
+ },
+ {
+  "key": "yeh2019",
+  "cite": "Yeh et al., 2019",
+  "title": "On the (in)fidelity and sensitivity of explanations",
+  "apa": "Yeh, C.-K., Hsieh, C.-Y., Suggala, A. S., Inouye, D. I., & Ravikumar, P. (2019). On the (in)fidelity and sensitivity of explanations. In Advances in Neural Information Processing Systems 32.",
+  "doi": "10.48550/arXiv.1901.09392"
+ },
+ {
+  "key": "zafar2021",
+  "cite": "Zafar & Khan, 2021",
+  "title": "Deterministic local interpretable model-agnostic explanations for stable explainability",
+  "apa": "Zafar, M. R., & Khan, N. (2021). Deterministic local interpretable model-agnostic explanations for stable explainability. Machine Learning and Knowledge Extraction, 3(3), 525–541.",
+  "doi": "10.3390/make3030027"
+ }
+]

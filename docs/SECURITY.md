@@ -7,7 +7,7 @@ limit abuse and protect the machine it runs on rather than separating users.
 
 | Tool | Scope | Result |
 | --- | --- | --- |
-| `pip-audit` | all 93 locked Python packages (`uv export`) | No known vulnerabilities |
+| `pip-audit` | all 78 locked Python packages (`uv export`) | No known vulnerabilities |
 | `npm audit --omit=dev` | frontend runtime dependencies | 0 vulnerabilities |
 | `npm audit` | including dev tooling | 4 moderate, all `minimatch` (ReDoS via glob patterns) under the `shadcn` CLI |
 
