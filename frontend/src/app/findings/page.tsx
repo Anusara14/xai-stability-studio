@@ -46,7 +46,12 @@ function Methods() {
   )
 }
 
-export default function FindingsPage() {
+async function Tabs({ searchParams }: { searchParams: Promise<{ tab?: string | string[] }> }) {
+  const { tab } = await searchParams
+  return <FindingsTabs initial={typeof tab === "string" ? tab : undefined} />
+}
+
+export default function FindingsPage({ searchParams }: PageProps<"/findings">) {
   return (
     <>
       <PageHeader
@@ -55,7 +60,7 @@ export default function FindingsPage() {
         actions={<Methods />}
       />
       <Suspense fallback={<ChartSkeleton height={480} label="Loading findings" />}>
-        <FindingsTabs />
+        <Tabs searchParams={searchParams} />
       </Suspense>
     </>
   )

@@ -1,6 +1,5 @@
 "use client"
 
-import { useRouter, useSearchParams } from "next/navigation"
 import { useMemo, useState } from "react"
 
 import { BarList } from "@/components/charts/bar-list"
@@ -377,13 +376,19 @@ function Hypotheses() {
   )
 }
 
-export function FindingsTabs() {
-  const params = useSearchParams()
-  const router = useRouter()
-  const raw = params.get("tab")
-  const tab: TabId = TABS.some((t) => t.id === raw) ? (raw as TabId) : "stability"
+const isTab = (v: unknown): v is TabId => TABS.some((t) => t.id === v)
+
+/** The tab comes from the server (so the first paint already has content) and is then kept
+ * client-side; the URL is updated without a navigation so tabs stay shareable. */
+export function FindingsTabs({ initial }: { initial?: string }) {
+  const [tab, setTab] = useState<TabId>(isTab(initial) ? initial : "stability")
+  const select = (v: unknown) => {
+    if (!isTab(v)) return
+    setTab(v)
+    window.history.replaceState(null, "", `/findings?tab=${v}`)
+  }
   return (
-    <Tabs value={tab} onValueChange={(v) => router.replace(`/findings?tab=${String(v)}`, { scroll: false })} className="gap-10">
+    <Tabs value={tab} onValueChange={select} className="gap-10">
       <TabsList variant="line" className="h-auto w-full flex-wrap justify-start gap-x-1 border-b border-rule pb-0">
         {TABS.map((t) => (
           <TabsTrigger
@@ -396,18 +401,23 @@ export function FindingsTabs() {
         ))}
       </TabsList>
       <TabsContent value="performance">
+        <h2 className="sr-only">{TABS.find((x) => x.id === "performance")!.label}</h2>
         <Performance />
       </TabsContent>
       <TabsContent value="stability">
+        <h2 className="sr-only">{TABS.find((x) => x.id === "stability")!.label}</h2>
         <Stability />
       </TabsContent>
       <TabsContent value="decoupling">
+        <h2 className="sr-only">{TABS.find((x) => x.id === "decoupling")!.label}</h2>
         <Decoupling />
       </TabsContent>
       <TabsContent value="trade-off">
+        <h2 className="sr-only">{TABS.find((x) => x.id === "trade-off")!.label}</h2>
         <TradeOff />
       </TabsContent>
       <TabsContent value="hypotheses">
+        <h2 className="sr-only">{TABS.find((x) => x.id === "hypotheses")!.label}</h2>
         <Hypotheses />
       </TabsContent>
     </Tabs>

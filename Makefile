@@ -1,5 +1,5 @@
 # Requires uv (https://docs.astral.sh/uv/). Windows: run from Git Bash or WSL.
-.PHONY: install test test-engine test-backend test-frontend e2e lint typecheck study tiny analyze api
+.PHONY: install test test-engine test-backend test-frontend e2e lighthouse lint typecheck study tiny analyze api
 
 install:
 	uv sync
@@ -19,6 +19,10 @@ test-frontend:
 # builds the frontend and starts both servers itself (ports 3100/8100, throwaway data folder)
 e2e:
 	cd frontend && npx playwright test
+
+# needs `make api` and `cd frontend && npm run build && npm start` running; fails under 90
+lighthouse:
+	cd frontend && node scripts/lighthouse.mjs
 
 lint:
 	uv run ruff check engine backend study && uv run ruff format --check engine backend study
