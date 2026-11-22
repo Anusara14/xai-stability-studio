@@ -322,5 +322,13 @@
   "registered_title": "The System Usability Scale: Past, Present, and Future",
   "similarity": 1.0,
   "ok": true
+ },
+ {
+  "key": "hopkins1999",
+  "doi": "10.24432/C53G6X",
+  "resolves": true,
+  "registered_title": "Spambase",
+  "similarity": 1.0,
+  "ok": true
  }
 ]

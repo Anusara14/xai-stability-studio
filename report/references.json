@@ -285,5 +285,12 @@
   "title": "The System Usability Scale: Past, Present, and Future",
   "apa": "Lewis, J. R. (2018). The System Usability Scale: Past, present, and future. International Journal of Human–Computer Interaction, 34(7), 577–590.",
   "doi": "10.1080/10447318.2018.1455307"
+ },
+ {
+  "key": "hopkins1999",
+  "cite": "Hopkins & Reeber, 1999",
+  "title": "Spambase",
+  "apa": "Hopkins, M., & Reeber, E. (1999). Spambase [Dataset]. UCI Machine Learning Repository.",
+  "doi": "10.24432/C53G6X"
  }
 ]

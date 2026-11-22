@@ -55,6 +55,8 @@ def chapter5(r: Report, D: Data) -> None:
     rq4(r, D)
     sensitivity(r, D)
     hypotheses(r, D)
+    if D.ext:
+        extension(r, D)
 
 
 def rq1(r: Report, D: Data) -> None:
@@ -565,6 +567,96 @@ def hypotheses(r: Report, D: Data) -> None:
     )
 
 
+def extension(r: Report, D: Data) -> None:
+    """5.7: heavier damage and a larger dataset, run after the main study and kept apart from its tests."""
+    from scipy.stats import kendalltau  # noqa: PLC0415
+
+    X, cfg = D.ext["S"], D.ext["cfg"]
+    T = D.ext["T"]
+    scen = {s["name"]: s for s in cfg["scenarios"]}
+    label = {
+        n: " and ".join(
+            p
+            for p in (
+                f"{round(s.get('missing', 0) * 100)}% missing" if s.get("missing") else "",
+                f"{round(s.get('noise', 0) * 100)}% noise" if s.get("noise") else "",
+            )
+            if p
+        )
+        or "clean baseline"
+        for n, s in scen.items()
+    }
+    heavy = [
+        n
+        for n, s in scen.items()
+        if max(s.get("missing", 0), s.get("noise", 0)) >= 0.5
+        or (s.get("missing", 0) >= 0.3 and s.get("noise", 0) >= 0.3)
+    ]
+    t2 = T["T2"].set_index("cfg")
+    t1x = T["T1"].set_index("cfg")["spearman"]
+    t1m = D.t("T1").set_index("cfg")["spearman"]
+    tau = kendalltau([t1m[c] for c in CONFIGS], [t1x[c] for c in CONFIGS]).statistic
+    fr = X["rq2"]["friedman_stability"]
+    rk = X["rq2"]["ranking"]
+    check(tau >= 0.7, "extension ranking agrees closely with the main study")
+    r.h(2, "5.7 Extension: heavier damage and a larger dataset")
+    r.p(
+        "The main study used damage of up to 30% missing values and 20% noise, under which F1 barely moved. To test "
+        "whether the conclusions hold under heavier damage and on a larger, wider dataset, an extension study was run "
+        "after the main study. It is reported separately and was not part of the pre-registered hypothesis tests. It "
+        f"used {len(cfg['datasets'])} datasets, adding Spambase {r.c('hopkins1999')} (4,210 unique e-mails, 57 "
+        f"numeric features) to the three main datasets, and {len(scen)} scenarios, adding "
+        + join([label[n] for n in heavy])
+        + f", with the same models, {cfg['repeats']} repeats and settings: {X['meta']['n_jobs']} training runs in all.",
+        align="justify",
+    )
+    rows = []
+    for c in CONFIGS:
+        rows.append((c, *[f3(t2.loc[c, n]) for n in scen if n != "S0_baseline"]))
+    r.table(
+        "tab:ext",
+        "Extension study: mean Spearman ρ by configuration and scenario (four datasets)",
+        [
+            "Configuration",
+            *[label[n].replace(" missing", " miss.").replace(" noise", " noise") for n in scen if n != "S0_baseline"],
+        ],
+        rows,
+        widths=[1.2] + [5.5 / (len(scen) - 1)] * (len(scen) - 1),
+        size=8,
+    )
+    f1drop = X["rq1"]["max_mean_f1_drop_pct"]
+    worst_m, worst_s = X["rq1"]["worst"]
+    r.p(
+        f"Heavier damage moved accuracy more, but still far less than explanations: the largest mean relative F1 drop "
+        f"was {pct(f1drop)} ({worst_m} under {label[worst_s]}), against {pct(D.S['rq1']['max_mean_f1_drop_pct'])} in "
+        f"the main study. Configurations again differed in stability (Friedman {friedman_text(fr)}). {rk[0]['cfg']} was "
+        f"the most stable (mean ρ = {f3(rk[0]['spearman'])}) and {rk[-1]['cfg']} the least ({f3(rk[-1]['spearman'])}). "
+        f"Stability fell faster than F1 for {X['rq3']['n_faster']} of {X['rq3']['n_configs']} configurations, with a "
+        f"median loss ratio of {f1(X['rq3']['median_loss_ratio'])} to 1 (main study: "
+        f"{f1(D.S['rq3']['median_loss_ratio'])}). The order of the seven configurations agreed closely with the main "
+        f"study (Kendall's τ = {f2(tau)} between the two rankings).",
+        align="justify",
+    )
+    t2b = T["T2b"]
+    sp = t2b[(t2b.dataset == "spambase") & t2b.cfg.isin(CONFIGS)].copy()
+    deg = [n for n in scen if n != "S0_baseline" and n in sp.columns]
+    sp["mean"] = sp[deg].mean(axis=1)
+    sp = sp.set_index("cfg")["mean"].sort_values(ascending=False)
+    pi = T["T11"].set_index("cfg")["spearman"]
+    pim = {m: pi.get(f"PI-{m}") for m in MODELS}
+    best_pi = max((m for m in MODELS if pim[m] is not None), key=lambda m: pim[m])
+    r.p(
+        f"On Spambase alone, {sp.index[0]} was the most stable configuration (mean ρ = {f3(sp.iloc[0])}) and "
+        f"{sp.index[-1]} the least ({f3(sp.iloc[-1])}). Under the common yardstick of permutation importance, "
+        f"{MODEL_LABEL[best_pi]} was the most stable model in the extension (ρ = {f3(pim[best_pi])}). Figure "
+        f"{r.ref('fig:ext')} shows the stability curves up to 50% damage.",
+        align="justify",
+    )
+    fig = D.ext["figs"] / "fig_stability_curves.png"
+    if fig.exists():
+        r.figure("fig:ext", fig, "Extension study: global explanation stability up to 50% damage")
+
+
 # ---------------------------------------------------------------- chapter 6
 
 
@@ -916,9 +1008,14 @@ def chapter8(r: Report, D: Data) -> None:
             ],
             [
                 ("b", "Mild degradation range. "),
-                "Missingness went up to 30% and noise up to 20% of a feature's standard deviation. In this range F1 "
-                "barely moved, which makes the stability-to-F1 loss ratio large; heavier damage may change the "
-                "balance.",
+                "In the pre-registered study, missingness went up to 30% and noise up to 20% of a feature's standard "
+                "deviation; in this range F1 barely moved, which makes the stability-to-F1 loss ratio large. "
+                + (
+                    "The extension study (Section 5.7) went up to 50% damage on four datasets, but it was not "
+                    "pre-registered and still uses simulated MCAR damage."
+                    if D.ext
+                    else "Heavier damage may change the balance."
+                ),
             ],
             [
                 ("b", "Ties in sparse explanations. "),

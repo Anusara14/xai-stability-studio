@@ -53,6 +53,19 @@ class Data:
         if bad or {c["key"] for c in check} != set(self.refs):
             raise SystemExit(f"references not verified: {bad or 'run report/verify_refs.py'}")
         self.refcheck = check
+        ext = ROOT / "study" / "extension"  # the extension study, reported only once it has finished
+        self.ext: dict[str, Any] | None = None
+        if (ext / "summary.json").exists():
+            self.ext = {
+                "S": json.loads((ext / "summary.json").read_text(encoding="utf8")),
+                "T": {  # tables that do not apply to the extension (e.g. MAR/KNN checks) are written empty
+                    p.stem.split("_")[0]: pd.read_csv(p)
+                    for p in (ext / "tables").glob("T*.csv")
+                    if p.stat().st_size > 2
+                },
+                "cfg": yaml.safe_load((ROOT / "study" / "extension.yaml").read_text(encoding="utf8")),
+                "figs": ext / "figures",
+            }
         sus = EVIDENCE / "sus.json"  # written by report/sus.py only when real responses exist
         self.sus: dict[str, Any] | None = json.loads(sus.read_text(encoding="utf8")) if sus.exists() else None
 
