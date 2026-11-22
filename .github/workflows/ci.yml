@@ -1,0 +1,73 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions: { contents: read }
+concurrency: { group: "${{ github.workflow }}-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  python:
+    name: Engine and API
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with: { version: "0.10.10" }
+      - run: uv sync --frozen
+      - run: uv run ruff check engine backend study report
+      - run: uv run ruff format --check engine backend study report
+      - run: uv run mypy engine/xaistab backend/app
+      - run: uv run python report/readme_results.py --check # README numbers match summary.json
+      - run: uv run pytest engine --cov=xaistab --cov-fail-under=90 -q
+      - run: uv run pytest backend --cov=app --cov-fail-under=90 -q
+
+  frontend:
+    name: Front end
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci
+      - run: npm run sync-study # study JSON the app and the accuracy test read
+      - run: npx prettier --check .
+      - run: npx eslint
+      - run: npx vitest run
+      - run: npm run build
+      - run: npx tsc --noEmit # after the build, which generates the route types
+
+  e2e:
+    name: End-to-end and accessibility
+    needs: [python, frontend]
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: frontend } }
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6
+        with: { version: "0.10.10" }
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with: { node-version: 24, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: uv sync --frozen
+        working-directory: .
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: playwright-traces, path: frontend/test-results, retention-days: 7 }
+
+  docker:
+    name: Docker images
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { persist-credentials: false }
+      - run: docker compose build
+      - run: docker compose up -d --wait --wait-timeout 120
+      - run: curl -fsS http://localhost:8000/api/health && curl -fsS -o /dev/null http://localhost:3000
+      - if: always()
+        run: docker compose logs && docker compose down -v

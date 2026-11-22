@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or its results, please cite it as below."
+type: software
+title: "XAI Stability Studio: Built-in versus Post-hoc Explanations Under Progressive Data Degradation"
+version: 1.0.0
+date-released: 2026-11-22
+license: MIT
+authors:
+  - given-names: Dilan
+    family-names: Peries
+  - given-names: Vishantha R.
+    family-names: Gunawardena
+  - given-names: Chathurika
+    family-names: Wanniarachchi
+  - given-names: Yasanda A.
+    family-names: Ranasinghe
+keywords:
+  - explainable AI
+  - explanation stability
+  - SHAP
+  - LIME
+  - interpretable machine learning
+  - missing data
+abstract: >-
+  A controlled study and web system comparing the stability of built-in explanations of interpretable models
+  (Logistic Regression, Decision Tree, Explainable Boosting Machine) with TreeSHAP and LIME explanations of
+  Random Forest and XGBoost when training data are progressively degraded by missing values and noise.

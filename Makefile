@@ -46,6 +46,7 @@ api:
 
 # Final report: verify references, draw diagrams, build the .docx, then let Word fill the TOC and export a PDF
 report:
+	uv run python report/readme_results.py
 	uv run --group report python report/verify_refs.py
 	uv run --group report python report/diagrams.py
 	uv run --group report python report/build_report.py

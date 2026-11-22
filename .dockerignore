@@ -1,0 +1,21 @@
+# Build context is the repo root (the frontend build reads study/results). Keep it small.
+**/node_modules
+**/.next
+**/.next-e2e
+**/.venv
+**/__pycache__
+**/.mypy_cache
+**/.ruff_cache
+**/.pytest_cache
+.git
+.coverage
+backend/data
+study/results/cache
+frontend/test-results
+frontend/playwright-report
+frontend/tests/e2e/.data
+frontend/coverage
+report
+docs
+.env
+.env.*
