@@ -25,8 +25,24 @@ async function axe(page: Page): Promise<void> {
   expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target.join(" ")).join(", ")}`)).toEqual([])
 }
 
+test("security headers are set and the CSP blocks nothing the app needs", async ({ page }) => {
+  const violations: string[] = []
+  page.on("console", (m) => m.type() === "error" && /Content Security Policy/i.test(m.text()) && violations.push(m.text()))
+  const res = await page.goto("/findings")
+  const h = res!.headers()
+  expect(h["content-security-policy"]).toContain("frame-ancestors 'none'")
+  expect(h["x-content-type-options"]).toBe("nosniff")
+  expect(h["x-frame-options"]).toBe("DENY")
+  expect(h["x-powered-by"]).toBeUndefined()
+  await page.waitForLoadState("networkidle")
+  await page.getByRole("tab", { name: "Hypotheses" }).click()
+  expect(violations).toEqual([])
+})
+
 test("upload → configure → run a tiny job → dashboard → PDF", async ({ page }) => {
   test.setTimeout(240_000)
+  const csp: string[] = []
+  page.on("console", (m) => m.type() === "error" && /Content Security Policy/i.test(m.text()) && csp.push(m.text()))
   await page.goto("/data")
   await page.locator('input[type="file"]').setInputFiles({ name: "e2e.csv", mimeType: "text/csv", buffer: Buffer.from(csv()) })
   await expect(page.getByText("Uploaded e2e.csv")).toBeVisible()
@@ -71,6 +87,7 @@ test("upload → configure → run a tiny job → dashboard → PDF", async ({ p
   await page.goto("/export")
   await expect(page.getByRole("link", { name: /PDF report for this run/ }).first()).toBeVisible()
   await axe(page)
+  expect(csp).toEqual([]) // fetch, SSE and downloads all allowed by connect-src
 })
 
 for (const scheme of ["light", "dark"] as const) {
