@@ -753,13 +753,15 @@ def chapter7(r: Report, D: Data) -> None:
     r.h(2, "7.3 Front end and accuracy of displayed results")
     vt = D.ev("vitest.json")
     r.p(
-        f"{vt['numTotalTests']} unit and component tests check the data schemas, number formatting, the experiment "
-        "draft and the chart components. One test, required by the project brief, checks that every benchmark "
-        "number shown in the interface equals the value in the engine's summary.json, so the website cannot show "
-        f"different results from this report. Unit-test line coverage of the front-end code was {pct(fe)}: the pages "
-        "themselves are exercised by the end-to-end tests below rather than by unit tests.",
+        f"{vt['numTotalTests']} unit and component tests cover the data schemas and API client (against a fake "
+        "server, including its error messages), the experiment draft, every page, the navigation shell, the charts and "
+        "the run dashboard with simulated live progress. One test, required by the project brief, checks that every "
+        "benchmark number shown in the interface equals the value in the engine's summary.json, so the website cannot "
+        f"show different results from this report. Line coverage of the front-end code was {pct(fe)}, and the build "
+        "fails if it drops below 80%.",
         align="justify",
     )
+    check(fe >= 80, "frontend line coverage meets the CI threshold")
     r.h(2, "7.4 End-to-end tests")
     pw = D.ev("playwright.json")["stats"]
     r.p(
@@ -983,11 +985,6 @@ def chapter8(r: Report, D: Data) -> None:
                 ("b", "Deployment. "),
                 "The system runs locally or with docker compose. A public deployment was out of scope; "
                 "it would need HTTPS, stricter rate limiting behind a proxy and a hidden run history.",
-            ],
-            [
-                ("b", "Front-end unit coverage. "),
-                "Unit tests cover the front end's logic and components, but the pages are "
-                "tested end to end rather than by unit tests.",
             ],
         ]
     )
