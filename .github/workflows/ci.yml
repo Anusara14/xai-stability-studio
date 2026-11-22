@@ -21,6 +21,7 @@ jobs:
       - run: uv run python report/readme_results.py --check # README numbers match summary.json
       - run: uv run pytest engine --cov=xaistab --cov-fail-under=90 -q
       - run: uv run pytest backend --cov=app --cov-fail-under=90 -q
+      - run: uv run pytest report -q # SUS scoring
 
   frontend:
     name: Front end
@@ -35,7 +36,7 @@ jobs:
       - run: npm run sync-study # study JSON the app and the accuracy test read
       - run: npx prettier --check .
       - run: npx eslint
-      - run: npx vitest run
+      - run: npx vitest run --coverage # fails under the thresholds in vitest.config.ts
       - run: npm run build
       - run: npx tsc --noEmit # after the build, which generates the route types
 

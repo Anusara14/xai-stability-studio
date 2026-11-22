@@ -1,0 +1,26 @@
+# Extension study (after the pre-registered main study, reported separately so the main tests are untouched):
+# heavier damage (50% missing, 50% noise, 30% + 30%) and a larger, higher-dimensional dataset (Spambase).
+# Same models, repeats, local instances and LIME settings as study/config.yaml.
+datasets: [breast_cancer, heart_disease, wine_quality, spambase]
+scenarios:
+  - {name: S0_baseline}
+  - {name: S3_miss20, missing: 0.20, family: missing, level: 20}
+  - {name: S4_miss30, missing: 0.30, family: missing, level: 30}
+  - {name: S12_miss50, missing: 0.50, family: missing, level: 50}
+  - {name: S7_noise20, noise: 0.20, family: noise, level: 20}
+  - {name: S13_noise50, noise: 0.50, family: noise, level: 50}
+  - {name: S9_comb20, missing: 0.20, noise: 0.20, family: combined, level: 20}
+  - {name: S14_comb30, missing: 0.30, noise: 0.30, family: combined, level: 30}
+repeats: 10
+n_local: 100
+lime_samples: 800
+lime_floor_runs: 3
+refit_floor: true
+perm_repeats: 10
+decoupling_threshold: 0.5
+tune: true
+cv_folds: 5
+n_jobs: 16
+raw_dir: data/raw
+cache_dir: study/extension/cache
+results_dir: study/extension

@@ -100,6 +100,16 @@ BENCHMARKS: dict[str, BenchmarkSpec] = {
         lambda s: s == "Iris-versicolor",
         'class == "Iris-versicolor"',
     ),
+    # extension study only (larger, higher-dimensional). Appended last so the seed index of every
+    # earlier dataset, and therefore the main study's results, stays the same.
+    "spambase": BenchmarkSpec(
+        94,
+        "Spambase",
+        "Class",
+        lambda s: s == 1,
+        "Class = 1 (spam)",
+        citation_doi="10.24432/C53G6X",
+    ),
 }
 
 

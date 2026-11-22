@@ -306,5 +306,21 @@
   "registered_title": "Explanation audits reveal silent failures of machine learning models under distribution shift",
   "similarity": 1.0,
   "ok": true
+ },
+ {
+  "key": "brooke1996",
+  "doi": "10.1201/9781498710411-35",
+  "resolves": true,
+  "registered_title": "SUS: A 'Quick and Dirty' Usability Scale",
+  "similarity": 1.0,
+  "ok": true
+ },
+ {
+  "key": "lewis2018",
+  "doi": "10.1080/10447318.2018.1455307",
+  "resolves": true,
+  "registered_title": "The System Usability Scale: Past, Present, and Future",
+  "similarity": 1.0,
+  "ok": true
  }
 ]

@@ -1,0 +1,194 @@
+{
+  "breast_cancer": {
+    "LR": {
+      "params": {
+        "C": 0.1
+      },
+      "cv_f1": 0.9725109835073835,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "DT": {
+      "params": {
+        "max_depth": 2,
+        "min_samples_leaf": 1
+      },
+      "cv_f1": 0.9355328710837186,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "EBM": {
+      "params": {
+        "learning_rate": 0.04,
+        "max_leaves": 2
+      },
+      "cv_f1": 0.9557575757575757,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "RF": {
+      "params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 3
+      },
+      "cv_f1": 0.9459708593517693,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "XGB": {
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 4,
+        "n_estimators": 100
+      },
+      "cv_f1": 0.949043055972353,
+      "folds": 5,
+      "test_size": 0.3
+    }
+  },
+  "heart_disease": {
+    "LR": {
+      "params": {
+        "C": 0.1
+      },
+      "cv_f1": 0.8243281280123386,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "DT": {
+      "params": {
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      },
+      "cv_f1": 0.6698935869667577,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "EBM": {
+      "params": {
+        "learning_rate": 0.01,
+        "max_leaves": 2
+      },
+      "cv_f1": 0.8169293114698235,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "RF": {
+      "params": {
+        "max_depth": 6,
+        "max_features": "sqrt",
+        "min_samples_leaf": 3
+      },
+      "cv_f1": 0.7684524794071919,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "XGB": {
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 100
+      },
+      "cv_f1": 0.7455609745083429,
+      "folds": 5,
+      "test_size": 0.3
+    }
+  },
+  "wine_quality": {
+    "LR": {
+      "params": {
+        "C": 0.1
+      },
+      "cv_f1": 0.527548093358962,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "DT": {
+      "params": {
+        "max_depth": 2,
+        "min_samples_leaf": 1
+      },
+      "cv_f1": 0.48315309781079063,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "EBM": {
+      "params": {
+        "learning_rate": 0.01,
+        "max_leaves": 3
+      },
+      "cv_f1": 0.5539784516017228,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "RF": {
+      "params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 3
+      },
+      "cv_f1": 0.5920529092228832,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "XGB": {
+      "params": {
+        "learning_rate": 0.05,
+        "max_depth": 2,
+        "n_estimators": 300
+      },
+      "cv_f1": 0.5776769295843629,
+      "folds": 5,
+      "test_size": 0.3
+    }
+  },
+  "spambase": {
+    "LR": {
+      "params": {
+        "C": 1.0
+      },
+      "cv_f1": 0.905039949172652,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "DT": {
+      "params": {
+        "max_depth": 4,
+        "min_samples_leaf": 1
+      },
+      "cv_f1": 0.8687357773397448,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "EBM": {
+      "params": {
+        "learning_rate": 0.04,
+        "max_leaves": 2
+      },
+      "cv_f1": 0.9271421525577589,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "RF": {
+      "params": {
+        "max_depth": null,
+        "max_features": "sqrt",
+        "min_samples_leaf": 1
+      },
+      "cv_f1": 0.9278122806345724,
+      "folds": 5,
+      "test_size": 0.3
+    },
+    "XGB": {
+      "params": {
+        "learning_rate": 0.1,
+        "max_depth": 4,
+        "n_estimators": 300
+      },
+      "cv_f1": 0.9332334672664431,
+      "folds": 5,
+      "test_size": 0.3
+    }
+  }
+}

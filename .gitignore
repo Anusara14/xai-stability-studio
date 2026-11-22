@@ -40,3 +40,5 @@ study/run.log
 
 # report: logs from evidence runs
 report/evidence/*.log
+study/extension/cache/
+study/extension/run.log

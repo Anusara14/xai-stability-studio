@@ -1,14 +1,17 @@
 # Requires uv (https://docs.astral.sh/uv/). Windows: run from Git Bash or WSL.
-.PHONY: install test test-engine test-backend test-frontend e2e lighthouse report lint typecheck study tiny analyze api
+.PHONY: install test test-engine test-backend test-report test-frontend e2e lighthouse report lint typecheck study tiny analyze api
 
 install:
 	uv sync
 	cd frontend && npm ci
 
-test: test-engine test-backend test-frontend
+test: test-engine test-backend test-report test-frontend
 
 test-engine:
 	uv run pytest engine --cov=xaistab --cov-report=term-missing --cov-fail-under=90
+
+test-report:
+	uv run pytest report -q
 
 test-backend:
 	uv run pytest backend --cov=app --cov-report=term-missing --cov-fail-under=90
@@ -47,6 +50,7 @@ api:
 # Final report: verify references, draw diagrams, build the .docx, then let Word fill the TOC and export a PDF
 report:
 	uv run python report/readme_results.py
+	uv run python report/sus.py
 	uv run --group report python report/verify_refs.py
 	uv run --group report python report/diagrams.py
 	uv run --group report python report/build_report.py

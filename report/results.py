@@ -828,13 +828,7 @@ def chapter7(r: Report, D: Data) -> None:
         align="justify",
     )
     check(py_v == 0 and nr["total"] == 0, "no runtime vulnerabilities")
-    r.h(2, "7.8 Usability")
-    r.p(
-        "The proposal planned a small usability test with the System Usability Scale. It was not carried out within "
-        "the project period, so no SUS score is reported. Chapter 8 lists this as a limitation, and Section 9.2 "
-        "proposes it as the first item of future work.",
-        align="justify",
-    )
+    usability(r, D)
     r.h(2, "7.9 Reproducibility")
     r.p(
         "The study can be reproduced from the repository with one command, make study. Seeds depend only on the "
@@ -843,6 +837,51 @@ def chapter7(r: Report, D: Data) -> None:
         "reference was checked against its DOI record before the report was built.",
         align="justify",
     )
+
+
+def usability(r: Report, D: Data) -> None:
+    """Section 7.8: real SUS results when report/sus.py has scored collected responses, otherwise the plan only."""
+    r.h(2, "7.8 Usability")
+    s = D.sus
+    if not s:
+        r.p(
+            "The proposal planned a small usability test with the System Usability Scale (SUS) "
+            f"{r.c('brooke1996')}. The test materials are ready (Appendix D): a consent statement, five tasks that "
+            "cover the whole workflow, the ten SUS statements and a scoring script. The test had not been run when "
+            "this report was built, so no SUS score is reported. When responses are added, this section reports "
+            f"them automatically, placed on the curved grading scale described by {r.c('lewis2018', narrative=True)}.",
+            align="justify",
+        )
+        return
+    names = {
+        "t1": "Find the most stable configuration",
+        "t2": "Upload a CSV and set the target",
+        "t3": "Add a 20% missing scenario",
+        "t4": "Choose two models and start a run",
+        "t5": "Download the PDF report",
+    }
+    r.p(
+        f"{s['n']} participant{'s' if s['n'] != 1 else ''} completed five tasks and the ten-item SUS questionnaire "
+        f"{r.c('brooke1996')} (protocol in Appendix D). The mean SUS score was {f1(s['mean'])} (SD {f1(s['sd'])}, "
+        f"median {f1(s['median'])}"
+        + (f", 95% CI {f1(s['ci_lo'])} to {f1(s['ci_hi'])}" if s["n"] > 1 else "")
+        + f"), grade {s['grade']} on the curved grading scale summarised by {r.c('lewis2018', narrative=True)}, on "
+        "which a score of about 68 is average. Table "
+        f"{r.ref('tab:sus')} gives the share of participants who finished each task without help.",
+        align="justify",
+    )
+    r.table(
+        "tab:sus",
+        "Task completion in the usability test",
+        ["Task", "Completed without help"],
+        [(names[t], pct(v * 100, 0)) for t, v in s["task_completion"].items()],
+        widths=[4.7, 2.0],
+    )
+    if s["comments"]:
+        r.p(
+            "Comments from participants included: " + "; ".join(f"“{c}”" for c in s["comments"][:6]) + ".",
+            align="justify",
+        )
 
 
 # ---------------------------------------------------------------- chapters 8–9
@@ -912,7 +951,29 @@ def chapter8(r: Report, D: Data) -> None:
                 "The fuzzy rule-based classifier promised subject to feasibility was dropped. The "
                 "library worked, but its AGPL-3.0 licence is incompatible with releasing the system under the MIT licence.",
             ],
-            [("b", "No usability study. "), "The planned SUS usability test was not carried out."],
+            *(
+                []
+                if D.sus and D.sus["n"] >= 5
+                else [
+                    [
+                        ("b", "Usability study. "),
+                        "The planned SUS test was not carried out."
+                        if not D.sus
+                        else f"The SUS test had only {D.sus['n']} participants, fewer than the five planned.",
+                    ]
+                ]
+            ),
+            *(
+                [
+                    [
+                        ("b", "Small usability sample. "),
+                        f"The SUS test had {D.sus['n']} participants, so its confidence interval is wide and the "
+                        "result is indicative rather than precise.",
+                    ]
+                ]
+                if D.sus and D.sus["n"] >= 5
+                else []
+            ),
             [
                 ("b", "Design prototypes. "),
                 "The proposal planned Figma wireframes. They were replaced by wireframes built "
@@ -991,8 +1052,10 @@ def chapter9(r: Report, D: Data) -> None:
             ("6. Best trade-off per condition", "Met", f"Frontier and Pareto sets (Table {r.ref('tab:best')})"),
             (
                 "7. Build XAI Stability Studio",
-                "Met, without the usability study",
-                "Chapter 4; tested in Chapter 7; SUS not run (Section 7.8)",
+                "Met" if D.sus else "Met, without the usability study",
+                f"Chapter 4; tested in Chapter 7; SUS mean {f1(D.sus['mean'])} from {D.sus['n']} participants (Section 7.8)"
+                if D.sus
+                else "Chapter 4; tested in Chapter 7; SUS not yet run (Section 7.8)",
             ),
         ],
         widths=[2.2, 1.6, 2.9],
@@ -1002,7 +1065,9 @@ def chapter9(r: Report, D: Data) -> None:
     r.h(2, "9.2 Future work")
     r.bullets(
         [
-            "Run the planned SUS usability study with student volunteers and refine the interface from the results.",
+            "Repeat the usability test with more and more varied users, and refine the interface from what they find."
+            if D.sus
+            else "Run the planned SUS usability study with student volunteers and refine the interface from the results.",
             "Add a fuzzy rule-based classifier under a licence compatible with open release, or release that part "
             "separately.",
             "Extend the degradation to data missing not at random, label noise and distribution shift between training "

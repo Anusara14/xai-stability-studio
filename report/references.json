@@ -271,5 +271,19 @@
   "title": "Explanation audits reveal silent failures of machine learning models under distribution shift",
   "apa": "Masood, F., Masood, S., Faridi, A. R., Zoha, A., Khan, A., & Shamsan, A. H. (2026). Explanation audits reveal silent failures of machine learning models under distribution shift. Discover Artificial Intelligence.",
   "doi": "10.1007/s44163-026-02012-6"
+ },
+ {
+  "key": "brooke1996",
+  "cite": "Brooke, 1996",
+  "title": "SUS: A 'Quick and Dirty' Usability Scale",
+  "apa": "Brooke, J. (1996). SUS: A 'quick and dirty' usability scale. In P. W. Jordan, B. Thomas, B. A. Weerdmeester, & I. L. McClelland (Eds.), Usability evaluation in industry (pp. 189–194). Taylor & Francis.",
+  "doi": "10.1201/9781498710411-35"
+ },
+ {
+  "key": "lewis2018",
+  "cite": "Lewis, 2018",
+  "title": "The System Usability Scale: Past, Present, and Future",
+  "apa": "Lewis, J. R. (2018). The System Usability Scale: Past, present, and future. International Journal of Human–Computer Interaction, 34(7), 577–590.",
+  "doi": "10.1080/10447318.2018.1455307"
  }
 ]

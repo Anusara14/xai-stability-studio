@@ -919,6 +919,44 @@ def appendices(r: Report, D: Data) -> None:
     )
 
 
+def appendix_usability(r: Report) -> None:
+    r.h(1, "Appendix D: Usability Test Materials")
+    r.p(
+        "The full protocol, consent statement and recording template are in docs/usability/README.md. Participants "
+        "use a synthetic file, docs/usability/sample_patients.csv, so no real personal data is involved. Each task is "
+        "marked as completed without help or not.",
+        align="justify",
+    )
+    r.bullets(
+        [
+            "Find which explanation method stayed most stable in the study.",
+            "Upload sample_patients.csv and set diabetic = yes as the positive class.",
+            "Remove 20% of the training values, look at the preview and add it as a scenario.",
+            "Choose Logistic Regression and Random Forest with one repeat and start the run.",
+            "When the run has finished, download the PDF report.",
+        ],
+        numbered=True,
+    )
+    r.p(
+        "After the tasks, each participant rates the ten SUS statements from 1 (strongly disagree) to 5 (strongly agree):"
+    )
+    r.bullets(
+        [
+            "I think that I would like to use this system frequently.",
+            "I found the system unnecessarily complex.",
+            "I thought the system was easy to use.",
+            "I think that I would need the support of a technical person to be able to use this system.",
+            "I found the various functions in this system were well integrated.",
+            "I thought there was too much inconsistency in this system.",
+            "I would imagine that most people would learn to use this system very quickly.",
+            "I found the system very cumbersome to use.",
+            "I felt very confident using the system.",
+            "I needed to learn a lot of things before I could get going with this system.",
+        ],
+        numbered=True,
+    )
+
+
 # ---------------------------------------------------------------- assemble
 
 
@@ -940,6 +978,7 @@ def build(numbers: dict[str, int], D: Data) -> Report:
     r.h(1, "References")
     r.references()  # appendices cite nothing, so the list is complete here
     appendices(r, D)
+    appendix_usability(r)
     return r
 
 

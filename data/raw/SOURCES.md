@@ -2,3 +2,4 @@
 - `heart_disease.csv` — Heart Disease (Cleveland), UCI ML Repository id 45, doi:10.24432/C52P4X, licence CC BY 4.0, downloaded 2026-11-21 via ucimlrepo, 303 rows.
 - `wine_quality.csv` — Wine Quality (red), UCI ML Repository id 186, doi:10.24432/C56S3T, licence CC BY 4.0, downloaded 2026-11-21 via ucimlrepo, 6497 rows.
 - `iris.csv` — Iris (debug only), UCI ML Repository id 53, doi:n/a, licence CC BY 4.0, downloaded 2026-11-21 via ucimlrepo, 150 rows.
+- `spambase.csv` — Spambase, UCI ML Repository id 94, doi:10.24432/C53G6X, licence CC BY 4.0, downloaded 2026-11-23 via ucimlrepo, 4601 rows.

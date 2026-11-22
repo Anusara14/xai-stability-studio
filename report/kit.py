@@ -53,6 +53,8 @@ class Data:
         if bad or {c["key"] for c in check} != set(self.refs):
             raise SystemExit(f"references not verified: {bad or 'run report/verify_refs.py'}")
         self.refcheck = check
+        sus = EVIDENCE / "sus.json"  # written by report/sus.py only when real responses exist
+        self.sus: dict[str, Any] | None = json.loads(sus.read_text(encoding="utf8")) if sus.exists() else None
 
     def t(self, name: str) -> pd.DataFrame:
         return self.T[name].copy()

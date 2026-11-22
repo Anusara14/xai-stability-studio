@@ -14,6 +14,7 @@ export default defineConfig({
       include: ["src/lib/**", "src/components/**", "src/app/**"],
       exclude: ["src/components/ui/**", "src/**/*.d.ts", "src/app/layout.tsx"],
       reporter: ["text-summary", "text"],
+      thresholds: { lines: 80, statements: 80, functions: 70, branches: 70 }, // CI fails below these
     },
   },
 })
