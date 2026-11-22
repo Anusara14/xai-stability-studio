@@ -12,7 +12,19 @@ Scores are computed by `report/sus.py` and appear in the final report (Section 7
 - Run the app (`docker compose up --build`, or `make api` plus `npm run dev` in `frontend`) on one laptop.
 - Open <http://localhost:3000> on the Overview page, in a fresh browser profile so no earlier draft is stored.
 - Have [`sample_patients.csv`](sample_patients.csv) ready on the desktop (synthetic data, no real people).
-- Print this page or open the questionnaire as a form (Google Forms works; use a 1–5 scale for each statement).
+- Create the Google Form once (below) and open its fill-in link on a phone or a second tab. Printing this page
+  works too.
+
+## Create the Google Form (once, about two minutes)
+
+1. Open <https://script.google.com> with your Google account and click **New project**.
+2. Delete the sample code, paste the whole of [`create_sus_form.gs`](create_sus_form.gs) and click **Save**.
+3. Pick `createSusForm` in the function list and click **Run**. Google asks for permission the first time; allow it
+   (the script only creates one form in your Drive).
+4. Open **Execution log**. It prints an **EDIT** link (keep it to yourself) and a **FILL-IN** link (use it in the test).
+
+The form has two pages. Page 1 is for you, the facilitator: participant code, date and the five tasks. Page 2 is for
+the participant: the ten SUS statements and one comment box. It collects no names or e-mail addresses.
 
 ## Consent (read aloud, then ask for a yes)
 
@@ -56,7 +68,19 @@ Then ask: *"Is there anything you would change?"* and note the answer in a few w
 
 ## Recording the results
 
-Copy `study/usability/responses_template.csv` to `study/usability/responses.csv` and add one row per participant:
+**If you used the Google Form:** in the form, open **Responses → ⋮ → Download responses (.csv)**, then run:
+
+```bash
+uv run python report/import_form.py "path/to/the downloaded file.csv"
+uv run python report/sus.py
+make report
+```
+
+The importer checks every row (codes like P01, answers 1–5, no repeated codes) and refuses the file rather than
+guessing if something is wrong.
+
+**If you used paper:** copy `study/usability/responses_template.csv` to `study/usability/responses.csv` and add one
+row per participant:
 
 ```
 participant,date,t1,t2,t3,t4,t5,q1,q2,q3,q4,q5,q6,q7,q8,q9,q10,comment
