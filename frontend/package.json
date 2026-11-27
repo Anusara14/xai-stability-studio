@@ -15,7 +15,9 @@
     "test:cov": "vitest run --coverage",
     "test:e2e": "playwright test",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "share:build": "node scripts/sync-study.mjs && node scripts/share.mjs build",
+    "share:start": "node scripts/share.mjs start"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

@@ -8,3 +8,4 @@ tests/e2e/.data
 src/data
 package-lock.json
 next-env.d.ts
+.next-share

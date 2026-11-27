@@ -1,6 +1,10 @@
 import type { NextConfig } from "next"
 
 const API = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000").replace(/\/$/, "")
+// NEXT_PUBLIC_API_URL="" means same-origin: the browser calls /api/* on this site and Next forwards it to the
+// API server below. One address then serves everything, e.g. behind a single Cloudflare Tunnel.
+const SAME_ORIGIN = API === ""
+const API_TARGET = (process.env.API_PROXY_TARGET ?? "http://localhost:8000").replace(/\/$/, "")
 const dev = process.env.NODE_ENV !== "production"
 
 // ponytail: script-src keeps 'unsafe-inline' because Next streams its RSC payload in inline <script>s
@@ -26,6 +30,9 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   cacheComponents: true,
   partialPrefetching: true,
+  async rewrites() {
+    return SAME_ORIGIN ? [{ source: "/api/:path*", destination: `${API_TARGET}/api/:path*` }] : []
+  },
   // HSTS is left to the TLS-terminating proxy of a real deployment; this app is served over http locally.
   async headers() {
     return [
