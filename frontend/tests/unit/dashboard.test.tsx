@@ -2,7 +2,7 @@ import { act, screen, waitFor } from "@testing-library/react"
 import userEvent from "@testing-library/user-event"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
-import { RunView } from "@/app/runs/[id]/run-dashboard"
+import { newerProgress, RunView } from "@/app/runs/[id]/run-dashboard"
 import explanations from "@/data/study/explanations.json"
 import findings from "@/data/study/findings.json"
 import summary from "@/data/study/summary.json"
@@ -97,5 +97,15 @@ describe("Run dashboard", () => {
     })
     renderQ(<RunView id={ID} />)
     expect(await screen.findByText("These results are in an unexpected format")).toBeInTheDocument()
+  })
+})
+
+describe("newerProgress", () => {
+  const at = (status: "running" | "done", done: number) => ({ status, done, total: 4, error: null, estimate_s: null })
+  it("keeps whichever source is further along, and a finished state always wins", () => {
+    expect(newerProgress(null, at("running", 1))).toEqual(at("running", 1))
+    expect(newerProgress(at("running", 3), at("running", 1)).done).toBe(3)
+    expect(newerProgress(at("running", 0), at("running", 2)).done).toBe(2) // the stream is held back by a proxy
+    expect(newerProgress(at("running", 3), at("done", 4)).status).toBe("done")
   })
 })

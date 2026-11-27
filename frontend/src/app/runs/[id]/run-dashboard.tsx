@@ -16,7 +16,7 @@ import { EmptyState, ErrorState } from "@/components/kit/states"
 import { JobStatusChip } from "@/components/studio/job-status"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { Skeleton } from "@/components/ui/skeleton"
-import { api, ApiError } from "@/lib/api"
+import { api, ApiError, TERMINAL, type Progress as ProgressT } from "@/lib/api"
 import { CONFIG_ORDER, FindingsSchema, fmt, scenarioName } from "@/lib/study"
 import { useJobEvents } from "@/lib/use-job-events"
 
@@ -54,8 +54,21 @@ const MODEL_OF: Record<string, string> = {
   "XGB-LIME": "XGB",
 }
 
+/** The more recent of the live-stream and polled states: a finished state wins, otherwise the one further along. */
+export function newerProgress(live: ProgressT | null, polled: ProgressT): ProgressT {
+  if (!live) return polled
+  if (TERMINAL.includes(polled.status) && !TERMINAL.includes(live.status)) return polled
+  return live.done >= polled.done ? live : polled
+}
+
 function Progress({ id }: { id: string }) {
-  const status = useQuery({ queryKey: ["status", id], queryFn: () => api.status(id) })
+  const status = useQuery({
+    queryKey: ["status", id],
+    queryFn: () => api.status(id),
+    // Polling backs up the live stream: some proxies (a Cloudflare quick tunnel, for one) hold an SSE response until
+    // it ends, so without this the page would sit at 0 until the run finished.
+    refetchInterval: (q) => (q.state.data && TERMINAL.includes(q.state.data.status) ? false : 3000),
+  })
   const live = useJobEvents(id, status.data ?? null)
   const cancel = useMutation({ mutationFn: () => api.cancel(id) })
   if (status.isPending) return <Skeleton className="h-32 w-full rounded-[var(--radius-panel)]" />
@@ -65,7 +78,7 @@ function Progress({ id }: { id: string }) {
         {status.error instanceof ApiError ? status.error.message : "Check the link."}
       </ErrorState>
     )
-  const p = live ?? status.data
+  const p = newerProgress(live, status.data)
   if (p.status === "done") return <Dashboard id={id} />
   if (p.status === "failed")
     return (

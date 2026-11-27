@@ -15,6 +15,34 @@ Scores are computed by `report/sus.py` and appear in the final report (Section 7
 - Create the Google Form once (below) and open its fill-in link on a phone or a second tab. Printing this page
   works too.
 
+## Remote sessions: share the app through one link
+
+Participants who are not in the room can use the app in their own browser while you watch on a video call. Your
+laptop runs everything; a free Cloudflare quick tunnel gives it a temporary public `https://…trycloudflare.com`
+address. No Cloudflare account is needed. Run each command in its own PowerShell window, from the repository folder:
+
+```powershell
+make api
+```
+
+```powershell
+cd frontend; npm run share:build; npm run share:start
+```
+
+```powershell
+& "$env:LOCALAPPDATA\cloudflared\cloudflared.exe" tunnel --url http://localhost:3000
+```
+
+The last window prints the link (`https://some-random-words.trycloudflare.com`). Send it only to the participant, at
+the start of the session.
+
+- Keep the laptop on and awake for the whole session; the link stops working when the tunnel window is closed.
+- The link changes every time you start the tunnel, so an old link cannot be reused.
+- There is no login: anyone with the link can use the app while it is open. Close the tunnel window (Ctrl+C) after
+  each session.
+- `share:build` is only needed again after the code changes. `cloudflared.exe` was downloaded from Cloudflare's
+  official GitHub release (version 2026.11.2, SHA-256 checked).
+
 ## Create the Google Form (once, about two minutes)
 
 1. Open <https://script.google.com> with your Google account and click **New project**.

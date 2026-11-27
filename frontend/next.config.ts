@@ -28,6 +28,9 @@ const nextConfig: NextConfig = {
   // e2e builds to its own folder so its API URL never leaks into the normal build
   distDir: process.env.NEXT_DIST_DIR ?? ".next",
   poweredByHeader: false,
+  // gzip would buffer the live-progress stream that Next forwards in same-origin mode; a tunnel or proxy in
+  // front compresses instead.
+  compress: !SAME_ORIGIN,
   cacheComponents: true,
   partialPrefetching: true,
   async rewrites() {
