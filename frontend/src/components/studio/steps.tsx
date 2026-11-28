@@ -27,7 +27,7 @@ export function StudioSteps({ current }: StudioStepsProps) {
   }
   return (
     <nav aria-label="Steps of a custom run" className="mb-8">
-      <ol className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <ol className="grid grid-cols-2 gap-1 rounded-[var(--radius-panel)] border border-rule bg-paper-2 p-1 text-sm sm:grid-cols-4">
         {STEPS.map((s, i) => {
           const isCurrent = s.href === current
           return (
@@ -35,7 +35,7 @@ export function StudioSteps({ current }: StudioStepsProps) {
               <Link
                 href={s.href}
                 aria-current={isCurrent ? "step" : undefined}
-                className={`inline-flex items-center gap-2 rounded-[var(--radius-control)] whitespace-nowrap ${isCurrent ? "font-medium text-ink" : "text-ink-2 hover:text-ink"}`}
+                className={`flex min-h-11 items-center gap-2 rounded-[var(--radius-control)] px-3 whitespace-nowrap ${isCurrent ? "bg-signal-soft font-semibold text-signal" : "text-ink-2 hover:bg-paper-3 hover:text-ink"}`}
               >
                 <span
                   aria-hidden

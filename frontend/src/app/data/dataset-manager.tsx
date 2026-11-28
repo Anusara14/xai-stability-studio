@@ -286,6 +286,13 @@ export function DatasetManager() {
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
         <div className="flex flex-col gap-6">
           <Dropzone onFile={(f) => upload.mutate(f)} busy={upload.isPending} />
+          <p className="text-sm text-ink-2">
+            Need a file?{" "}
+            <a href="/sample_patients.csv" download className="font-medium text-signal underline underline-offset-4">
+              Download the fictional patient table
+            </a>
+            . Files you upload are deleted after seven days.
+          </p>
           {upload.isError && <ErrorState title="That file was not accepted">{errorText(upload.error)}</ErrorState>}
           {ds?.kind === "upload" && ds.columns && (
             <div className="flex flex-col gap-3">

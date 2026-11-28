@@ -15,7 +15,7 @@ export default function LabPage() {
     <>
       <PageHeader
         title="Degradation lab"
-        lede="Damage a copy of the training data and see exactly which cells changed. The test set is never touched."
+        lede="Try leaving some boxes in the table empty or changing their numbers. Preview the changes, then save that version as a scenario. Your original file stays intact."
       />
       <StudioSteps current="/lab" />
       <DegradationLab />

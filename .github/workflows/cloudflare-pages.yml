@@ -1,0 +1,47 @@
+name: Deploy Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'hosting/pages/**'
+      - 'docs/usability/sample_patients.csv'
+      - '.github/workflows/cloudflare-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-cloudflare-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Package the Pages worker and participant materials
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp hosting/pages/_worker.js docs/usability/sample_patients.csv "$RUNNER_TEMP/pages/"
+          cp hosting/pages/session.html "$RUNNER_TEMP/pages/guide.txt"
+      - name: Deploy to the existing production project
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          : "${CLOUDFLARE_API_TOKEN:?Add CLOUDFLARE_API_TOKEN to the repository Actions secrets}"
+          : "${CLOUDFLARE_ACCOUNT_ID:?Set the CLOUDFLARE_ACCOUNT_ID repository variable}"
+          npx --yes wrangler@4.169.0 pages deploy "$RUNNER_TEMP/pages" \
+            --project-name xai-stability-studio --branch main --commit-hash "$GITHUB_SHA"
+      - name: Verify the public guide and sample
+        run: |
+          url=https://xai-stability-studio.pages.dev
+          curl --fail --retry 4 -sS "$url/session" | grep -Fq 'Your test session'
+          curl --fail --retry 4 -sS "$url/sample_patients.csv" -o "$RUNNER_TEMP/public.csv"
+          diff --strip-trailing-cr docs/usability/sample_patients.csv "$RUNNER_TEMP/public.csv"

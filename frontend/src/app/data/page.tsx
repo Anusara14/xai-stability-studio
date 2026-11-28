@@ -12,7 +12,7 @@ export default function DataPage() {
     <>
       <PageHeader
         title="Datasets"
-        lede="Start from one of the three benchmarks, or upload a CSV of your own. Uploaded files are used only for your runs and are deleted after 7 days."
+        lede="Choose a table for your experiment. You can use one of the three study datasets or upload a CSV, a spreadsheet saved as plain text."
       />
       <StudioSteps current="/data" />
       <DatasetManager />

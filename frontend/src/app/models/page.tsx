@@ -15,7 +15,7 @@ export default function ModelsPage() {
     <>
       <PageHeader
         title="Models & explainers"
-        lede="Choose glass-box models that explain themselves, black boxes explained after the fact, or both. Comparing the two is the point."
+        lede="A model is a way of learning patterns from a table. Choose the models you want to compare, then set how many times to repeat the experiment."
       />
       <StudioSteps current="/models" />
       <ModelPicker />

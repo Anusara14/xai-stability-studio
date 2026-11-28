@@ -49,7 +49,11 @@ export default function OverviewPage() {
           <h1 id="hero-q" className="max-w-[18ch] text-[length:var(--text-display)] font-semibold tracking-[-0.03em]">
             Do explanations hold up when the data get worse?
           </h1>
-          <div className="flex flex-col gap-3">
+          <p className="max-w-[50ch] text-lg leading-relaxed text-ink-2">
+            A computer learns to make predictions from examples. What happens to its reasons for a prediction when some of those examples
+            have gaps or mistakes?
+          </p>
+          <div className="flex flex-col gap-3 border-l-2 border-signal pl-5">
             <p className="tnum font-display text-[length:var(--text-figure)] leading-none font-semibold tracking-[-0.045em] text-ink">
               {fmt.ratio(rq3.median_loss_ratio)}
             </p>
@@ -73,24 +77,36 @@ export default function OverviewPage() {
         </div>
 
         <aside
-          aria-labelledby="verdicts"
-          className="flex flex-col gap-4 self-start rounded-[var(--radius-panel)] border border-rule p-5 lg:mt-3"
+          aria-labelledby="try-study"
+          className="flex flex-col gap-5 self-start rounded-[var(--radius-panel)] border border-rule bg-paper-2 p-6 lg:mt-3"
         >
-          <h2 id="verdicts" className="text-[length:var(--text-md)] font-semibold">
-            Hypotheses
+          <h2 id="try-study" className="text-[length:var(--text-lg)] font-semibold">
+            Trying the studio for the first time?
           </h2>
-          <ol className="flex flex-col divide-y divide-rule">
-            {hypotheses.map((h) => (
-              <li key={h.id} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
-                <div className="flex items-center justify-between gap-3">
-                  <span className="font-display font-semibold text-ink">{h.id}</span>
-                  <Verdict value={h.verdict} />
-                </div>
-                <p className="text-sm text-ink-2">{HYPOTHESIS_TEXT[h.id]}</p>
-              </li>
-            ))}
-          </ol>
-          <p className="text-xs text-faint">Rules fixed before the tuned study ran. See Research findings for the tests.</p>
+          <p className="text-ink-2">
+            You can run a small experiment with a table of fictional patients. Start by saving the sample file to your device.
+          </p>
+          <a download href="/sample_patients.csv" className={buttonVariants({ variant: "outline", className: "self-start" })}>
+            Download sample CSV
+          </a>
+          <p className="border-t border-rule pt-4 text-sm text-ink-2">
+            Joining a test session? Keep the file handy. Your host will give you one task at a time.
+          </p>
+          <details className="border-t border-rule pt-4">
+            <summary className="cursor-pointer font-display font-semibold text-ink">Study hypotheses</summary>
+            <ol className="flex flex-col divide-y divide-rule">
+              {hypotheses.map((h) => (
+                <li key={h.id} className="flex flex-col gap-2 py-4 first:pt-0 last:pb-0">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="font-display font-semibold text-ink">{h.id}</span>
+                    <Verdict value={h.verdict} />
+                  </div>
+                  <p className="text-sm text-ink-2">{HYPOTHESIS_TEXT[h.id]}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="text-xs text-faint">Rules fixed before the tuned study ran. See Research findings for the tests.</p>
+          </details>
         </aside>
       </section>
 
